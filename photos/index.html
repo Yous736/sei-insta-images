@@ -111,7 +111,7 @@ $("#honoraires").onchange=function(){$("#lTaux").style.display=this.value==="acq
 // photo réduite sur le téléphone (1350 px sur le grand côté, assez pour un post 1080x1350) : envoi rapide, même en 4G
 function reduire(f,ok){var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){
   var k=Math.min(1,1350/Math.max(img.width,img.height)),l=Math.round(img.width*k),h=Math.round(img.height*k),c=document.createElement("canvas");
-  c.width=l;c.height=h;c.getContext("2d").drawImage(img,0,0,l,h);var u=c.toDataURL("image/jpeg",.72);ok({url:u,data:u.split(",")[1],horizontale:l>h*1.05})};img.src=r.result};r.readAsDataURL(f)}
+  c.width=l;c.height=h;c.getContext("2d").drawImage(img,0,0,l,h);var u=c.toDataURL("image/jpeg",.68);ok({url:u,data:u.split(",")[1],horizontale:l>h*1.05})};img.src=r.result};r.readAsDataURL(f)}
 $("#fichiers").onchange=function(){var fs=[].slice.call(this.files),inp=this;
   (function suivant(){var f=fs.shift();if(!f){inp.value="";return dessiner()}if(PHOTOS.length>=10){msg("10 photos maximum.","ko");inp.value="";return dessiner()}
     reduire(f,function(p){PHOTOS.push(p);dessiner();pomper();suivant()})})()};
@@ -133,7 +133,7 @@ function erreur(f){if(!f.horsHektor&&!f.ref)return"Indiquez la référence Hekto
 var ENV="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8),EN_COURS={},ERR=null,SUITE=null;
 function pomper(){
   PHOTOS.forEach(function(p,i){var rang=i+1;
-    if(p.pos===rang||p.envoi===rang||EN_COURS[rang]||Object.keys(EN_COURS).length>=4)return;
+    if(p.pos===rang||p.envoi===rang||EN_COURS[rang]||Object.keys(EN_COURS).length>=6)return;
     EN_COURS[rang]=true;p.envoi=rang;
     appel("envoyerPhoto",[CLE,ENV,rang,p.data],function(){delete EN_COURS[rang];p.envoi=0;PHOTOS.forEach(function(q){if(q.pos===rang)q.pos=0});p.pos=rang;pomper();verifier()},
       function(x){delete EN_COURS[rang];p.envoi=0;ERR=x;pomper();verifier()})});
