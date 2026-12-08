@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Photos SEI"><meta name="theme-color" content="#273D9A"><title>Photos Insta · SEI</title></head><body>
 <style>
 :root{--navy:#273D9A;--lime:#D8ED19;--ink:#14171f;--gris:#5d6371;--fond:#f2f3f6;--ko:#b3261e}
 *{box-sizing:border-box}
@@ -50,10 +52,10 @@ textarea{min-height:70px;resize:vertical}
     <div class="seg" id="transaction"><button type="button" data-v="vente" class="on">À vendre</button><button type="button" data-v="location">À louer</button></div>
     <div class="ligne">
       <label>Type<select id="type"><option value="appartement">Appartement</option><option value="maison">Maison</option><option value="studio">Studio</option><option value="terrain">Terrain</option><option value="local">Local</option><option value="parking">Parking</option></select></label>
-      <label>Ville<input type="text" id="ville" autocomplete="off"></label>
+      <label>Ville <small>tapez, choisissez dans la liste</small><input type="text" id="ville" autocomplete="off" list="villes"></label><datalist id="villes"></datalist>
     </div>
     <div class="ligne">
-      <label>Code postal<input type="text" id="cp" inputmode="numeric" maxlength="5"></label>
+      <label>Code postal<input type="text" id="cp" inputmode="numeric" maxlength="5" list="cps"></label><datalist id="cps"></datalist>
       <label><span id="lPrix">Prix (€)</span><input type="number" id="prix" inputmode="numeric"></label>
     </div>
     <div class="ligne">
@@ -64,17 +66,14 @@ textarea{min-height:70px;resize:vertical}
       <label>Chambres <small>facultatif</small><input type="number" id="chambres" inputmode="numeric"></label>
       <label>Terrain (m²) <small>facultatif</small><input type="number" id="terrain" inputmode="numeric"></label>
     </div>
-    <div class="ligne">
-      <label>DPE<select id="dpe"><option value="">choisir</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></label>
-      <label>GES<select id="ges"><option value="">choisir</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></label>
-    </div>
+    <label><span id="lDpe">DPE</span> <small>le GES s'aligne tout seul</small><select id="dpe"><option value="">choisir</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></label>
     <div id="blocVente">
       <label>Honoraires<select id="honoraires"><option value="inclus">Inclus dans le prix (charge vendeur)</option><option value="acquereur">À la charge de l'acquéreur</option></select></label>
       <label id="lTaux" style="display:none;margin-top:10px">Taux d'honoraires (% TTC du prix hors honoraires)<input type="number" id="taux" inputmode="decimal"></label>
     </div>
     <div id="blocLoc" class="ligne" style="display:none">
-      <label>Charges (€/mois)<input type="number" id="charges" inputmode="numeric"></label>
-      <label>Honoraires (€)<input type="number" id="honorairesLoc" inputmode="numeric"></label>
+      <label>Charges (€/mois) <small>facultatif</small><input type="number" id="charges" inputmode="numeric"></label>
+      <label>Honoraires locataire<select id="honorairesLoc"><option value="12">12 €/m² TTC</option><option value="15">15 €/m² TTC</option></select></label>
     </div>
     <label>Description <small>facultatif, 2 ou 3 phrases</small><textarea id="description"></textarea></label>
   </div>
@@ -107,12 +106,12 @@ try{$("#par").value=localStorage.getItem("sei-par")||""}catch(e){}
 $("#hors").onchange=function(){$("#fiche").style.display=this.checked?"flex":"none"};
 [].forEach.call(document.querySelectorAll("#transaction button"),function(b){b.onclick=function(){
   TRANS=b.getAttribute("data-v");[].forEach.call(document.querySelectorAll("#transaction button"),function(x){x.className=x===b?"on":""});
-  var loc=TRANS==="location";$("#blocVente").style.display=loc?"none":"block";$("#blocLoc").style.display=loc?"grid":"none";$("#lPrix").textContent=loc?"Loyer charges comprises (€)":"Prix (€)"}});
+  var loc=TRANS==="location";$("#blocVente").style.display=loc?"none":"block";$("#blocLoc").style.display=loc?"grid":"none";$("#lPrix").textContent=loc?"Loyer charges comprises (€)":"Prix (€)";$("#lDpe").textContent=loc?"DPE (facultatif)":"DPE"}});
 $("#honoraires").onchange=function(){$("#lTaux").style.display=this.value==="acquereur"?"flex":"none"};
-// photo réduite sur le téléphone (1600 px sur le grand côté) : envoi rapide, même en 4G
+// photo réduite sur le téléphone (1350 px sur le grand côté, assez pour un post 1080x1350) : envoi rapide, même en 4G
 function reduire(f,ok){var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){
-  var k=Math.min(1,1600/Math.max(img.width,img.height)),l=Math.round(img.width*k),h=Math.round(img.height*k),c=document.createElement("canvas");
-  c.width=l;c.height=h;c.getContext("2d").drawImage(img,0,0,l,h);var u=c.toDataURL("image/jpeg",.82);ok({url:u,data:u.split(",")[1],horizontale:l>h*1.05})};img.src=r.result};r.readAsDataURL(f)}
+  var k=Math.min(1,1350/Math.max(img.width,img.height)),l=Math.round(img.width*k),h=Math.round(img.height*k),c=document.createElement("canvas");
+  c.width=l;c.height=h;c.getContext("2d").drawImage(img,0,0,l,h);var u=c.toDataURL("image/jpeg",.8);ok({url:u,data:u.split(",")[1],horizontale:l>h*1.05})};img.src=r.result};r.readAsDataURL(f)}
 $("#fichiers").onchange=function(){var fs=[].slice.call(this.files),inp=this;
   (function suivant(){var f=fs.shift();if(!f){inp.value="";return dessiner()}if(PHOTOS.length>=10){msg("10 photos maximum.","ko");inp.value="";return dessiner()}
     reduire(f,function(p){PHOTOS.push(p);dessiner();suivant()})})()};
@@ -122,20 +121,33 @@ function dessiner(){var g=$("#grille");g.innerHTML="";PHOTOS.forEach(function(p,
   if(i)d.querySelector(".prem").onclick=function(){PHOTOS.unshift(PHOTOS.splice(i,1)[0]);dessiner()};g.appendChild(d)})}
 function val(id){return $("#"+id).value.trim()}
 function fiche(){var hors=$("#hors").checked,f={ref:val("ref"),horsHektor:hors,envoyePar:val("par")};
-  if(hors){f.transaction=TRANS;["type","ville","cp","prix","surface","pieces","chambres","terrain","dpe","ges","description"].forEach(function(k){f[k]=val(k)});
+  if(hors){f.transaction=TRANS;["type","ville","cp","prix","surface","pieces","chambres","terrain","dpe","description"].forEach(function(k){f[k]=val(k)});f.ges=f.dpe;
     if(TRANS==="vente"){f.honoraires=val("honoraires");f.taux=val("taux")}else{f.charges=val("charges");f.honoraires=val("honorairesLoc")}}
   return f}
 function erreur(f){if(!f.horsHektor&&!f.ref)return"Indiquez la référence Hektor, ou cochez « pas sur Hektor ».";
-  if(f.horsHektor){var m=[];if(!f.ville)m.push("ville");if(!f.prix)m.push(TRANS==="location"?"loyer":"prix");if(!f.surface)m.push("surface");if(!f.pieces&&f.type!=="terrain"&&f.type!=="parking")m.push("pièces");if(!f.dpe&&f.type!=="terrain"&&f.type!=="parking")m.push("DPE");
+  if(f.horsHektor){var m=[];if(!f.ville)m.push("ville");if(!f.prix)m.push(TRANS==="location"?"loyer":"prix");if(!f.surface)m.push("surface");if(!f.pieces&&f.type!=="terrain"&&f.type!=="parking")m.push("pièces");if(!f.dpe&&TRANS==="vente"&&f.type!=="terrain"&&f.type!=="parking")m.push("DPE");
     if(TRANS==="vente"&&f.honoraires==="acquereur"&&!f.taux)m.push("taux d'honoraires");if(m.length)return"À remplir : "+m.join(", ")+"."}
   if(PHOTOS.length<3)return"Ajoutez au moins 3 photos.";return""}
 $("#envoyer").onclick=function(){var f=fiche(),e=erreur(f);if(e){msg(e,"ko");return}
   try{localStorage.setItem("sei-par",f.envoyePar)}catch(x){}
   var b=this,id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8),n=0;b.disabled=true;
   function echec(x){b.disabled=false;b.textContent="Réessayer";msg("Erreur : "+(x&&x.message||x)+". Vérifiez la connexion puis réessayez.","ko")}
-  (function suivant(){if(n>=PHOTOS.length){b.textContent="Finalisation…";
-      return appel("terminerEnvoi",[CLE,id,f,PHOTOS.length],function(){PHOTOS=[];dessiner();$("#ref").value="";b.disabled=false;b.textContent="Envoyer un autre bien";
-        msg("Bien reçu, merci ! Le post sera fabriqué demain matin et vous sera proposé à la validation.","ok")},echec)}
-    b.textContent="Envoi de la photo "+(n+1)+" sur "+PHOTOS.length+"…";
-    appel("envoyerPhoto",[CLE,id,n+1,PHOTOS[n].data],function(){n++;suivant()},echec)})()};
+  var total=PHOTOS.length,fait=0,pris=0,ko=false;
+  function finir(){b.textContent="Finalisation…";
+    appel("terminerEnvoi",[CLE,id,f,total],function(){PHOTOS=[];dessiner();$("#ref").value="";b.disabled=false;b.textContent="Envoyer un autre bien";
+      msg("Bien reçu, merci ! Le post sera fabriqué demain matin et vous sera proposé à la validation.","ok")},echec)}
+  // 4 photos envoyées en même temps : bien plus rapide qu'une par une
+  function suivante(){if(ko||pris>=total)return;var i=pris++;
+    appel("envoyerPhoto",[CLE,id,i+1,PHOTOS[i].data],function(){fait++;b.textContent="Envoi des photos : "+fait+" sur "+total+"…";if(fait===total)finir();else suivante()},function(x){if(!ko){ko=true;echec(x)}})}
+  b.textContent="Envoi des photos : 0 sur "+total+"…";for(var k=0;k<4;k++)suivante()};
+// ville : suggestions + code postal automatiques (base officielle geo.api.gouv.fr)
+(function(){var T=0,COM={};
+  function maj(c){$("#ville").value=c.nom;var cps=c.codesPostaux||[];$("#cps").innerHTML=cps.map(function(x){return"<option value='"+x+"'>"}).join("");if(cps.length)$("#cp").value=cps[0]}
+  function cherche(q,fin){fetch("https://geo.api.gouv.fr/communes?nom="+encodeURIComponent(q)+"&fields=nom,codesPostaux&boost=population&limit=6").then(function(r){return r.json()}).then(fin).catch(function(){})}
+  $("#ville").oninput=function(){var q=this.value.trim();clearTimeout(T);if(q.length<2)return;
+    T=setTimeout(function(){cherche(q,function(l){COM={};$("#villes").innerHTML=l.map(function(c){COM[c.nom]=c;return"<option value=\""+c.nom+"\">"}).join("");if(COM[$("#ville").value])maj(COM[$("#ville").value])})},200)};
+  $("#ville").onchange=function(){var q=this.value.trim();if(!q)return;if(COM[q])return maj(COM[q]);cherche(q,function(l){if(l[0])maj(l[0])})};
+})();
 </script>
+
+</body></html>
