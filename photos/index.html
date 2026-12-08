@@ -1,0 +1,141 @@
+<style>
+:root{--navy:#273D9A;--lime:#D8ED19;--ink:#14171f;--gris:#5d6371;--fond:#f2f3f6;--ko:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fond);color:var(--ink)}
+.wrap{max-width:560px;margin:0 auto;padding:26px 16px 60px}
+h1{font-size:28px;letter-spacing:-.03em;line-height:1.1;margin:0 0 8px}
+.intro{color:var(--gris);font-size:15px;line-height:1.5;margin:0 0 18px}
+.carte{background:#fff;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 16px 40px rgba(0,0,0,.05);margin-bottom:14px}
+h2{font-size:16px;margin:0;letter-spacing:-.01em}
+label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:6px}
+label small,.aide{font-weight:500;color:var(--gris);font-size:13px;line-height:1.4}
+input[type=text],input[type=number],select,textarea{font:inherit;font-size:16px;padding:12px;border:1px solid #d9dbe2;border-radius:12px;width:100%;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+.ligne{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.coche{flex-direction:row;align-items:center;gap:10px;font-weight:600}
+.coche input{width:20px;height:20px;margin:0;accent-color:var(--navy)}
+.seg{display:flex;background:var(--fond);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;font:inherit;font-weight:700;font-size:15px;border:0;border-radius:9px;padding:10px;background:none;color:var(--gris);cursor:pointer}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#fiche{display:none}
+.ajout{border:1.5px dashed #c5c9d3;border-radius:14px;padding:18px;text-align:center;color:var(--navy);font-weight:700;cursor:pointer}
+.ajout input{display:none}
+.grille{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ph{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#dde0e6}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.num{position:absolute;top:6px;left:6px;background:var(--navy);color:#fff;font-size:12px;font-weight:800;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;padding:0 6px}
+.ph.couv .num{background:var(--lime);color:var(--ink)}
+.hz{position:absolute;bottom:6px;left:6px;right:6px;background:rgba(0,0,0,.6);color:#fff;font-size:10.5px;font-weight:600;border-radius:6px;padding:3px 5px;text-align:center}
+.ph button{position:absolute;border:0;background:rgba(255,255,255,.92);border-radius:50%;width:28px;height:28px;font-size:15px;line-height:1;cursor:pointer;padding:0}
+.ph .x{top:6px;right:6px}
+.ph .prem{top:38px;right:6px;font-size:13px}
+.btn{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:14px;padding:15px;background:var(--lime);color:var(--ink);cursor:pointer;width:100%}
+.btn:disabled{opacity:.5}
+#msg{margin:0;font-weight:600;font-size:15px;line-height:1.4}
+#msg.ok{background:#e6f6ec;color:#14532d;border-radius:12px;padding:12px 14px}
+#msg.ko{color:var(--ko)}
+</style>
+<div class="wrap" id="page">
+  <h1>Photos Insta</h1>
+  <p class="intro">Envoyez les photos <b>verticales</b> d'un bien. Le post Instagram est fabriqué tout seul le lendemain matin et vous est proposé à la validation.</p>
+
+  <div class="carte">
+    <h2>Quel bien ?</h2>
+    <label>Référence Hektor <small>Le prix, le DPE et la ville sont repris d'Hektor : seules les photos changent.</small><input type="text" id="ref" autocomplete="off" placeholder="ex. 23077"></label>
+    <label class="coche"><input type="checkbox" id="hors"> Ce bien n'est pas (encore) sur Hektor</label>
+  </div>
+
+  <div class="carte" id="fiche">
+    <h2>Fiche du bien</h2>
+    <div class="seg" id="transaction"><button type="button" data-v="vente" class="on">À vendre</button><button type="button" data-v="location">À louer</button></div>
+    <div class="ligne">
+      <label>Type<select id="type"><option value="appartement">Appartement</option><option value="maison">Maison</option><option value="studio">Studio</option><option value="terrain">Terrain</option><option value="local">Local</option><option value="parking">Parking</option></select></label>
+      <label>Ville<input type="text" id="ville" autocomplete="off"></label>
+    </div>
+    <div class="ligne">
+      <label>Code postal<input type="text" id="cp" inputmode="numeric" maxlength="5"></label>
+      <label><span id="lPrix">Prix (€)</span><input type="number" id="prix" inputmode="numeric"></label>
+    </div>
+    <div class="ligne">
+      <label>Surface (m²)<input type="number" id="surface" inputmode="decimal"></label>
+      <label>Pièces<input type="number" id="pieces" inputmode="numeric"></label>
+    </div>
+    <div class="ligne">
+      <label>Chambres <small>facultatif</small><input type="number" id="chambres" inputmode="numeric"></label>
+      <label>Terrain (m²) <small>facultatif</small><input type="number" id="terrain" inputmode="numeric"></label>
+    </div>
+    <div class="ligne">
+      <label>DPE<select id="dpe"><option value="">choisir</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></label>
+      <label>GES<select id="ges"><option value="">choisir</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></label>
+    </div>
+    <div id="blocVente">
+      <label>Honoraires<select id="honoraires"><option value="inclus">Inclus dans le prix (charge vendeur)</option><option value="acquereur">À la charge de l'acquéreur</option></select></label>
+      <label id="lTaux" style="display:none;margin-top:10px">Taux d'honoraires (% TTC du prix hors honoraires)<input type="number" id="taux" inputmode="decimal"></label>
+    </div>
+    <div id="blocLoc" class="ligne" style="display:none">
+      <label>Charges (€/mois)<input type="number" id="charges" inputmode="numeric"></label>
+      <label>Honoraires (€)<input type="number" id="honorairesLoc" inputmode="numeric"></label>
+    </div>
+    <label>Description <small>facultatif, 2 ou 3 phrases</small><textarea id="description"></textarea></label>
+  </div>
+
+  <div class="carte">
+    <h2>Photos</h2>
+    <p class="aide">De 3 à 10 photos, dans l'ordre du carrousel. La n°1 est la couverture : touchez ★ pour en choisir une autre.</p>
+    <label class="ajout">+ Ajouter des photos<input type="file" id="fichiers" accept="image/*" multiple></label>
+    <div class="grille" id="grille"></div>
+  </div>
+
+  <div class="carte">
+    <label>Votre prénom <small>pour savoir qui a envoyé</small><input type="text" id="par" autocomplete="given-name"></label>
+    <button class="btn" id="envoyer">Envoyer</button>
+    <p id="msg"></p>
+  </div>
+</div>
+<script>
+var CLE=new URLSearchParams(location.search).get("k")||"",API="https://script.google.com/macros/s/AKfycbwWCMQ6iUEDvBLqEJLtGmm555fb7KdMO2YPhvt8lCFTBTU2N-dKckGHecOWYcHOkg/exec",PHOTOS=[],TRANS="vente";
+// deux modes : page de la fiche Google (google.script.run) ou page seule (fetch vers le script, sans cookies : marche avec plusieurs comptes Google)
+function appel(nom,args,ok,ko){
+  if(!API){var r=google.script.run.withFailureHandler(ko).withSuccessHandler(ok);return r[nom].apply(r,args)}
+  var corps=nom==="envoyerPhoto"?{action:"photoEnvoyer",cle:args[0],envoi:args[1],n:args[2],data:args[3]}:{action:"photoTerminer",cle:args[0],envoi:args[1],fiche:args[2],nb:args[3]};
+  fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(corps)})
+    .then(function(r){return r.json()}).then(function(j){if(j&&j.ok)ok();else ko(new Error(j&&j.erreur||"refusé"))}).catch(ko)}
+var $=function(s){return document.querySelector(s)};
+function msg(t,c){var m=$("#msg");m.textContent=t;m.className=c||""}
+if(!CLE){$("#page").innerHTML="<p id='msg' class='ko' style='padding:24px'>Lien invalide : demandez le bon lien à l'agence.</p>"}
+try{$("#par").value=localStorage.getItem("sei-par")||""}catch(e){}
+$("#hors").onchange=function(){$("#fiche").style.display=this.checked?"flex":"none"};
+[].forEach.call(document.querySelectorAll("#transaction button"),function(b){b.onclick=function(){
+  TRANS=b.getAttribute("data-v");[].forEach.call(document.querySelectorAll("#transaction button"),function(x){x.className=x===b?"on":""});
+  var loc=TRANS==="location";$("#blocVente").style.display=loc?"none":"block";$("#blocLoc").style.display=loc?"grid":"none";$("#lPrix").textContent=loc?"Loyer charges comprises (€)":"Prix (€)"}});
+$("#honoraires").onchange=function(){$("#lTaux").style.display=this.value==="acquereur"?"flex":"none"};
+// photo réduite sur le téléphone (1600 px sur le grand côté) : envoi rapide, même en 4G
+function reduire(f,ok){var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){
+  var k=Math.min(1,1600/Math.max(img.width,img.height)),l=Math.round(img.width*k),h=Math.round(img.height*k),c=document.createElement("canvas");
+  c.width=l;c.height=h;c.getContext("2d").drawImage(img,0,0,l,h);var u=c.toDataURL("image/jpeg",.82);ok({url:u,data:u.split(",")[1],horizontale:l>h*1.05})};img.src=r.result};r.readAsDataURL(f)}
+$("#fichiers").onchange=function(){var fs=[].slice.call(this.files),inp=this;
+  (function suivant(){var f=fs.shift();if(!f){inp.value="";return dessiner()}if(PHOTOS.length>=10){msg("10 photos maximum.","ko");inp.value="";return dessiner()}
+    reduire(f,function(p){PHOTOS.push(p);dessiner();suivant()})})()};
+function dessiner(){var g=$("#grille");g.innerHTML="";PHOTOS.forEach(function(p,i){var d=document.createElement("div");d.className="ph"+(i===0?" couv":"");
+  d.innerHTML="<img src='"+p.url+"' alt=''><span class='num'>"+(i===0?"Couverture":i+1)+"</span>"+(p.horizontale?"<span class='hz'>horizontale : sera recadrée</span>":"")+"<button class='x' type='button' aria-label='Retirer'>×</button>"+(i?"<button class='prem' type='button' aria-label='Mettre en couverture'>★</button>":"");
+  d.querySelector(".x").onclick=function(){PHOTOS.splice(i,1);dessiner()};
+  if(i)d.querySelector(".prem").onclick=function(){PHOTOS.unshift(PHOTOS.splice(i,1)[0]);dessiner()};g.appendChild(d)})}
+function val(id){return $("#"+id).value.trim()}
+function fiche(){var hors=$("#hors").checked,f={ref:val("ref"),horsHektor:hors,envoyePar:val("par")};
+  if(hors){f.transaction=TRANS;["type","ville","cp","prix","surface","pieces","chambres","terrain","dpe","ges","description"].forEach(function(k){f[k]=val(k)});
+    if(TRANS==="vente"){f.honoraires=val("honoraires");f.taux=val("taux")}else{f.charges=val("charges");f.honoraires=val("honorairesLoc")}}
+  return f}
+function erreur(f){if(!f.horsHektor&&!f.ref)return"Indiquez la référence Hektor, ou cochez « pas sur Hektor ».";
+  if(f.horsHektor){var m=[];if(!f.ville)m.push("ville");if(!f.prix)m.push(TRANS==="location"?"loyer":"prix");if(!f.surface)m.push("surface");if(!f.pieces&&f.type!=="terrain"&&f.type!=="parking")m.push("pièces");if(!f.dpe&&f.type!=="terrain"&&f.type!=="parking")m.push("DPE");
+    if(TRANS==="vente"&&f.honoraires==="acquereur"&&!f.taux)m.push("taux d'honoraires");if(m.length)return"À remplir : "+m.join(", ")+"."}
+  if(PHOTOS.length<3)return"Ajoutez au moins 3 photos.";return""}
+$("#envoyer").onclick=function(){var f=fiche(),e=erreur(f);if(e){msg(e,"ko");return}
+  try{localStorage.setItem("sei-par",f.envoyePar)}catch(x){}
+  var b=this,id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8),n=0;b.disabled=true;
+  function echec(x){b.disabled=false;b.textContent="Réessayer";msg("Erreur : "+(x&&x.message||x)+". Vérifiez la connexion puis réessayez.","ko")}
+  (function suivant(){if(n>=PHOTOS.length){b.textContent="Finalisation…";
+      return appel("terminerEnvoi",[CLE,id,f,PHOTOS.length],function(){PHOTOS=[];dessiner();$("#ref").value="";b.disabled=false;b.textContent="Envoyer un autre bien";
+        msg("Bien reçu, merci ! Le post sera fabriqué demain matin et vous sera proposé à la validation.","ok")},echec)}
+    b.textContent="Envoi de la photo "+(n+1)+" sur "+PHOTOS.length+"…";
+    appel("envoyerPhoto",[CLE,id,n+1,PHOTOS[n].data],function(){n++;suivant()},echec)})()};
+</script>
