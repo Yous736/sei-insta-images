@@ -89,7 +89,7 @@ dialog.insta{padding:0;width:min(440px,94vw);max-width:none;max-height:94vh;over
   <div class="pied"><label class="choix"><input type="checkbox" id="vueCoche"> Publier ce post</label><span class="quand" id="vueQuand"></span></div>
 </dialog>
 <script>
-var IDS={lot:(new URLSearchParams(location.search).get("lot")||"").replace(/[^w-]/g,""),t:(new URLSearchParams(location.search).get("t")||"").replace(/[^w-]/g,"")},API="https://script.google.com/macros/s/AKfycbwWCMQ6iUEDvBLqEJLtGmm555fb7KdMO2YPhvt8lCFTBTU2N-dKckGHecOWYcHOkg/exec",posts=[],LIBRES=[],OCCUPES=[],AUJ="",HEURES=["18:00","18:15","18:30","18:45","19:00"],LIB={vente:"À vendre",location:"À louer",sousoffre:"Sous offre",conseil:"Conseil"};
+var IDS={lot:(new URLSearchParams(location.search).get("lot")||"").replace(/[^A-Za-z0-9_-]/g,""),t:(new URLSearchParams(location.search).get("t")||"").replace(/[^A-Za-z0-9_-]/g,"")},API="https://script.google.com/macros/s/AKfycbwWCMQ6iUEDvBLqEJLtGmm555fb7KdMO2YPhvt8lCFTBTU2N-dKckGHecOWYcHOkg/exec",posts=[],LIBRES=[],OCCUPES=[],AUJ="",HEURES=["18:00","18:15","18:30","18:45","19:00"],LIB={vente:"À vendre",location:"À louer",sousoffre:"Sous offre",conseil:"Conseil"};
 // deux modes : page de la fiche Google (google.script.run) ou page seule (fetch vers le script, sans cookies : marche avec plusieurs comptes Google)
 function appel(nom,args,ok,ko){
   if(!API){var r=google.script.run.withFailureHandler(ko).withSuccessHandler(ok);return r[nom].apply(r,args)}
