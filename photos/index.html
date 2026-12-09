@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Photos SEI"><meta name="theme-color" content="#273D9A"><title>Photos Insta · SEI</title></head><body>
 <style>
 :root{--navy:#273D9A;--lime:#D8ED19;--ink:#14171f;--gris:#5d6371;--fond:#f2f3f6;--ko:#b3261e}
-*{box-sizing:border-box}
+*{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fond);color:var(--ink)}
 .wrap{max-width:560px;margin:0 auto;padding:26px 16px 60px}
 h1{font-size:28px;letter-spacing:-.03em;line-height:1.1;margin:0 0 8px}
@@ -36,10 +36,14 @@ textarea{min-height:70px;resize:vertical}
 #msg{margin:0;font-weight:600;font-size:15px;line-height:1.4}
 #msg.ok{background:#e6f6ec;color:#14532d;border-radius:12px;padding:12px 14px}
 #msg.ko{color:var(--ko)}
+.vid{display:flex;align-items:center;gap:12px;background:var(--fond);border-radius:14px;padding:12px 14px}
+.vid b{display:block;font-size:14px}.vid span{color:var(--gris);font-size:13px}.vid div{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.vid button{border:0;background:#fff;border-radius:50%;width:30px;height:30px;font-size:16px;cursor:pointer}
+.barre{height:6px;border-radius:3px;background:#dde0e6;overflow:hidden;margin-top:6px}.barre i{display:block;height:100%;width:0;background:var(--navy);transition:width .3s}
 </style>
 <div class="wrap" id="page">
   <h1>Photos Insta</h1>
-  <p class="intro">Envoyez les photos <b>verticales</b> d'un bien. Le post Instagram est fabriqué tout seul le lendemain matin et vous est proposé à la validation.</p>
+  <p class="intro">Envoyez les photos <b>verticales</b> d'un bien, et si vous voulez une petite vidéo. Les posts Instagram sont fabriqués tout seuls et vous sont proposés à la validation : un carrousel pour les photos, un reel avec voix off pour la vidéo.</p>
 
   <div class="carte">
     <h2>Quel bien ?</h2>
@@ -86,6 +90,13 @@ textarea{min-height:70px;resize:vertical}
   </div>
 
   <div class="carte">
+    <h2>Vidéo de visite <small style="font-weight:500;color:var(--gris)">facultatif</small></h2>
+    <p class="aide">Une vidéo <b>verticale</b> de 15 à 45 secondes, sans parler : elle devient un reel monté avec une voix off qui présente le bien. Au-delà, seul le début est gardé.</p>
+    <label class="ajout" id="ajoutVid">+ Ajouter une vidéo<input type="file" id="video" accept="video/*"></label>
+    <div class="vid" id="vid" hidden><div><b id="vNom"></b><span id="vInfo"></span><div class="barre"><i id="vBarre"></i></div></div><button type="button" id="vX" aria-label="Retirer la vidéo">×</button></div>
+  </div>
+
+  <div class="carte">
     <label>Votre prénom <small>pour savoir qui a envoyé</small><input type="text" id="par" autocomplete="given-name"></label>
     <button class="btn" id="envoyer">Envoyer</button>
     <p id="msg"></p>
@@ -96,7 +107,7 @@ var CLE=new URLSearchParams(location.search).get("k")||"",API="https://script.go
 // deux modes : page de la fiche Google (google.script.run) ou page seule (fetch vers le script, sans cookies : marche avec plusieurs comptes Google)
 function appel(nom,args,ok,ko){
   if(!API){var r=google.script.run.withFailureHandler(ko).withSuccessHandler(ok);return r[nom].apply(r,args)}
-  var corps=nom==="envoyerPhoto"?{action:"photoEnvoyer",cle:args[0],envoi:args[1],n:args[2],data:args[3]}:{action:"photoTerminer",cle:args[0],envoi:args[1],fiche:args[2],nb:args[3]};
+  var corps=nom==="envoyerPhoto"?{action:"photoEnvoyer",cle:args[0],envoi:args[1],n:args[2],data:args[3]}:nom==="envoyerVideo"?{action:"photoVideo",cle:args[0],envoi:args[1],k:args[2],data:args[3]}:{action:"photoTerminer",cle:args[0],envoi:args[1],fiche:args[2],nb:args[3],nbv:args[4]};
   fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(corps)})
     .then(function(r){return r.json()}).then(function(j){if(j&&j.ok)ok();else ko(new Error(j&&j.erreur||"refusé"))}).catch(ko)}
 var $=function(s){return document.querySelector(s)};
@@ -127,7 +138,8 @@ function fiche(){var hors=$("#hors").checked,f={ref:val("ref"),horsHektor:hors,e
 function erreur(f){if(!f.horsHektor&&!f.ref)return"Indiquez la référence Hektor, ou cochez « pas sur Hektor ».";
   if(f.horsHektor){var m=[];if(!f.ville)m.push("ville");if(!f.prix)m.push(TRANS==="location"?"loyer":"prix");if(!f.surface)m.push("surface");if(!f.pieces&&f.type!=="terrain"&&f.type!=="parking")m.push("pièces");if(!f.dpe&&TRANS==="vente"&&f.type!=="terrain"&&f.type!=="parking")m.push("DPE");
     if(TRANS==="vente"&&f.honoraires==="acquereur"&&!f.taux)m.push("taux d'honoraires");if(m.length)return"À remplir : "+m.join(", ")+"."}
-  if(PHOTOS.length<3)return"Ajoutez au moins 3 photos.";return""}
+  if(VID&&VID.trop)return"Vidéo trop lourde (450 Mo maximum) : filmez en 1080p ou raccourcissez-la.";
+  if(PHOTOS.length<3&&!(VID&&!f.horsHektor&&f.ref))return VID?"Vidéo seule : indiquez la référence Hektor, ou ajoutez au moins 3 photos.":"Ajoutez au moins 3 photos.";return""}
 // envoi en arrière-plan dès le choix des photos : au clic sur « Envoyer », il ne reste presque rien à transmettre.
 // Chaque photo est envoyée à sa place (n° = rang). Si l'ordre change, seules les photos déplacées repartent.
 var ENV="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8),EN_COURS={},ERR=null,SUITE=null;
@@ -138,18 +150,35 @@ function pomper(){
     appel("envoyerPhoto",[CLE,ENV,rang,p.data],function(){delete EN_COURS[rang];p.envoi=0;PHOTOS.forEach(function(q){if(q.pos===rang)q.pos=0});p.pos=rang;pomper();verifier()},
       function(x){delete EN_COURS[rang];p.envoi=0;ERR=x;pomper();verifier()})});
   progres()}
-function pretes(){return PHOTOS.every(function(p,i){return p.pos===i+1})&&!Object.keys(EN_COURS).length}
-function progres(){var b=$("#envoyer");if(!SUITE)return;var f=PHOTOS.filter(function(p,i){return p.pos===i+1}).length;b.textContent="Envoi des photos : "+f+" sur "+PHOTOS.length+"…"}
+function pretes(){return PHOTOS.every(function(p,i){return p.pos===i+1})&&!Object.keys(EN_COURS).length&&(!VID||VID.faits===VID.n)}
+function progres(){var b=$("#envoyer");if(!SUITE)return;var f=PHOTOS.filter(function(p,i){return p.pos===i+1}).length;
+  b.textContent=(PHOTOS.length?"Photos : "+f+" sur "+PHOTOS.length:"")+(VID?(PHOTOS.length?" · ":"")+"vidéo : "+Math.floor(100*VID.faits/VID.n)+" %":"")+"…"}
+// VIDÉO : découpée en morceaux de 2,8 Mo envoyés en arrière-plan dès le choix (3 à la fois), comme les photos
+var MORCEAU=2800000,VID=null;
+function lireMorceau(v,k,ok){var r=new FileReader();r.onload=function(){ok(String(r.result).split(",")[1]||"")};r.onerror=function(){ok(null)};r.readAsDataURL(v.file.slice((k-1)*MORCEAU,k*MORCEAU))}
+function pomperVideo(){var v=VID;if(!v||v.trop)return;
+  for(var k=1;k<=v.n&&v.enCours<3;k++){if(v.ok[k]||v.part[k])continue;(function(k){v.part[k]=true;v.enCours++;
+    lireMorceau(v,k,function(data){if(VID!==v)return;if(data===null){v.part[k]=false;v.enCours--;ERR=new Error("vidéo illisible");return verifier()}
+      appel("envoyerVideo",[CLE,ENV,k,data],function(){if(VID!==v)return;v.ok[k]=true;v.faits++;v.part[k]=false;v.enCours--;majVideo();pomperVideo();verifier()},
+        function(x){if(VID!==v)return;v.part[k]=false;v.enCours--;ERR=x;majVideo();verifier()})})})(k)}}
+function majVideo(){var v=VID;$("#vid").hidden=!v;$("#ajoutVid").hidden=!!v;if(!v)return;$("#vNom").textContent=v.file.name;
+  $("#vInfo").textContent=v.trop?"trop lourde : 450 Mo maximum":(Math.round(v.file.size/1e5)/10).toString().replace(".",",")+" Mo"+(v.duree?" · "+Math.round(v.duree)+" s":"")+(v.faits===v.n?" · envoyée ✓":" · envoi "+Math.floor(100*v.faits/v.n)+" %");
+  $("#vBarre").style.width=(100*v.faits/v.n)+"%";progres()}
+$("#video").onchange=function(){var f=this.files[0];this.value="";if(!f)return;
+  VID={file:f,n:Math.max(1,Math.ceil(f.size/MORCEAU)),faits:0,ok:{},part:{},enCours:0,trop:f.size>450e6};
+  var v=VID,el=document.createElement("video");el.preload="metadata";el.onloadedmetadata=function(){v.duree=el.duration;URL.revokeObjectURL(el.src);majVideo()};el.src=URL.createObjectURL(f);
+  majVideo();pomperVideo()};
+$("#vX").onclick=function(){VID=null;majVideo()};
 function verifier(){if(!SUITE)return;if(ERR){var x=ERR;ERR=null;var s=SUITE;SUITE=null;return s.echec(x)}
   progres();if(pretes()){var s=SUITE;SUITE=null;s.finir()}}
 $("#envoyer").onclick=function(){var f=fiche(),e=erreur(f);if(e){msg(e,"ko");return}
   try{localStorage.setItem("sei-par",f.envoyePar)}catch(x){}
-  var b=this,total=PHOTOS.length;b.disabled=true;
+  var b=this,total=PHOTOS.length,nbv=VID?VID.n:0;b.disabled=true;
   function echec(x){b.disabled=false;b.textContent="Réessayer";msg("Erreur : "+(x&&x.message||x)+". Vérifiez la connexion puis réessayez.","ko")}
   function finir(){b.textContent="Finalisation…";
-    appel("terminerEnvoi",[CLE,ENV,f,total],function(){PHOTOS=[];ENV="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);dessiner();$("#ref").value="";b.disabled=false;b.textContent="Envoyer un autre bien";
-      msg("Bien reçu, merci ! Le post sera fabriqué demain matin et vous sera proposé à la validation.","ok")},echec)}
-  SUITE={finir:finir,echec:echec};ERR=null;pomper();verifier()};
+    appel("terminerEnvoi",[CLE,ENV,f,total,nbv],function(){PHOTOS=[];VID=null;majVideo();ENV="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);dessiner();$("#ref").value="";b.disabled=false;b.textContent="Envoyer un autre bien";
+      msg("Bien reçu, merci ! "+(nbv?(total?"Le carrousel et le reel vidéo seront fabriqués dans quelques minutes, puis proposés":"Le reel vidéo sera fabriqué dans quelques minutes, puis proposé")+" à la validation.":"Le post sera fabriqué dans quelques minutes et vous sera proposé à la validation."),"ok")},echec)}
+  SUITE={finir:finir,echec:echec};ERR=null;pomper();pomperVideo();verifier()};
 // ville : suggestions + code postal automatiques (base officielle geo.api.gouv.fr)
 (function(){var T=0,COM={};
   function maj(c){$("#ville").value=c.nom;var cps=c.codesPostaux||[];$("#cps").innerHTML=cps.map(function(x){return"<option value='"+x+"'>"}).join("");if(cps.length)$("#cp").value=cps[0]}
