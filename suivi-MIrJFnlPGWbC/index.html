@@ -135,6 +135,7 @@ function changements(){var r={};cartes().forEach(function(a){var p=a.p,base=p.st
   if(ok!==base||a.choix||SERVEUR[p.id]){var x=r[p.id]={ok:ok};var mo=a.querySelector(".motif");if(!ok&&mo&&mo.value)x.motif=mo.value;
     if(ok&&a.choix){x.date=a.choix.date;x.heure=a.choix.heure;x.mode=a.choix.mode}}});return r}
 function nbChangements(){var r=changements(),n=0;Object.keys(r).forEach(function(id){var s=SERVEUR[id],x=r[id];if(!s||s.ok!==x.ok||(s.date||"")!==(x.date||"")||(s.heure||"")!==(x.heure||"")||(s.motif||"")!==(x.motif||""))n++});return n}
+function nbChangementsLocaux(){return cartes().some(function(a){return a.choix||coche(a)!==(a.p.statut!=="retiré")})}
 function maj(){var c=venir(),n=0;cartes().forEach(function(a){a.classList.toggle("off",!coche(a))});c.forEach(function(a){if(coche(a))n++});
   var ch=nbChangements(),b=$("#valider");
   $("#info").textContent=(c.length?n+" post"+(n>1?"s":"")+" sur "+c.length+(n>1?" partiront":" partira"):"Aucun post prévu")+(ch?" · "+ch+" changement"+(ch>1?"s":"")+" à valider":"");
@@ -243,7 +244,9 @@ function rendre(){var L=$("#liste");L.innerHTML="";
   majMenus();maj()}
 function charger(silencieux,apres){return fetch("data.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
   var neuf=!D||d.maj!==D.maj;D=d;if(!neuf)return d;
-  return (CLE&&D.api?api({action:"planningEnAttente",cle:CLE}).then(function(j){SERVEUR=j.decisions||{}}).catch(function(){}):Promise.resolve()).then(function(){rendre();return d})
+  // affichage immédiat, puis les choix déjà envoyés (pas encore appliqués) sont repris dès que le script Google répond
+  SERVEUR={};rendre();
+  return (CLE&&D.api?api({action:"planningEnAttente",cle:CLE}).then(function(j){SERVEUR=j.decisions||{};if(Object.keys(SERVEUR).length&&!nbChangementsLocaux())rendre()}).catch(function(){}):Promise.resolve()).then(function(){return d})
 }).catch(function(){if(!silencieux)$("#liste").innerHTML='<p class="vide">Planning illisible pour l\'instant, réessayez dans une minute.</p>'})}
 charger();
 // rafraîchi toutes les 2 minutes, sauf si une sélection est en cours
