@@ -25,22 +25,22 @@ h3 span{letter-spacing:0;text-transform:none;font-weight:500}
 .tout input{width:17px;height:17px;margin:0;accent-color:var(--navy)}
 .grille{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:620px){.grille{grid-template-columns:repeat(3,1fr)}}@media(min-width:900px){.grille{grid-template-columns:repeat(4,1fr)}}
-.post{position:relative;border-radius:16px;overflow:hidden;background:#dfe2ea;aspect-ratio:4/5;box-shadow:0 1px 3px rgba(0,0,0,.06),0 10px 24px rgba(0,0,0,.06);transition:filter .2s,opacity .2s;cursor:pointer}
-.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.post .sans{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;font-weight:700;font-size:15px;line-height:1.25;color:var(--navy);background:linear-gradient(160deg,#e9ecf6,#d7dcef)}
+.post{display:flex;flex-direction:column;gap:8px;min-width:0}
+.vis{position:relative;border-radius:16px;overflow:hidden;background:#dfe2ea;aspect-ratio:4/5;box-shadow:0 1px 3px rgba(0,0,0,.06),0 10px 24px rgba(0,0,0,.06);transition:filter .2s,opacity .2s;cursor:pointer}
+.sel{display:flex;align-items:center;gap:7px;font-weight:600;font-size:13px;cursor:pointer;user-select:none;padding:0 4px}.sel input{width:17px;height:17px;margin:0;accent-color:var(--navy);flex:none}
+.vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.vis .sans{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;font-weight:700;font-size:15px;line-height:1.25;color:var(--navy);background:linear-gradient(160deg,#e9ecf6,#d7dcef)}
 .date{position:absolute;left:8px;top:8px;background:#fff;border-radius:12px;padding:5px 9px 6px;text-align:center;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .date small{display:block;font-size:10px;font-weight:800;text-transform:uppercase;color:var(--gris);letter-spacing:.06em}
 .date b{display:block;font-size:22px;letter-spacing:-.04em;margin-top:2px}
 .date.chg{background:var(--orange)}.date.chg small{color:var(--ink)}
 .fmt{position:absolute;right:8px;top:8px;background:rgba(20,23,31,.72);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:5px 9px;backdrop-filter:blur(6px)}
 .cpt{position:absolute;right:8px;top:36px;background:rgba(20,23,31,.55);color:#fff;border-radius:99px;font-size:10.5px;font-weight:700;padding:3px 8px}
-.st{position:absolute;left:8px;bottom:8px;border-radius:99px;font-size:11px;font-weight:800;padding:5px 10px;background:#fff;color:var(--navy);max-width:calc(100% - 64px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{position:absolute;left:8px;bottom:8px;border-radius:99px;font-size:11px;font-weight:800;padding:5px 10px;background:#fff;color:var(--navy);max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st.publié{background:var(--ok);color:#fff}.st.simulation{background:#fff;color:var(--gris)}.st.non,.st.retard,.st.retiré{background:var(--rouge);color:#fff}
-.post.prochain{outline:3px solid var(--lime);outline-offset:-3px}.post.prochain .st{background:var(--lime);color:var(--ink)}
-.coche{position:absolute;right:8px;bottom:8px;width:38px;height:38px;border-radius:50%;background:var(--ok);color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .15s}
-.coche:active{transform:scale(.9)}
-.post.off{filter:grayscale(1);opacity:.55}.post.off .coche{background:var(--rouge)}
-.post.change{outline:3px solid var(--orange);outline-offset:-3px}
+.post.prochain .vis{outline:3px solid var(--lime);outline-offset:-3px}.post.prochain .st{background:var(--lime);color:var(--ink)}
+.post.off .vis{filter:grayscale(1);opacity:.55}
+.post.change .vis{outline:3px solid var(--orange);outline-offset:-3px}
 .attente{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center}
 .attente span{background:rgba(20,23,31,.8);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:6px 10px}
 .vide{color:var(--gris);text-align:center;padding:30px 0;grid-column:1/-1}
@@ -79,6 +79,7 @@ h3 span{letter-spacing:0;text-transform:none;font-weight:500}
 .jour.ok{box-shadow:inset 0 0 0 2px var(--navy)}.jour.on{background:var(--navy);color:#fff}.jour.on b,.jour.on i{color:#fff}
 .avert{font-size:12.5px;line-height:1.35;color:#7a4f00;background:#fff1c7;border-radius:10px;padding:8px 10px;margin:4px 0 8px}
 select{font:inherit;font-size:15px;padding:10px;border-radius:12px;border:1px solid #d7dae3;background:#fff}
+textarea.legtxt{min-height:240px;line-height:1.45}
 textarea{width:100%;font:inherit;font-size:14px;padding:10px;border:1px solid #d7dae3;border-radius:12px;min-height:60px;margin-top:6px}
 .lien{display:inline-block;margin-top:6px;color:var(--navy);font-weight:700;text-decoration:none}
 .conf{position:fixed;inset:0;z-index:20;background:rgba(10,12,20,.55);display:none;align-items:center;justify-content:center;padding:20px}.conf.on{display:flex}
@@ -108,8 +109,8 @@ function aVenir(){return D.posts.filter(function(p){return p.statut==='prévu'||
 // état d'un post : choix pas encore envoyés (choix), sinon envoyés mais pas encore appliqués (serveur), sinon le planning
 function base(p){return serveur[p.id]||{ok:p.statut!=='retiré'}}
 function cur(p){return choix[p.id]||base(p)}
-function pareil(a,b){return a.ok===b.ok&&(a.date||'')===(b.date||'')&&(a.heure||'')===(b.heure||'')&&(a.motif||'')===(b.motif||'')}
-function poser(p,c){if(c.ok&&c.date===p.date&&c.heure===(p.heure||'18:00')){delete c.date;delete c.heure;delete c.mode}
+function pareil(a,b){return a.ok===b.ok&&(a.date||'')===(b.date||'')&&(a.heure||'')===(b.heure||'')&&(a.motif||'')===(b.motif||'')&&(a.legende==null?'':a.legende)===(b.legende==null?'':b.legende)}
+function poser(p,c){if(c.legende===undefined&&cur(p).legende!=null)c.legende=cur(p).legende;if(c.legende!=null&&c.legende===(p.legende||''))delete c.legende;if(c.ok&&c.date===p.date&&c.heure===(p.heure||'18:00')){delete c.date;delete c.heure;delete c.mode}
   if(!c.ok){delete c.date;delete c.heure;delete c.mode}else delete c.motif;
   if(pareil(c,base(p)))delete choix[p.id];else choix[p.id]=c;rendre()}
 function basculer(id){var p=trouver(id),c=cur(p);poser(p,{ok:!c.ok,motif:c.motif})}
@@ -122,18 +123,18 @@ function carte(p,prochain){
  var att=!choix[p.id]&&serveur[p.id]?'<div class="attente"><span>'+(serveur[p.id].ok?(serveur[p.id].date?'Décalage en cours':s==='retiré'?'Remis, en cours':'En cours'):'Retrait en cours')+'</span></div>':'';
  var lab=prochain&&!off?'Prochain · '+e(c.heure||p.heure):s==='retiré'&&c.ok?'Remis':off&&s!=='retiré'?'Retiré':LIB[s]||e(s);
  var n=(p.images||[]).length;
- return '<div class="'+cls+'" data-id="'+e(p.id)+'">'+
+ return '<div class="'+cls+'"><div class="vis" data-id="'+e(p.id)+'">'+
   (p.visuel||n?'<img loading="lazy" src="'+e(p.visuel||p.images[0])+'" alt="">':'<div class="sans">'+e(p.titre)+'</div>')+
   '<div class="date'+(c.ok&&c.date?' chg':'')+'"><small>'+x.j+'</small><b>'+x.n+'</b><small>'+x.m+'</small></div><span class="fmt">'+(FMT[p.format]||e(p.format))+'</span>'+(n>1?'<span class="cpt">'+n+' slides</span>':'')+
   '<span class="st '+(off&&s!=='retiré'?'retiré':cl)+'">'+lab+'</span>'+att+
-  (mod?'<button class="coche" data-coche="'+e(p.id)+'" aria-label="Publier ou retirer">'+(off?'✕':'✓')+'</button>':'')+'</div>'}
+  '</div>'+(mod?'<label class="sel"><input type="checkbox" data-coche="'+e(p.id)+'"'+(off?'':' checked')+'> '+(s==='retiré'?'Remettre ce post':'Publier ce post')+'</label>':'')+'</div>'}
 function rendre(){
  if(!D)return;
  var av=aVenir(),pa=D.posts.filter(function(p){return p.statut!=='prévu'&&p.statut!=='en retard'}).reverse(),re=D.retires||[];
  var nOk=av.filter(function(p){return cur(p).ok}).length;
  $('n').innerHTML='<b>'+nOk+'</b> prévus · <b>'+D.resume.publies+'</b> publiés';
  var h=D.publicationActive?'':'<div class="alerte">Publication Instagram pas encore activée : rien ne part pour l’instant.</div>';
- h+='<p class="aide">Chaque post part tout seul à sa date. Touchez ✓ pour le retirer, ou le post pour le voir en entier, lire la légende et changer sa date. Puis « Valider la sélection ».</p>';
+ h+='<p class="aide">Chaque post part tout seul à sa date. Décochez « Publier ce post » pour le retirer. Touchez un visuel pour le voir en entier, modifier la légende ou changer la date. Puis « Valider la sélection ».</p>';
  h+='<h3>À venir · '+av.length+(av.length?'<label class="tout"><input type="checkbox" id="tout"'+(nOk===av.length?' checked':'')+'> Tout sélectionner</label>':'')+'</h3><div class="grille">'+(av.length?av.map(function(p,i){return carte(p,i===0)}).join(''):'<div class="vide">Rien de prévu</div>')+'</div>';
  if(re.length)h+='<h3>Retirés<span>'+re.length+'</span></h3><div class="grille">'+re.map(function(p){return carte(p,false)}).join('')+'</div>';
  h+='<h3>Déjà passé<span>'+pa.length+'</span></h3><div class="grille">'+(pa.length?pa.map(function(p){return carte(p,false)}).join(''):'<div class="vide">Rien n’est encore sorti</div>')+'</div>';
@@ -141,8 +142,8 @@ function rendre(){
  $('main').innerHTML=h;
  var t=$('tout');if(t){t.indeterminate=nOk>0&&nOk<av.length;t.onchange=function(){var v=this.checked;av.forEach(function(p){var c=cur(p);if(c.ok!==v)poser(p,{ok:v,date:c.date,heure:c.heure,mode:c.mode,motif:c.motif})});rendre()}}
  barre();if(ouvert)ouvrir(ouvert,true)}
-$('main').addEventListener('click',function(ev){var b=ev.target.closest('[data-coche]');if(b){ev.stopPropagation();basculer(b.getAttribute('data-coche'));return}
- var c=ev.target.closest('.post');if(c)ouvrir(c.getAttribute('data-id'))});
+$('main').addEventListener('change',function(ev){var b=ev.target.closest('[data-coche]');if(b)basculer(b.getAttribute('data-coche'))});
+$('main').addEventListener('click',function(ev){var c=ev.target.closest('.vis');if(c)ouvrir(c.getAttribute('data-id'))});
 // ---------- barre du bas ----------
 function barre(texte,classe){var n=nb(),b=$('barre'),v=$('valider');if(envoi||(suivi&&!texte&&!n))return;if(!texte&&n&&suivi){suivi=false;$('prog').className='prog'}
  if(texte){$('nbch').textContent=texte;$('nbch').className=classe||'';b.className='barre on';return}
@@ -187,20 +188,24 @@ function ouvrir(id,maj){var p=trouver(id);if(!p)return;if(!maj||ouvert!==id){if(
    h+='</div>';var av=avert(p,c);if(av)h+='<div class="avert">'+e(av)+'</div>';
    h+='<div class="actions"><select id="heure">'+HEURES.map(function(t){return '<option'+(t===hr?' selected':'')+' value="'+t+'">'+t.replace(':',' h ')+'</option>'}).join('')+'</select>'+(c.date?'<button class="btn gris" id="sansdate">Remettre la date d’origine</button>':'')+'</div>'}}
  if(p.verifier)h+='<div class="ver"><b>À vérifier :</b> '+e(p.verifier)+'</div>';
- if(p.legende)h+='<details'+(mod?'':' open')+'><summary>Voir la légende</summary><div class="leg">'+e(p.legende)+'</div></details>';
+ if(mod){var lg=c.legende!=null?c.legende:(p.legende||'');h+='<p class="lab">Légende'+(c.legende!=null?' <span class="sous">(modifiée)</span>':'')+'</p><p class="sous">Modifiez directement le texte : il part avec le post une fois validé.</p><textarea class="legtxt" id="leg">'+e(lg)+'</textarea>'+(c.legende!=null?'<div class="actions"><button class="btn gris" id="legorig">Remettre la légende d’origine</button></div>':'')}
+ else if(p.legende)h+='<details open><summary>Légende</summary><div class="leg">'+e(p.legende)+'</div></details>';
  if(p.lien)h+='<a class="lien" href="'+e(p.lien)+'" target="_blank" rel="noopener">Voir sur Instagram ↗</a>';
  var pan=$('panneau'),haut=maj?pan.scrollTop:0;pan.innerHTML=h;pan.scrollTop=haut;$('fiche').className='fiche on';document.body.style.overflow='hidden'}
 function avert(p,c){if(!c.date)return '';var o=aVenir().filter(function(x){return x.date===c.date&&x.id!==p.id})[0];
  if(o)return 'Déjà un post ce jour-là : « '+o.titre+' ». '+(p.statut!=='retiré'?'Les deux posts échangeront leur date.':'L’autre passera au prochain jour libre.');
  if(aVenir().some(function(x){return x.id!==p.id&&(x.date===plus(c.date,-1)||x.date===plus(c.date,1))}))return 'Collé à un autre post (la règle est un jour sur deux). C’est permis, il partira quand même.';return ''}
-function fermer(){var v=document.querySelector('#cadre video');if(v)v.pause();$('fiche').className='fiche';ouvert=null;document.body.style.overflow=''}
+function fermer(){var v=document.querySelector('#cadre video');if(v)v.pause();$('fiche').className='fiche';ouvert=null;document.body.style.overflow='';rendre()}
 $('fiche').addEventListener('click',function(ev){var t=ev.target,p=ouvert&&trouver(ouvert);if(t===this||t.id==='fermer')return fermer();if(!p)return;var c=cur(p),s,b;
  if((s=t.closest('[data-s]'))){ks=(ks+(+s.getAttribute('data-s'))+medias(p).length)%medias(p).length;ouvrir(p.id,true);return}
  if((b=t.closest('[data-ok]'))){poser(p,{ok:b.getAttribute('data-ok')==='1',motif:c.motif});return}
  if((b=t.closest('[data-jour]'))){poser(p,{ok:true,date:b.getAttribute('data-jour'),heure:$('heure')?$('heure').value:p.heure,mode:'precis'});return}
- if(t.id==='sansdate'){poser(p,{ok:true});return}});
+ if(t.id==='sansdate'){poser(p,{ok:true});return}
+ if(t.id==='legorig'){var o=cur(p);poser(p,{ok:o.ok,date:o.date,heure:o.heure,mode:o.mode,motif:o.motif,legende:p.legende||''});return}});
 $('panneau').addEventListener('change',function(ev){var p=trouver(ouvert);if(ev.target.id==='heure'){var c=cur(p);poser(p,{ok:true,date:c.date||p.date,heure:ev.target.value,mode:'precis'})}});
-$('panneau').addEventListener('input',function(ev){if(ev.target.id!=='motif')return;var p=trouver(ouvert);choix[p.id]={ok:false,motif:ev.target.value};barre()});
+$('panneau').addEventListener('input',function(ev){var p=trouver(ouvert),c=JSON.parse(JSON.stringify(cur(p)));
+ if(ev.target.id==='motif')c.motif=ev.target.value;else if(ev.target.id==='leg'){c.legende=ev.target.value;if(c.legende===(p.legende||''))delete c.legende}else return;
+ if(pareil(c,base(p)))delete choix[p.id];else choix[p.id]=c;barre()});
 (function(){var x0=null;$('panneau').addEventListener('touchstart',function(e){if(e.target.closest('#cadre'))x0=e.touches[0].clientX},{passive:true});
  $('panneau').addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;var p=trouver(ouvert),n=p?medias(p).length:0;if(Math.abs(dx)>40&&n>1){ks=(ks+(dx<0?1:-1)+n)%n;ouvrir(p.id,true)}})})();
 document.addEventListener('keydown',function(ev){if(!ouvert)return;if(ev.key==='Escape')fermer();var p=trouver(ouvert),n=medias(p).length;if(n>1&&(ev.key==='ArrowLeft'||ev.key==='ArrowRight')){ks=(ks+(ev.key==='ArrowRight'?1:-1)+n)%n;ouvrir(p.id,true)}});
