@@ -4,252 +4,212 @@
 <meta name="theme-color" content="#273D9A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Planning SEI">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <title>Planning Instagram · SEI</title>
-<!-- Page planning (2026-12-10) : même disposition et mêmes boutons que la page « Valider » (page-validation.html).
-     Un post part par défaut ; décocher = retirer, cocher un retiré = le remettre, « Changer la date » = décaler (jamais bloqué).
-     « Valider la sélection » envoie au script Google, qui lance aussitôt le passage GitHub : planning à jour en 2 à 3 min. -->
+<!-- Page planning (2026-12-10) : design de la 1re version (bandeau bleu, grandes vignettes, ✓/✕, panneau du bas),
+     options de la page « Valider » (tout sélectionner, toutes les slides et la vidéo, changer la date, légende, motif, envoi animé).
+     Un post part par défaut. « Valider la sélection » : le script Google lance aussitôt le passage, planning à jour en 2 à 3 min. -->
 <style>
-:root{--navy:#273D9A;--lime:#D8ED19;--ink:#14171f;--gris:#5d6371;--fond:#f2f3f6;--ok:#1f9d55}
+:root{--navy:#273D9A;--lime:#D8ED19;--ink:#14171f;--gris:#5d6371;--fond:#f2f3f6;--ok:#1f9d55;--rouge:#b3261e;--orange:#ff9f0a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fond);color:var(--ink)}
-.wrap{max-width:1400px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 20px 60px}
-h1{font-size:32px;letter-spacing:-.03em;line-height:1.05;margin:4px 0 8px}
-.intro{color:var(--gris);font-size:15px;line-height:1.5;margin:0 0 16px;max-width:720px}
-.carte{background:#fff;border-radius:22px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 16px 40px rgba(0,0,0,.05)}
-.actions{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;position:sticky;top:0;background:#fff;padding:10px 0 12px;z-index:5;border-bottom:1px solid #eceef2;margin-bottom:16px}
-.btn{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:12px;padding:12px 22px;cursor:pointer;transition:transform .15s,opacity .2s,background .25s}
-.btn:active{transform:scale(.97)}.btn:disabled{opacity:.45;cursor:default}
-.btn.valider{background:var(--lime);color:var(--ink);display:inline-flex;align-items:center;gap:9px}
-.btn.valider.envoi{opacity:1}.btn.valider.fait{background:var(--ok);color:#fff;opacity:1}
-.rond{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(20,23,31,.25);border-top-color:var(--ink);animation:tourne .7s linear infinite}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fond);color:var(--ink);padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+button{font:inherit;cursor:pointer;border:0}
+header{background:var(--navy);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+header h1{margin:0;font-size:20px;letter-spacing:-.02em;flex:1}
+header .n{font-size:13px;font-weight:700;background:rgba(255,255,255,.16);border-radius:99px;padding:6px 11px;white-space:nowrap}
+header .n b{color:var(--lime)}
+main{max-width:1100px;margin:0 auto;padding:14px 12px 20px}
+.alerte{background:#fff7d6;border-radius:12px;padding:9px 12px;font-size:13px;margin:0 4px 12px}
+.aide{color:var(--gris);font-size:13px;margin:0 6px 4px;line-height:1.4}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--gris);margin:20px 6px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+h3 span{letter-spacing:0;text-transform:none;font-weight:500}
+.tout{display:flex;align-items:center;gap:7px;letter-spacing:0;text-transform:none;font-weight:600;font-size:13px;color:var(--ink);cursor:pointer;user-select:none}
+.tout input{width:17px;height:17px;margin:0;accent-color:var(--navy)}
+.grille{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.grille{grid-template-columns:repeat(3,1fr)}}@media(min-width:900px){.grille{grid-template-columns:repeat(4,1fr)}}
+.post{position:relative;border-radius:16px;overflow:hidden;background:#dfe2ea;aspect-ratio:4/5;box-shadow:0 1px 3px rgba(0,0,0,.06),0 10px 24px rgba(0,0,0,.06);transition:filter .2s,opacity .2s;cursor:pointer}
+.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.post .sans{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;font-weight:700;font-size:15px;line-height:1.25;color:var(--navy);background:linear-gradient(160deg,#e9ecf6,#d7dcef)}
+.date{position:absolute;left:8px;top:8px;background:#fff;border-radius:12px;padding:5px 9px 6px;text-align:center;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.date small{display:block;font-size:10px;font-weight:800;text-transform:uppercase;color:var(--gris);letter-spacing:.06em}
+.date b{display:block;font-size:22px;letter-spacing:-.04em;margin-top:2px}
+.date.chg{background:var(--orange)}.date.chg small{color:var(--ink)}
+.fmt{position:absolute;right:8px;top:8px;background:rgba(20,23,31,.72);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:5px 9px;backdrop-filter:blur(6px)}
+.cpt{position:absolute;right:8px;top:36px;background:rgba(20,23,31,.55);color:#fff;border-radius:99px;font-size:10.5px;font-weight:700;padding:3px 8px}
+.st{position:absolute;left:8px;bottom:8px;border-radius:99px;font-size:11px;font-weight:800;padding:5px 10px;background:#fff;color:var(--navy);max-width:calc(100% - 64px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st.publié{background:var(--ok);color:#fff}.st.simulation{background:#fff;color:var(--gris)}.st.non,.st.retard,.st.retiré{background:var(--rouge);color:#fff}
+.post.prochain{outline:3px solid var(--lime);outline-offset:-3px}.post.prochain .st{background:var(--lime);color:var(--ink)}
+.coche{position:absolute;right:8px;bottom:8px;width:38px;height:38px;border-radius:50%;background:var(--ok);color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .15s}
+.coche:active{transform:scale(.9)}
+.post.off{filter:grayscale(1);opacity:.55}.post.off .coche{background:var(--rouge)}
+.post.change{outline:3px solid var(--orange);outline-offset:-3px}
+.attente{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center}
+.attente span{background:rgba(20,23,31,.8);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:6px 10px}
+.vide{color:var(--gris);text-align:center;padding:30px 0;grid-column:1/-1}
+.maj{text-align:center;color:var(--gris);font-size:12px;margin-top:22px}
+/* barre du bas : changements + valider */
+.barre{position:fixed;left:0;right:0;bottom:0;z-index:8;background:#fff;box-shadow:0 -8px 30px rgba(0,0,0,.12);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none}
+.barre.on{display:block}.barre .l{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto}
+.barre p{margin:0;flex:1;font-size:14px;font-weight:600;line-height:1.35}.barre p.ok{color:#14532d}.barre p.ko{color:var(--rouge)}
+.prog{height:4px;background:rgba(31,157,85,.15);border-radius:9px;overflow:hidden;max-width:1100px;margin:0 auto 10px;display:none}.prog.on{display:block}.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width 1s linear}
+.btn{background:var(--navy);color:#fff;border-radius:14px;padding:13px 18px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,background .25s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.6;cursor:default}
+.btn.gris{background:#e7e9f2;color:var(--ink)}.btn.rouge{background:var(--rouge)}.btn.lime{background:var(--lime);color:var(--ink)}.btn.vert{background:var(--ok)}
+.rond{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:tourne .7s linear infinite}
 @keyframes tourne{to{transform:rotate(360deg)}}
-.info{color:var(--gris);font-size:14px}
-.choix{display:flex;gap:7px;align-items:center;font-weight:600;font-size:13.5px;cursor:pointer;user-select:none}
-.choix input{width:17px;height:17px;margin:0;accent-color:var(--navy)}
-.tout{margin-left:auto}
-#msg{flex-basis:100%;margin:0;font-weight:600;font-size:14px;line-height:1.45}#msg:empty{display:none}
-#msg.ok{background:#e6f6ec;color:#14532d;border-radius:14px;padding:12px 16px}
-#msg.ko{color:#b3261e}
-.prog{height:5px;border-radius:9px;background:rgba(20,83,45,.15);overflow:hidden;margin-top:9px}.prog i{display:block;height:100%;width:0;background:var(--ok);border-radius:9px;transition:width 1s linear}
-h2{font-size:18px;letter-spacing:-.01em;margin:26px 0 12px;display:flex;align-items:center;gap:8px}#liste h2:first-child{margin-top:4px}
-h2 span{font-size:12px;background:var(--fond);color:var(--gris);border-radius:99px;padding:2px 9px}
-.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px 14px}
-@media(max-width:420px){.grille{grid-template-columns:1fr 1fr;gap:16px 10px}.wrap{padding-left:12px;padding-right:12px}.carte{padding:14px}h1{font-size:28px}}
-.vide{color:var(--gris);font-size:14px;padding:6px 0;margin:0}
-.post{display:flex;flex-direction:column;gap:6px;min-width:0}
-.vis{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#dde0e6}
-.vis img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
-.vis.reel{aspect-ratio:9/16;background:#0E1640}
-.vis .sans{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px;font-size:12.5px;font-weight:600;color:var(--gris);cursor:zoom-in}
-.verif{margin:0;font-size:13px;line-height:1.35;background:#FFF4CC;color:#5A4500;border-left:3px solid #E0B000;padding:7px 9px;border-radius:6px}
-.vis .badge{position:absolute;left:10px;top:10px;background:#273D9A;color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;pointer-events:none}
-.nav{position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.88);font-size:17px;line-height:1;cursor:pointer;padding:0;opacity:0;transition:opacity .2s}
-.vis:hover .nav{opacity:1}@media(hover:none){.nav{opacity:1}}
-.nav.g{left:6px}.nav.d{right:6px}
-.cpt{position:absolute;top:7px;right:7px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:600;padding:2px 7px;border-radius:99px}
-.etat{display:none;position:absolute;inset:0;background:rgba(255,255,255,.75);place-items:center;font-weight:800;font-size:18px;color:#b3261e;pointer-events:none}
-.post.off .etat{display:grid}
-.statut{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:#fff;color:var(--ink);pointer-events:none}
-.statut.publie{background:var(--ok);color:#fff}.statut.non{background:#fde2e0;color:#b3261e}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:2px}
-.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--fond);white-space:nowrap}
-.t-vente{background:#e7ecff;color:var(--navy)}.t-location{background:var(--navy);color:#fff}.t-sousoffre{background:var(--lime)}.t-conseil{background:#eef0f3;color:#333}.t-visite{background:#14171f;color:#fff}.t-inspi{background:#f3e8ff;color:#5b21b6}
-.quand{font-size:12px;color:var(--gris);font-weight:600;white-space:nowrap}
-.post h3{margin:0;font-size:13.5px;line-height:1.3;letter-spacing:-.01em}
-details summary{cursor:pointer;color:var(--navy);font-size:12.5px;font-weight:600}
-details pre{white-space:pre-wrap;font:12.5px/1.45 system-ui,sans-serif;background:var(--fond);border-radius:10px;padding:10px;margin:6px 0 0}
-.motif{display:none;width:100%;min-height:50px;font:inherit;font-size:12.5px;padding:7px;border:1px solid #d9dbe2;border-radius:8px}
-.post.off.venir .motif{display:block}
-.lien{font-size:12.5px;font-weight:600;color:var(--navy);text-decoration:none}
-dialog{border:0;border-radius:16px;padding:22px;max-width:340px}
-dialog::backdrop{background:rgba(0,0,0,.6)}
-.conf p{margin:0 0 6px;font-size:16px;line-height:1.4}
-.conf button{margin:12px 8px 0 0}
-.conf .non{font:inherit;background:var(--fond);border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
-dialog.insta{padding:0;width:min(440px,94vw);max-width:none;max-height:94vh;overflow:auto;background:#fff;color:#111}
-.insta .tete{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:14px}
-.insta .tete span{display:flex;gap:8px;align-items:center}.insta .av{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;font-style:normal}
-.insta button{cursor:pointer}.insta .x{border:0;background:none;font-size:18px;padding:4px}
-.insta .cadre{position:relative;background:#f2f3f6;min-height:200px;touch-action:pan-y}.insta .cadre img,.insta .cadre video{display:block;width:100%}
-.insta .vide2{padding:90px 20px;text-align:center;color:var(--gris);font-weight:600;font-size:14px}
-.insta .p{position:absolute;top:50%;transform:translateY(-50%);border:0;border-radius:50%;width:32px;height:32px;background:#fffd;font-size:20px;padding:0}
-.insta .g{left:8px}.insta .d{right:8px}
-.insta .n{position:absolute;top:8px;right:8px;background:#000a;color:#fff;border-radius:10px;padding:2px 8px;font-size:12px}
-.insta .pts{display:flex;justify-content:center;gap:4px;padding:8px 0 0}.insta .pts:empty{display:none}.insta .pts i{width:6px;height:6px;border-radius:50%;background:#c8ccd4}.insta .pts i.on{background:var(--navy)}
-.insta .act{padding:10px 14px 4px;font-size:20px}
-.insta .leg{padding:4px 14px 18px;white-space:pre-wrap;font-size:14px;line-height:1.45}
-.insta .pied{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid #eee;position:sticky;bottom:0;background:#fff}
-.chg,.annuler{border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;padding:0;cursor:pointer;text-align:left;color:var(--navy);align-self:flex-start}
-.annuler{color:var(--gris);font-weight:500}
-.dateBox{display:none;flex-direction:column;gap:6px;background:var(--fond);border-radius:10px;padding:9px}
-.post.date .dateBox{display:flex}.post.off .chg,.post.off .dateBox{display:none}
-.dateBox select,.dateBox input{font:inherit;font-size:12.5px;padding:5px 6px;border:1px solid #d9dbe2;border-radius:7px;background:#fff;width:100%;min-width:0}
-.dateBox .ligne{display:flex;gap:6px}.dateBox .ligne input{flex:1}.dateBox .ligne select{flex:0 0 68px;width:68px}
-.dateBox small{font-size:11.5px;color:var(--gris)}
-.avert{font-size:11.5px;line-height:1.35;color:#7a4f00;background:#fff1c7;border-radius:7px;padding:5px 7px}
-.quand.change{background:var(--lime);color:var(--ink);padding:2px 7px;border-radius:99px}
-.maj{color:var(--gris);font-size:12px;margin:22px 0 0;text-align:center}
-</style></head>
-<body>
-<div class="wrap">
-  <h1>Planning Instagram</h1>
-  <p class="intro">Touchez un visuel pour l'agrandir comme sur Instagram. Chaque post part par défaut : décochez ceux qui ne doivent pas partir, cochez un post retiré pour le remettre, puis validez.</p>
-  <div class="carte">
-    <div class="actions">
-      <button class="btn valider" id="valider" disabled>Valider la sélection</button>
-      <span class="info" id="info"></span>
-      <label class="choix tout"><input type="checkbox" id="tout" checked> Tout sélectionner / désélectionner</label>
-      <div id="msg"></div>
-    </div>
-    <div id="liste"><p class="vide">Chargement…</p></div>
-    <p class="maj" id="maj"></p>
-  </div>
-</div>
-<dialog class="conf" id="conf"><form method="dialog"><p></p><button class="btn valider" value="oui">Oui, valider</button><button class="non" value="non">Annuler</button></form></dialog>
-<dialog class="insta" id="vue">
-  <div class="tete"><span><i class="av">SEI</i><b>Sud Est Immobilier</b></span><button class="x" aria-label="Fermer">✕</button></div>
-  <div class="cadre"><img alt=""><video playsinline controls hidden></video><div class="vide2" hidden>Aperçu en préparation, disponible au prochain passage.</div><button class="p g" aria-label="Précédente">‹</button><button class="p d" aria-label="Suivante">›</button><span class="n"></span></div>
-  <div class="pts"></div>
-  <div class="act">♡ &nbsp; 💬 &nbsp; ➤</div>
-  <div class="leg"></div>
-  <div class="pied"><label class="choix" id="vueChoix"><input type="checkbox" id="vueCoche"><span>Publier ce post</span></label><a class="lien" id="vueLien" target="_blank" rel="noopener" hidden>Voir sur Instagram ↗</a><span class="quand" id="vueQuand"></span></div>
-</dialog>
+/* panneau du bas : aperçu (toutes les slides) + options */
+.fiche{position:fixed;inset:0;z-index:10;background:rgba(10,12,20,.55);display:none;align-items:flex-end;justify-content:center}
+.fiche.on{display:flex}
+.panneau{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));position:relative}
+.fermer{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:rgba(20,23,31,.65);color:#fff;font-size:16px;z-index:3}
+.cadre{position:relative;border-radius:16px;overflow:hidden;background:#dfe2ea;touch-action:pan-y}
+.cadre img,.cadre video{width:100%;display:block}.cadre .sans{padding:90px 20px;text-align:center;color:var(--gris);font-weight:600}
+.cadre .p{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);font-size:20px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.cadre .g{left:8px}.cadre .d{right:8px}
+.cadre .num{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:700}
+.pts{display:flex;justify-content:center;gap:5px;padding:9px 0 0}.pts i{width:6px;height:6px;border-radius:50%;background:#c8ccd4}.pts i.on{background:var(--navy)}
+.panneau h2{font-size:19px;margin:14px 0 4px;letter-spacing:-.02em}
+.panneau .q{color:var(--gris);font-size:14px;margin:0 0 12px}.panneau .q.chg b{background:var(--orange);color:var(--ink);border-radius:8px;padding:1px 6px}
+.panneau details{margin:10px 0}.panneau summary{cursor:pointer;color:var(--navy);font-weight:700;font-size:14px}
+.panneau .leg{white-space:pre-wrap;font-size:14px;line-height:1.45;background:var(--fond);border-radius:14px;padding:12px;margin:8px 0 0}
+.panneau .ver{font-size:13px;background:#fff7d6;border-radius:12px;padding:10px 12px;margin:10px 0}
+.panneau .lab{font-weight:700;font-size:14px;margin:16px 0 2px}.panneau .sous{color:var(--gris);font-size:12.5px;margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.jours{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 10px}
+.jour{flex:none;width:66px;border-radius:14px;background:var(--fond);padding:8px 4px;text-align:center;line-height:1.1;font-size:11px;font-weight:700;color:var(--gris);text-transform:uppercase}
+.jour b{display:block;font-size:20px;color:var(--ink)}.jour i{display:block;font-style:normal;font-size:10px;text-transform:none;margin-top:3px;color:#a0592a}
+.jour.ok{box-shadow:inset 0 0 0 2px var(--navy)}.jour.on{background:var(--navy);color:#fff}.jour.on b,.jour.on i{color:#fff}
+.avert{font-size:12.5px;line-height:1.35;color:#7a4f00;background:#fff1c7;border-radius:10px;padding:8px 10px;margin:4px 0 8px}
+select{font:inherit;font-size:15px;padding:10px;border-radius:12px;border:1px solid #d7dae3;background:#fff}
+textarea{width:100%;font:inherit;font-size:14px;padding:10px;border:1px solid #d7dae3;border-radius:12px;min-height:60px;margin-top:6px}
+.lien{display:inline-block;margin-top:6px;color:var(--navy);font-weight:700;text-decoration:none}
+.conf{position:fixed;inset:0;z-index:20;background:rgba(10,12,20,.55);display:none;align-items:center;justify-content:center;padding:20px}.conf.on{display:flex}
+.conf div{background:#fff;border-radius:20px;padding:20px;max-width:340px;width:100%}.conf p{margin:0 0 14px;font-size:16px;line-height:1.4;font-weight:600}
+</style></head><body>
+<header><h1>Planning SEI</h1><span class="n" id="n">…</span></header>
+<main id="main"><p class="vide">Chargement…</p></main>
+<div class="barre" id="barre"><div class="prog" id="prog"><i></i></div><div class="l"><p id="nbch"></p><button class="btn gris" id="annuler">Annuler</button><button class="btn" id="valider">Valider la sélection</button></div></div>
+<div class="fiche" id="fiche"><div class="panneau" id="panneau"></div></div>
+<div class="conf" id="conf"><div><p></p><div class="actions"><button class="btn" id="oui">Oui, valider</button><button class="btn gris" id="non">Annuler</button></div></div></div>
 <script>
-var D=null,SERVEUR={},CLE=(location.pathname.match(/suivi-([^\/]+)/)||[])[1]||"",HEURES=["18:00","18:15","18:30","18:45","19:00"];
-var LIB={vente:"À vendre",location:"À louer",sousoffre:"Sous offre",conseil:"Conseil",visite:"Visite vidéo",inspi:"Inspiration"};
-var STATUT={"publié":"Publié","simulation":"Test","non publié":"Pas parti"};
-var $=function(s){return document.querySelector(s)};
-function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
-function jour(d){if(!d)return "";var x=new Date(d+"T12:00:00");return x.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})}
-function hlib(h){return h&&h!=="18:00"?" · "+h.replace(":"," h "):""}
-function quand(d,h){return d?jour(d)+hlib(h):"date auto"}
-function plus(d,n){return new Date(Date.parse(d+"T12:00:00Z")+n*864e5).toISOString().slice(0,10)}
-function api(corps){return fetch(D.api,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(corps)}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw new Error(j&&j.erreur||"refus");return j})}
-function cartes(){return [].slice.call(document.querySelectorAll(".post.peut"))}
-function venir(){return [].slice.call(document.querySelectorAll(".post.venir"))}
-function coche(a){return a.querySelector(".coche").checked}
-function choisis(sauf){return cartes().filter(function(a){return a!==sauf&&a.choix&&coche(a)}).map(function(a){return a.choix.date})}
-function occupes(){return D.posts.filter(function(p){return p.statut==="prévu"||p.statut==="en retard"})}
-function trouver(id){return D.posts.concat(D.retires).filter(function(p){return p.id===id})[0]||{}}
-// ---------- sélection : ce qui diffère du planning en ligne ----------
-function changements(){var r={};cartes().forEach(function(a){var p=a.p,base=p.statut!=="retiré",ok=coche(a);
-  if(ok!==base||a.choix||SERVEUR[p.id]){var x=r[p.id]={ok:ok};var mo=a.querySelector(".motif");if(!ok&&mo&&mo.value)x.motif=mo.value;
-    if(ok&&a.choix){x.date=a.choix.date;x.heure=a.choix.heure;x.mode=a.choix.mode}}});return r}
-function nbChangements(){var r=changements(),n=0;Object.keys(r).forEach(function(id){var s=SERVEUR[id],x=r[id];if(!s||s.ok!==x.ok||(s.date||"")!==(x.date||"")||(s.heure||"")!==(x.heure||"")||(s.motif||"")!==(x.motif||""))n++});return n}
-function nbChangementsLocaux(){return cartes().some(function(a){return a.choix||coche(a)!==(a.p.statut!=="retiré")})}
-function maj(){var c=venir(),n=0;cartes().forEach(function(a){a.classList.toggle("off",!coche(a))});c.forEach(function(a){if(coche(a))n++});
-  var ch=nbChangements(),b=$("#valider");
-  $("#info").textContent=(c.length?n+" post"+(n>1?"s":"")+" sur "+c.length+(n>1?" partiront":" partira"):"Aucun post prévu")+(ch?" · "+ch+" changement"+(ch>1?"s":"")+" à valider":"");
-  $("#tout").checked=!!c.length&&n===c.length;$("#tout").indeterminate=n>0&&n<c.length;
-  if(!b.classList.contains("envoi")){if(ch&&b.classList.contains("fait")){b.classList.remove("fait");b.textContent="Valider la sélection"}b.disabled=!ch}return n}
-// ---------- cartes (même carte que la page « Valider ») ----------
-function carte(p,mod){
-  var a=el("article","post"+(mod?" peut":"")+(mod&&p.statut!=="retiré"?" venir":""));a.dataset.id=p.id;a.p=p;
-  var v=el("div","vis"),img=el("img"),k=0,im=p.images||[];img.alt="";img.loading="lazy";
-  if(p.video||p.format==="reel")v.classList.add("reel");
-  if(p.visuel||im.length){img.src=p.visuel||im[0];v.appendChild(img)}else{var s=el("div","sans","Aperçu en préparation");v.appendChild(s);s.onclick=function(){ouvrir(a,0)}}
-  if(p.video||p.format==="reel")v.appendChild(el("span","badge","Reel"));
-  if(im.length>1){var g=el("button","nav g","‹"),dr=el("button","nav d","›"),c=el("span","cpt","1/"+im.length);
-    var aller=function(s){k=(k+s+im.length)%im.length;img.src=k?im[k]:(p.visuel||im[0]);c.textContent=(k+1)+"/"+im.length};
-    g.onclick=function(){aller(-1)};dr.onclick=function(){aller(1)};v.appendChild(g);v.appendChild(dr);v.appendChild(c)}
-  if(!mod&&STATUT[p.statut])v.appendChild(el("span","statut"+(p.statut==="publié"?" publie":p.statut==="non publié"?" non":""),STATUT[p.statut]));
-  v.appendChild(el("span","etat","Retiré"));img.onclick=function(){ouvrir(a,p.video?k+1:k)};a.appendChild(v);
-  var m=el("div","meta"),t=p.type in LIB?p.type:"conseil";m.appendChild(el("span","tag t-"+t,LIB[t]));var qd=el("span","quand",quand(p.date,p.heure));m.appendChild(qd);a.appendChild(m);a.qd=qd;
-  a.appendChild(el("h3","",p.titre));
-  if(p.verifier&&mod)a.appendChild(el("p","verif","À vérifier : "+p.verifier));
-  if(mod)panneau(a,p);
-  if(p.legende){var det=el("details");det.appendChild(el("summary","","Voir la légende"));det.appendChild(el("pre","",p.legende));a.appendChild(det)}
-  if(mod){var l=el("label","choix"),cb=el("input","coche");cb.type="checkbox";var s0=SERVEUR[p.id];cb.checked=s0?s0.ok:p.statut!=="retiré";cb.onchange=maj;
-    l.appendChild(cb);l.appendChild(document.createTextNode(p.statut==="retiré"?" Remettre ce post":" Publier ce post"));a.appendChild(l);
-    if(p.statut!=="retiré"){var mo=el("textarea","motif");mo.placeholder="Pourquoi le retirer ? (facultatif)";mo.value=s0&&s0.motif||"";mo.oninput=maj;a.appendChild(mo)}
-    if(s0&&s0.ok&&s0.date)fixer(a,{date:s0.date,heure:s0.heure,mode:s0.mode},true)}
-  else if(p.lien){var ln=el("a","lien","Voir sur Instagram ↗");ln.href=p.lien;ln.target="_blank";ln.rel="noopener";a.appendChild(ln)}
-  return a}
-// changer la date : « Déplacer vers… » (jours conseillés, un jour sur deux) ou n'importe quelle date + heure : jamais bloqué
-function panneau(a,p){
-  var b=el("button","chg","Changer la date"),box=el("div","dateBox");b.type="button";
-  b.onclick=function(){a.classList.toggle("date");majMenus()};
-  var sel=el("select","dep");box.appendChild(sel);
-  box.appendChild(el("small","","ou une date précise (tous les jours possibles) :"));
-  var li=el("div","ligne"),di=el("input");di.type="date";di.min=plus(D.aujourdhui,1);var hs=el("select");
-  HEURES.forEach(function(h){var o=el("option","",h.replace(":","h"));o.value=h;hs.appendChild(o)});hs.value=p.heure||"18:00";
-  li.appendChild(di);li.appendChild(hs);box.appendChild(li);
-  var av=el("div","avert");av.hidden=true;box.appendChild(av);
-  var an=el("button","annuler","Annuler le changement");an.type="button";an.hidden=true;box.appendChild(an);
-  sel.onchange=function(){if(!sel.value)return;fixer(a,{date:sel.value,heure:hs.value,mode:"precis"})};
-  var precis=function(){if(!di.value)return;sel.value="";fixer(a,{date:di.value,heure:hs.value,mode:"precis"})};
-  di.onchange=precis;hs.onchange=function(){if(a.choix)fixer(a,{date:a.choix.date,heure:hs.value,mode:"precis"});else if(p.date)fixer(a,{date:p.date,heure:hs.value,mode:"precis"})};
-  an.onclick=function(){sel.value="";di.value="";hs.value=p.heure||"18:00";fixer(a,null)};
-  a.appendChild(b);a.appendChild(box);a.sel=sel;a.di=di;a.hs=hs;a.av=av;a.an=an}
-function fixer(a,c,init){var p=a.p;
-  if(c&&c.date===p.date&&c.heure===(p.heure||"18:00"))c=null;
-  a.choix=c;a.qd.textContent=c?"→ "+quand(c.date,c.heure):quand(p.date,p.heure);a.qd.classList.toggle("change",!!c);a.an.hidden=!c;
-  if(c){a.di.value=c.date;a.hs.value=c.heure}
-  var av="";
-  if(c&&c.date<=D.aujourdhui)av="Cette date est passée : choisissez un jour à venir.";
-  else if(c){var o=occupes().filter(function(x){return x.date===c.date&&x.id!==p.id})[0];
-    if(o||choisis(a).indexOf(c.date)>=0)av="Déjà un post ce jour-là"+(o?" : « "+o.titre+" »":"")+". "+(p.statut!=="retiré"?"Les deux posts échangeront leur date.":"L'autre passera au prochain jour libre.");
-    else if(occupes().some(function(x){return x.id!==p.id&&(x.date===plus(c.date,-1)||x.date===plus(c.date,1))}))av="Collé à un autre post (la règle est un jour sur deux). C'est permis, il partira quand même."}
-  a.av.textContent=av;a.av.hidden=!av;if(!init){majMenus();maj()}}
-function majMenus(){cartes().forEach(function(a){if(!a.sel)return;var pris=choisis(a),v=a.choix?a.choix.date:"";a.sel.innerHTML="";
-  var o0=el("option","","Déplacer vers un jour conseillé…");o0.value="";a.sel.appendChild(o0);
-  (D.jours||[]).forEach(function(j){if(!j.conseille||j.occupe||pris.indexOf(j.date)>=0)return;var o=el("option","",quand(j.date));o.value=j.date;a.sel.appendChild(o)});
-  a.sel.value=v&&[].some.call(a.sel.options,function(o){return o.value===v})?v:""})}
-// ---------- vue agrandie façon Instagram (toutes les slides, vidéo des reels) ----------
-var vue=$("#vue"),cour=null,ks=0;
-function voir(s){var p=cour.p,im=p.images&&p.images.length?p.images:(p.visuel?[p.visuel]:[]),vid=vue.querySelector("video"),img=vue.querySelector(".cadre img"),vide=vue.querySelector(".vide2");
-  var n=im.length+(p.video?1:0);vide.hidden=!!n;
-  if(!n){img.hidden=true;vid.hidden=true;[].forEach.call(vue.querySelectorAll(".p,.n"),function(e){e.hidden=true});vue.querySelector(".pts").innerHTML="";return}
-  ks=(ks+s+n)%n;var estVideo=!!p.video&&ks===0;vid.hidden=!estVideo;img.hidden=estVideo;
-  if(estVideo){if(vid.getAttribute("src")!==p.video){vid.poster=p.visuel||"";vid.src=p.video}}else{vid.pause();img.src=im[ks-(p.video?1:0)]}
-  vue.querySelector(".n").textContent=(ks+1)+"/"+n;[].forEach.call(vue.querySelectorAll(".p,.n"),function(e){e.hidden=n<2});
-  var pts=vue.querySelector(".pts");pts.innerHTML="";if(n>1)for(var i=0;i<n;i++)pts.appendChild(el("i",i===ks?"on":""))}
-function ouvrir(a,k){cour={p:a.p,a:a};ks=k||0;var vid=vue.querySelector("video");vid.removeAttribute("src");voir(0);vue.querySelector(".leg").textContent=a.p.legende||a.p.titre;$("#vueQuand").textContent=a.qd.textContent;
-  var mod=a.classList.contains("peut");$("#vueChoix").hidden=!mod;if(mod){$("#vueCoche").checked=coche(a);$("#vueChoix span").textContent=a.p.statut==="retiré"?"Remettre ce post":"Publier ce post"}
-  var ln=$("#vueLien");ln.hidden=!a.p.lien;if(a.p.lien)ln.href=a.p.lien;vue.showModal();vue.scrollTop=0}
-vue.querySelector(".g").onclick=function(){voir(-1)};vue.querySelector(".d").onclick=function(){voir(1)};
-vue.querySelector(".x").onclick=function(){vue.close()};vue.addEventListener("click",function(e){if(e.target===vue)vue.close()});
-vue.addEventListener("close",function(){vue.querySelector("video").pause()});
-$("#vueCoche").onchange=function(){cour.a.querySelector(".coche").checked=this.checked;maj()};
-document.addEventListener("keydown",function(e){if(!vue.open)return;if(e.key==="ArrowLeft")voir(-1);if(e.key==="ArrowRight")voir(1)});
-(function(){var x0=null,c=vue.querySelector(".cadre");c.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
-  c.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)voir(dx<0?1:-1)})})();
-// ---------- validation : confirmation, envoi animé, puis suivi de la mise à jour ----------
-$("#tout").onchange=function(){var v=this.checked;venir().forEach(function(a){a.querySelector(".coche").checked=v});maj()};
-function msg(t,c,barre){var m=$("#msg");m.textContent=t;m.className=c||"";if(barre){var p=el("div","prog"),i=el("i");p.appendChild(i);m.appendChild(p);return i}}
-$("#valider").onclick=function(){var r=changements(),ids=Object.keys(r),t=[];
-  var ret=ids.filter(function(id){return !r[id].ok&&trouver(id).statut!=="retiré"}).length,rem=ids.filter(function(id){return r[id].ok&&trouver(id).statut==="retiré"}).length,dep=ids.filter(function(id){return r[id].date}).length;
-  if(ret)t.push(ret+" retiré"+(ret>1?"s":""));if(rem)t.push(rem+" remis");if(dep)t.push(dep+" décalé"+(dep>1?"s":""));
-  var conf=$("#conf");conf.returnValue="";conf.querySelector("p").textContent="Valider ces changements"+(t.length?" ("+t.join(", ")+")":"")+" ?";conf.showModal()};
-$("#conf").addEventListener("close",function(){if(this.returnValue!=="oui")return;var b=$("#valider"),r=changements();
-  if(cartes().some(function(a){return a.choix&&a.choix.date<=D.aujourdhui&&coche(a)})){msg("Une date choisie est passée : corrigez-la avant de valider.","ko");return}
-  b.disabled=true;b.classList.remove("fait");b.classList.add("envoi");b.textContent="";b.appendChild(el("span","rond"));b.appendChild(document.createTextNode("Envoi…"));msg("");
-  api({action:"planningDecider",cle:CLE,decisions:r}).then(function(j){
-    SERVEUR={};Object.keys(r).forEach(function(id){SERVEUR[id]=r[id]});b.classList.remove("envoi");b.classList.add("fait");b.textContent="Validé ✓";maj();
-    if(!j.lance){msg("Validé ✓ C'est enregistré. Le planning sera mis à jour au passage de 6 h, toujours avant la publication de 18 h.","ok");return}
-    var barre=msg("Validé ✓ C'est enregistré. Mise à jour du planning en cours (2 à 3 minutes)…","ok",true),avant=D.maj,t0=Date.now();
-    var tic=setInterval(function(){barre.style.width=Math.min(95,(Date.now()-t0)/1800)+"%"},1000);
-    attendre(avant,t0,function(ok){clearInterval(tic);
-      msg(ok?"Planning à jour ✓ Les changements sont appliqués.":"Validé ✓ C'est enregistré. La mise à jour prend plus de temps que prévu : rechargez la page dans quelques minutes.","ok");if(ok){b.classList.remove("fait");b.textContent="Valider la sélection";maj()}})
-  }).catch(function(e){b.classList.remove("envoi");b.textContent="Valider la sélection";maj();msg("Erreur : "+e.message+". Rien n'a été envoyé, réessayez.","ko")})});
-function attendre(avant,t0,fin){setTimeout(function(){charger(true,true).then(function(d){if(d&&d.maj!==avant)fin(true);else if(Date.now()-t0>8*60e3)fin(false);else attendre(avant,t0,fin)})},12000)}
+var J=['dim','lun','mar','mer','jeu','ven','sam'],M=['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'];
+var LIB={'publié':'Publié','simulation':'Test','prévu':'Prévu','en retard':'En retard','non publié':'Non publié','retiré':'Retiré'};
+var FMT={reel:'Reel',carrousel:'Carrousel',image:'Image'},HEURES=['18:00','18:15','18:30','18:45','19:00'];
+var CLE=(location.pathname.match(/suivi-([A-Za-z0-9]+)/)||[])[1]||'';
+var D=null,choix={},serveur={},ouvert=null,ks=0,envoi=false,suivi=false;
+var $=function(i){return document.getElementById(i)};
+function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function jd(s){var x=new Date(s+'T12:00:00');return {j:J[x.getDay()],n:x.getDate(),m:M[x.getMonth()]}}
+function plus(d,n){return new Date(Date.parse(d+'T12:00:00Z')+n*864e5).toISOString().slice(0,10)}
+function hl(h){return h&&h!=='18:00'?h.replace(':',' h '):'18 h'}
+function api(corps){return fetch(D.api,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(corps)}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw new Error(j&&j.erreur||'refus');return j})}
+function tous(){return D.posts.concat(D.retires||[])}
+function trouver(id){return tous().filter(function(p){return p.id===id})[0]}
+function modifiable(p){return p.statut==='prévu'||p.statut==='en retard'||p.statut==='retiré'}
+function aVenir(){return D.posts.filter(function(p){return p.statut==='prévu'||p.statut==='en retard'})}
+// état d'un post : choix pas encore envoyés (choix), sinon envoyés mais pas encore appliqués (serveur), sinon le planning
+function base(p){return serveur[p.id]||{ok:p.statut!=='retiré'}}
+function cur(p){return choix[p.id]||base(p)}
+function pareil(a,b){return a.ok===b.ok&&(a.date||'')===(b.date||'')&&(a.heure||'')===(b.heure||'')&&(a.motif||'')===(b.motif||'')}
+function poser(p,c){if(c.ok&&c.date===p.date&&c.heure===(p.heure||'18:00')){delete c.date;delete c.heure;delete c.mode}
+  if(!c.ok){delete c.date;delete c.heure;delete c.mode}else delete c.motif;
+  if(pareil(c,base(p)))delete choix[p.id];else choix[p.id]=c;rendre()}
+function basculer(id){var p=trouver(id),c=cur(p);poser(p,{ok:!c.ok,motif:c.motif})}
+function annuler(){choix={};rendre()}
+function nb(){return Object.keys(choix).length}
+// ---------- grille ----------
+function carte(p,prochain){
+ var c=cur(p),dt=c.ok&&c.date?c.date:p.date,x=jd(dt),s=p.statut,cl=s==='non publié'?'non':s==='en retard'?'retard':s,mod=modifiable(p),off=mod&&!c.ok;
+ var cls='post'+(prochain&&!off&&!choix[p.id]?' prochain':'')+(off?' off':'')+(choix[p.id]?' change':'');
+ var att=!choix[p.id]&&serveur[p.id]?'<div class="attente"><span>'+(serveur[p.id].ok?(serveur[p.id].date?'Décalage en cours':s==='retiré'?'Remis, en cours':'En cours'):'Retrait en cours')+'</span></div>':'';
+ var lab=prochain&&!off?'Prochain · '+e(c.heure||p.heure):s==='retiré'&&c.ok?'Remis':off&&s!=='retiré'?'Retiré':LIB[s]||e(s);
+ var n=(p.images||[]).length;
+ return '<div class="'+cls+'" data-id="'+e(p.id)+'">'+
+  (p.visuel||n?'<img loading="lazy" src="'+e(p.visuel||p.images[0])+'" alt="">':'<div class="sans">'+e(p.titre)+'</div>')+
+  '<div class="date'+(c.ok&&c.date?' chg':'')+'"><small>'+x.j+'</small><b>'+x.n+'</b><small>'+x.m+'</small></div><span class="fmt">'+(FMT[p.format]||e(p.format))+'</span>'+(n>1?'<span class="cpt">'+n+' slides</span>':'')+
+  '<span class="st '+(off&&s!=='retiré'?'retiré':cl)+'">'+lab+'</span>'+att+
+  (mod?'<button class="coche" data-coche="'+e(p.id)+'" aria-label="Publier ou retirer">'+(off?'✕':'✓')+'</button>':'')+'</div>'}
+function rendre(){
+ if(!D)return;
+ var av=aVenir(),pa=D.posts.filter(function(p){return p.statut!=='prévu'&&p.statut!=='en retard'}).reverse(),re=D.retires||[];
+ var nOk=av.filter(function(p){return cur(p).ok}).length;
+ $('n').innerHTML='<b>'+nOk+'</b> prévus · <b>'+D.resume.publies+'</b> publiés';
+ var h=D.publicationActive?'':'<div class="alerte">Publication Instagram pas encore activée : rien ne part pour l’instant.</div>';
+ h+='<p class="aide">Chaque post part tout seul à sa date. Touchez ✓ pour le retirer, ou le post pour le voir en entier, lire la légende et changer sa date. Puis « Valider la sélection ».</p>';
+ h+='<h3>À venir · '+av.length+(av.length?'<label class="tout"><input type="checkbox" id="tout"'+(nOk===av.length?' checked':'')+'> Tout sélectionner</label>':'')+'</h3><div class="grille">'+(av.length?av.map(function(p,i){return carte(p,i===0)}).join(''):'<div class="vide">Rien de prévu</div>')+'</div>';
+ if(re.length)h+='<h3>Retirés<span>'+re.length+'</span></h3><div class="grille">'+re.map(function(p){return carte(p,false)}).join('')+'</div>';
+ h+='<h3>Déjà passé<span>'+pa.length+'</span></h3><div class="grille">'+(pa.length?pa.map(function(p){return carte(p,false)}).join(''):'<div class="vide">Rien n’est encore sorti</div>')+'</div>';
+ h+='<div class="maj">Mis à jour le '+new Date(D.maj).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'</div>';
+ $('main').innerHTML=h;
+ var t=$('tout');if(t){t.indeterminate=nOk>0&&nOk<av.length;t.onchange=function(){var v=this.checked;av.forEach(function(p){var c=cur(p);if(c.ok!==v)poser(p,{ok:v,date:c.date,heure:c.heure,mode:c.mode,motif:c.motif})});rendre()}}
+ barre();if(ouvert)ouvrir(ouvert,true)}
+$('main').addEventListener('click',function(ev){var b=ev.target.closest('[data-coche]');if(b){ev.stopPropagation();basculer(b.getAttribute('data-coche'));return}
+ var c=ev.target.closest('.post');if(c)ouvrir(c.getAttribute('data-id'))});
+// ---------- barre du bas ----------
+function barre(texte,classe){var n=nb(),b=$('barre'),v=$('valider');if(envoi||(suivi&&!texte&&!n))return;if(!texte&&n&&suivi){suivi=false;$('prog').className='prog'}
+ if(texte){$('nbch').textContent=texte;$('nbch').className=classe||'';b.className='barre on';return}
+ $('nbch').className='';$('nbch').textContent=n+' changement'+(n>1?'s':'')+' à valider';$('annuler').hidden=false;v.hidden=false;v.className='btn';v.disabled=false;v.textContent='Valider la sélection';b.className='barre'+(n?' on':'')}
+$('annuler').onclick=annuler;
+$('valider').onclick=function(){var ids=Object.keys(choix),t=[];if(!ids.length)return;
+ var ret=ids.filter(function(id){return !choix[id].ok&&trouver(id).statut!=='retiré'}).length,rem=ids.filter(function(id){return choix[id].ok&&trouver(id).statut==='retiré'}).length,dep=ids.filter(function(id){return choix[id].date}).length;
+ if(ret)t.push(ret+' retiré'+(ret>1?'s':''));if(rem)t.push(rem+' remis');if(dep)t.push(dep+' décalé'+(dep>1?'s':''));
+ $('conf').querySelector('p').textContent='Valider ces changements'+(t.length?' ('+t.join(', ')+')':'')+' ?';$('conf').className='conf on'};
+$('non').onclick=function(){$('conf').className='conf'};
+$('oui').onclick=function(){$('conf').className='conf';var r=JSON.parse(JSON.stringify(choix)),v=$('valider');
+ if(Object.keys(r).some(function(id){return r[id].date&&r[id].date<=D.aujourdhui})){barre('Une date choisie est passée : corrigez-la avant de valider.','ko');return}
+ envoi=true;v.disabled=true;$('annuler').hidden=true;v.innerHTML='<span class="rond"></span>Envoi…';$('nbch').textContent='Envoi de vos choix…';
+ api({action:'planningDecider',cle:CLE,decisions:r}).then(function(j){
+  envoi=false;Object.keys(r).forEach(function(id){serveur[id]=r[id]});choix={};rendre();
+  v.hidden=false;v.className='btn vert';v.disabled=true;v.textContent='Validé ✓';$('annuler').hidden=true;
+  suivi=true;if(!j.lance){setTimeout(function(){suivi=false;barre()},8000);barre('Validé ✓ C’est enregistré. Appliqué au passage de 6 h, toujours avant la publication de 18 h.','ok');v.hidden=false;return}
+  barre('Validé ✓ C’est enregistré. Mise à jour du planning (2 à 3 min)…','ok');v.hidden=false;
+  var pr=$('prog'),bi=pr.firstChild,t0=Date.now(),avant=D.maj;pr.className='prog on';bi.style.width='0';
+  var tic=setInterval(function(){bi.style.width=Math.min(95,(Date.now()-t0)/1800)+'%'},1000);
+  attendre(avant,t0,function(ok){clearInterval(tic);bi.style.width='100%';
+   barre(ok?'Planning à jour ✓ Les changements sont appliqués.':'Validé ✓ La mise à jour prend plus de temps que prévu : rechargez la page dans quelques minutes.','ok');
+   setTimeout(function(){if(!suivi)return;suivi=false;pr.className='prog';barre()},ok?4000:12000)})
+ }).catch(function(x){envoi=false;barre();barre('Erreur : '+x.message+'. Rien n’a été envoyé, réessayez.','ko');$('valider').hidden=false})};
+function attendre(avant,t0,fin){setTimeout(function(){charger(true).then(function(d){if(d&&d.maj!==avant)fin(true);else if(Date.now()-t0>8*60e3)fin(false);else attendre(avant,t0,fin)})},12000)}
+// ---------- panneau : aperçu complet + options ----------
+function medias(p){var l=[];if(p.video)l.push({v:p.video});(p.images&&p.images.length?p.images:p.visuel?[p.visuel]:[]).forEach(function(s){l.push({i:s})});return l}
+function cadre(p){var l=medias(p);if(!l.length)return '<div class="cadre"><div class="sans">Aperçu en préparation, disponible au prochain passage.</div></div>';
+ ks=Math.min(ks,l.length-1);var m=l[ks];
+ return '<div class="cadre" id="cadre">'+(m.v?'<video src="'+e(m.v)+'" poster="'+e(p.visuel||'')+'" controls playsinline></video>':'<img src="'+e(m.i)+'" alt="">')+
+  (l.length>1?'<button class="p g" data-s="-1">‹</button><button class="p d" data-s="1">›</button><span class="num">'+(ks+1)+'/'+l.length+'</span>':'')+'</div>'+
+  (l.length>1?'<div class="pts">'+l.map(function(_,i){return '<i class="'+(i===ks?'on':'')+'"></i>'}).join('')+'</div>':'')}
+function ouvrir(id,maj){var p=trouver(id);if(!p)return;if(!maj||ouvert!==id){if(ouvert!==id)ks=0}ouvert=id;
+ var c=cur(p),mod=modifiable(p),dt=c.ok&&c.date?c.date:p.date,hr=c.ok&&c.heure?c.heure:p.heure,x=jd(dt);
+ var h='<button class="fermer" id="fermer" aria-label="Fermer">✕</button>'+cadre(p)+'<h2>'+e(p.titre)+'</h2>';
+ h+='<p class="q'+(c.ok&&c.date?' chg':'')+'"><b>'+x.j+' '+x.n+' '+x.m+' à '+hl(hr)+'</b> · '+(FMT[p.format]||e(p.format))+' · '+(mod?(c.ok?(p.statut==='retiré'?'Remis':'Part à cette date'):'Ne part pas'):LIB[p.statut]||e(p.statut))+'</p>';
+ if(mod){h+='<div class="actions">'+(c.ok?'<button class="btn rouge" data-ok="0">'+(p.statut==='retiré'?'Laisser retiré':'Retirer ce post')+'</button>':'<button class="btn lime" data-ok="1">'+(p.statut==='retiré'?'Remettre ce post':'Garder ce post')+'</button>')+'</div>';
+  if(!c.ok&&p.statut!=='retiré')h+='<p class="lab">Pourquoi le retirer ? <span class="sous">(facultatif)</span></p><textarea id="motif" placeholder="Ex. : photo à refaire">'+e(c.motif||'')+'</textarea>';
+  if(c.ok){h+='<p class="lab">Changer la date</p><p class="sous">Entourés : jours conseillés (un jour sur deux). Tous les jours restent possibles. Un jour déjà pris : les deux posts échangent.</p><div class="jours">';
+   (D.jours||[]).forEach(function(j){if(j.occupe===p.id)return;var y=jd(j.date),o=j.occupe?trouver(j.occupe):null;
+    h+='<button class="jour'+(j.conseille?' ok':'')+(dt===j.date?' on':'')+'" data-jour="'+j.date+'">'+y.j+'<b>'+y.n+'</b>'+y.m+(o?'<i>échange</i>':'')+'</button>'});
+   h+='</div>';var av=avert(p,c);if(av)h+='<div class="avert">'+e(av)+'</div>';
+   h+='<div class="actions"><select id="heure">'+HEURES.map(function(t){return '<option'+(t===hr?' selected':'')+' value="'+t+'">'+t.replace(':',' h ')+'</option>'}).join('')+'</select>'+(c.date?'<button class="btn gris" id="sansdate">Remettre la date d’origine</button>':'')+'</div>'}}
+ if(p.verifier)h+='<div class="ver"><b>À vérifier :</b> '+e(p.verifier)+'</div>';
+ if(p.legende)h+='<details'+(mod?'':' open')+'><summary>Voir la légende</summary><div class="leg">'+e(p.legende)+'</div></details>';
+ if(p.lien)h+='<a class="lien" href="'+e(p.lien)+'" target="_blank" rel="noopener">Voir sur Instagram ↗</a>';
+ var pan=$('panneau'),haut=maj?pan.scrollTop:0;pan.innerHTML=h;pan.scrollTop=haut;$('fiche').className='fiche on';document.body.style.overflow='hidden'}
+function avert(p,c){if(!c.date)return '';var o=aVenir().filter(function(x){return x.date===c.date&&x.id!==p.id})[0];
+ if(o)return 'Déjà un post ce jour-là : « '+o.titre+' ». '+(p.statut!=='retiré'?'Les deux posts échangeront leur date.':'L’autre passera au prochain jour libre.');
+ if(aVenir().some(function(x){return x.id!==p.id&&(x.date===plus(c.date,-1)||x.date===plus(c.date,1))}))return 'Collé à un autre post (la règle est un jour sur deux). C’est permis, il partira quand même.';return ''}
+function fermer(){var v=document.querySelector('#cadre video');if(v)v.pause();$('fiche').className='fiche';ouvert=null;document.body.style.overflow=''}
+$('fiche').addEventListener('click',function(ev){var t=ev.target,p=ouvert&&trouver(ouvert);if(t===this||t.id==='fermer')return fermer();if(!p)return;var c=cur(p),s,b;
+ if((s=t.closest('[data-s]'))){ks=(ks+(+s.getAttribute('data-s'))+medias(p).length)%medias(p).length;ouvrir(p.id,true);return}
+ if((b=t.closest('[data-ok]'))){poser(p,{ok:b.getAttribute('data-ok')==='1',motif:c.motif});return}
+ if((b=t.closest('[data-jour]'))){poser(p,{ok:true,date:b.getAttribute('data-jour'),heure:$('heure')?$('heure').value:p.heure,mode:'precis'});return}
+ if(t.id==='sansdate'){poser(p,{ok:true});return}});
+$('panneau').addEventListener('change',function(ev){var p=trouver(ouvert);if(ev.target.id==='heure'){var c=cur(p);poser(p,{ok:true,date:c.date||p.date,heure:ev.target.value,mode:'precis'})}});
+$('panneau').addEventListener('input',function(ev){if(ev.target.id!=='motif')return;var p=trouver(ouvert);choix[p.id]={ok:false,motif:ev.target.value};barre()});
+(function(){var x0=null;$('panneau').addEventListener('touchstart',function(e){if(e.target.closest('#cadre'))x0=e.touches[0].clientX},{passive:true});
+ $('panneau').addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;var p=trouver(ouvert),n=p?medias(p).length:0;if(Math.abs(dx)>40&&n>1){ks=(ks+(dx<0?1:-1)+n)%n;ouvrir(p.id,true)}})})();
+document.addEventListener('keydown',function(ev){if(!ouvert)return;if(ev.key==='Escape')fermer();var p=trouver(ouvert),n=medias(p).length;if(n>1&&(ev.key==='ArrowLeft'||ev.key==='ArrowRight')){ks=(ks+(ev.key==='ArrowRight'?1:-1)+n)%n;ouvrir(p.id,true)}});
 // ---------- chargement ----------
-function section(titre,liste,mod,vide){var f=document.createDocumentFragment(),h=el("h2","",titre);h.appendChild(el("span","",String(liste.length)));f.appendChild(h);
-  var g=el("div","grille");if(!liste.length)g.appendChild(el("p","vide",vide));liste.forEach(function(p){g.appendChild(carte(p,mod))});f.appendChild(g);return f}
-function rendre(){var L=$("#liste");L.innerHTML="";
-  var aVenir=D.posts.filter(function(p){return p.statut==="prévu"||p.statut==="en retard"}),passe=D.posts.filter(function(p){return p.statut!=="prévu"&&p.statut!=="en retard"}).reverse();
-  L.appendChild(section("À venir",aVenir,true,"Rien de prévu pour l'instant."));
-  if(D.retires.length)L.appendChild(section("Retirés",D.retires,true,""));
-  L.appendChild(section("Déjà passé",passe,false,"Rien n'est encore sorti."));
-  $("#maj").textContent="Mis à jour le "+new Date(D.maj).toLocaleString("fr-FR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})+(D.publicationActive?"":" · publication pas encore activée par Cyril");
-  majMenus();maj()}
-function charger(silencieux,apres){return fetch("data.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
-  var neuf=!D||d.maj!==D.maj;D=d;if(!neuf)return d;
-  // affichage immédiat, puis les choix déjà envoyés (pas encore appliqués) sont repris dès que le script Google répond
-  SERVEUR={};rendre();
-  return (CLE&&D.api?api({action:"planningEnAttente",cle:CLE}).then(function(j){SERVEUR=j.decisions||{};if(Object.keys(SERVEUR).length&&!nbChangementsLocaux())rendre()}).catch(function(){}):Promise.resolve()).then(function(){return d})
-}).catch(function(){if(!silencieux)$("#liste").innerHTML='<p class="vide">Planning illisible pour l\'instant, réessayez dans une minute.</p>'})}
+function charger(silencieux){return fetch('data.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+ var neuf=!D||d.maj!==D.maj;D=d;if(!neuf)return d;serveur={};rendre();
+ if(CLE&&D.api)api({action:'planningEnAttente',cle:CLE}).then(function(j){serveur=j.decisions||{};Object.keys(choix).forEach(function(id){var p=trouver(id);if(!p||pareil(choix[id],base(p)))delete choix[id]});rendre()}).catch(function(){});
+ return d}).catch(function(){if(!silencieux)$('main').innerHTML='<p class="vide">Planning illisible pour l’instant, réessayez dans une minute.</p>'})}
 charger();
-// rafraîchi toutes les 2 minutes, sauf si une sélection est en cours
-setInterval(function(){if(!vue.open&&!nbChangements()&&!$("#valider").classList.contains("envoi"))charger(true)},120000);
+setInterval(function(){if(!ouvert&&!nb()&&!envoi)charger(true)},120000);
 </script>
 </body></html>
