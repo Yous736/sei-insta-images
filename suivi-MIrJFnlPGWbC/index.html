@@ -53,7 +53,7 @@ h3 span{letter-spacing:0;text-transform:none;font-weight:500}
 .jours{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px}
 .jour{flex:none;width:66px;border-radius:14px;background:var(--fond);padding:8px 4px;text-align:center;line-height:1.1;font-size:11px;font-weight:700;color:var(--gris);text-transform:uppercase}
 .jour b{display:block;font-size:20px;color:var(--ink)}.jour i{display:block;font-style:normal;font-size:10px;text-transform:none;margin-top:3px;color:#a0592a}
-.jour.on{background:var(--navy);color:#fff}.jour.on b,.jour.on i{color:#fff}
+.jour.ok{box-shadow:inset 0 0 0 2px var(--navy)}.jour.on{background:var(--navy);color:#fff}.jour.on b,.jour.on i{color:#fff}
 select{font:inherit;font-size:15px;padding:10px;border-radius:12px;border:1px solid #d7dae3;background:#fff}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:11px 16px;font-size:14px;z-index:20;display:none;max-width:90vw;text-align:center}
 </style></head><body>
@@ -112,8 +112,8 @@ function ouvrir(id,maj){
  if(mod){
   h+='<div class="actions">'+(et==='off'?'<button class="btn" onclick="basculer(\''+e(id)+'\')">'+(p.statut==='retiré'?'Remettre au planning':'Garder ce post')+'</button>':'<button class="btn rouge" onclick="basculer(\''+e(id)+'\')">Retirer ce post</button>')+'</div>';
   if(et!=='off'){
-   h+='<p class="q" style="margin:14px 0 0"><b>Décaler</b> (un jour déjà pris = les deux posts échangent)</p><div class="jours">'+D.jours.filter(function(j){return j.occupe!==id}).map(function(j){var y=jd(j.date),o=j.occupe?trouver(j.occupe):null;
-    return '<button class="jour'+(cible===j.date?' on':'')+'" onclick="decaler(\''+e(id)+'\',\''+j.date+'\')">'+y.j+'<b>'+y.n+'</b>'+y.m+(o?'<i>échange</i>':'')+'</button>'}).join('')+'</div>';
+   h+='<p class="q" style="margin:14px 0 0"><b>Décaler</b> (en bleu : jours conseillés, un jour sur deux. Un jour déjà pris = les deux posts échangent)</p><div class="jours">'+D.jours.filter(function(j){return j.occupe!==id}).map(function(j){var y=jd(j.date),o=j.occupe?trouver(j.occupe):null;
+    return '<button class="jour'+(j.conseille?' ok':'')+(cible===j.date?' on':'')+'" onclick="decaler(\''+e(id)+'\',\''+j.date+'\')">'+y.j+'<b>'+y.n+'</b>'+y.m+(o?'<i>échange</i>':'')+'</button>'}).join('')+'</div>';
    h+='<div class="actions"><select id="heure" onchange="decaler(\''+e(id)+'\','+(cible?'\''+cible+'\'':'null')+')">'+HEURES.map(function(t){return '<option'+(t===(c.heure||p.heure)?' selected':'')+'>'+t+'</option>'}).join('')+'</select>'+(cible?'<button class="btn gris" onclick="delete choix[\''+e(id)+'\'];rendre()">Annuler le décalage</button>':'')+'</div>';
   }
  }
@@ -123,7 +123,7 @@ function ouvrir(id,maj){
  document.getElementById('panneau').innerHTML=h;document.getElementById('fiche').className='fiche on';if(!maj)document.getElementById('panneau').scrollTop=0}
 function decaler(id,date){var p=trouver(id),h=(document.getElementById('heure')||{}).value||p.heure;if(!date)date=p.date;
  var o=(D.jours.filter(function(j){return j.date===date})[0]||{}).occupe;
- if(date===p.date&&h===p.heure)delete choix[id];else choix[id]={ok:true,date:date,heure:h,mode:o?'precis':'libre'};rendre()}
+ if(date===p.date&&h===p.heure)delete choix[id];else choix[id]={ok:true,date:date,heure:h,mode:'precis'};rendre()}
 function fermer(){ouvert=null;document.getElementById('fiche').className='fiche'}
 function charger(){
  fetch('data.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){D=d;rendre();
