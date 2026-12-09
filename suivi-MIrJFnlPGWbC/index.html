@@ -8,51 +8,53 @@
 :root{--navy:#273D9A;--lime:#D8ED19;--ink:#14171f;--gris:#5d6371;--fond:#f2f3f6;--ok:#1f9d55}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fond);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
-header{background:var(--navy);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 22px;position:sticky;top:0;z-index:5}
-header h1{margin:0;font-size:22px;letter-spacing:-.02em}
-header p{margin:4px 0 0;font-size:13px;opacity:.8}
-.chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.chip{background:rgba(255,255,255,.16);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
-.chip b{color:var(--lime)}
-main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
-.alerte{background:#fff7d6;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.4;margin-bottom:14px}
-.prochain{background:var(--navy);color:#fff;border-radius:22px;padding:20px;margin-bottom:22px}
-.prochain small{opacity:.75;text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:12px}
-.prochain h2{margin:8px 0 6px;font-size:24px;line-height:1.1;letter-spacing:-.03em}
-.prochain p{margin:0;opacity:.85;font-size:15px}
-h3{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--gris);margin:26px 4px 10px}
-.post{background:#fff;border-radius:18px;padding:14px;margin-bottom:10px;display:flex;gap:14px;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.date{flex:none;width:54px;text-align:center;line-height:1.05}
-.date b{display:block;font-size:24px;letter-spacing:-.04em}.date span{font-size:12px;color:var(--gris);text-transform:uppercase;font-weight:700}
-.corps{flex:1;min-width:0}
-.corps .t{font-weight:700;font-size:16px;line-height:1.2;letter-spacing:-.01em}
-.corps .dt{font-size:14px;margin-top:3px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.corps .m{font-size:13px;color:var(--gris);margin-top:3px}
-.vignette{flex:none;width:52px;height:52px;border-radius:12px;background:#e7e9f2 center/cover}
-.st{flex:none;font-size:12px;font-weight:700;border-radius:99px;padding:5px 10px;background:#e7e9f2;color:var(--navy)}
-.st.publié{background:#dcf5e5;color:var(--ok)}.st.simulation{background:#eee;color:var(--gris)}.st.retard,.st.non{background:#fde4e1;color:#b3261e}
-.vide{color:var(--gris);text-align:center;padding:30px 0}
+header{background:var(--navy);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+header h1{margin:0;font-size:20px;letter-spacing:-.02em;flex:1}
+header .n{font-size:13px;font-weight:700;background:rgba(255,255,255,.16);border-radius:99px;padding:6px 11px;white-space:nowrap}
+header .n b{color:var(--lime)}
+main{max-width:1100px;margin:0 auto;padding:14px 12px 40px}
+.alerte{background:#fff7d6;border-radius:12px;padding:9px 12px;font-size:13px;margin:0 4px 12px}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--gris);margin:20px 6px 10px;display:flex;justify-content:space-between}
+h3 span{letter-spacing:0;text-transform:none;font-weight:500}
+.grille{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.grille{grid-template-columns:repeat(3,1fr)}}@media(min-width:900px){.grille{grid-template-columns:repeat(4,1fr)}}
+.post{position:relative;border-radius:16px;overflow:hidden;background:#dfe2ea;aspect-ratio:4/5;box-shadow:0 1px 3px rgba(0,0,0,.06),0 10px 24px rgba(0,0,0,.06)}
+.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.post .sans{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;font-weight:700;font-size:15px;line-height:1.25;color:var(--navy);background:linear-gradient(160deg,#e9ecf6,#d7dcef)}
+.date{position:absolute;left:8px;top:8px;background:#fff;border-radius:12px;padding:5px 9px 6px;text-align:center;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.date small{display:block;font-size:10px;font-weight:800;text-transform:uppercase;color:var(--gris);letter-spacing:.06em}
+.date b{display:block;font-size:22px;letter-spacing:-.04em;margin-top:2px}
+.fmt{position:absolute;right:8px;top:8px;background:rgba(20,23,31,.72);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:5px 9px;letter-spacing:.02em;backdrop-filter:blur(6px)}
+.st{position:absolute;left:8px;bottom:8px;border-radius:99px;font-size:11px;font-weight:800;padding:5px 10px;background:#fff;color:var(--navy)}
+.st.publié{background:var(--ok);color:#fff}.st.simulation{background:#fff;color:var(--gris)}.st.non,.st.retard{background:#b3261e;color:#fff}
+.post.prochain{outline:3px solid var(--lime);outline-offset:-3px}
+.post.prochain .st{background:var(--lime);color:var(--ink)}
+.passe .post{opacity:.92}
+.vide{color:var(--gris);text-align:center;padding:30px 0;grid-column:1/-1}
+.maj{text-align:center;color:var(--gris);font-size:12px;margin-top:22px}
 </style></head><body>
-<header><h1>Planning Instagram SEI</h1><p id="maj">Chargement…</p><div class="chips" id="chips"></div></header>
+<header><h1>Planning SEI</h1><span class="n" id="n">…</span></header>
 <main id="main"></main>
 <script>
-var J=['dim','lun','mar','mer','jeu','ven','sam'],MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-function d(s){var x=new Date(s+'T12:00:00');return {j:J[x.getDay()],n:x.getDate(),m:MOIS[x.getMonth()]}}
+var J=['dim','lun','mar','mer','jeu','ven','sam'],M=['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'];
 function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var LIB={'publié':'Publié','simulation':'Test','prévu':'Prévu','en retard':'En retard','non publié':'Non publié'};
-function carte(p){var x=d(p.date),c=p.statut==='non publié'?'non':p.statut==='en retard'?'retard':p.statut;
- return '<div class="post"><div class="date"><span>'+x.j+'</span><b>'+x.n+'</b><span>'+x.m+'</span></div>'+(p.visuel?'<div class="vignette" style="background-image:url('+e(p.visuel)+')"></div>':'')+
- '<div class="corps"><div class="t">'+e(p.titre)+'</div>'+(p.detail?'<div class="dt">'+e(p.detail)+'</div>':'')+'<div class="m">'+e(p.libelle)+' · '+e(p.format)+' · '+e(p.heure)+'</div></div><span class="st '+c+'">'+(LIB[p.statut]||e(p.statut))+'</span></div>'}
+var FMT={reel:'Reel',carrousel:'Carrousel',image:'Image'};
+function carte(p,prochain){
+ var x=new Date(p.date+'T12:00:00'),c=p.statut==='non publié'?'non':p.statut==='en retard'?'retard':p.statut;
+ return '<div class="post'+(prochain?' prochain':'')+'" title="'+e(p.titre)+'">'+
+  (p.visuel?'<img loading="lazy" src="'+e(p.visuel)+'" alt="'+e(p.titre)+'">':'<div class="sans">'+e(p.titre)+'</div>')+
+  '<div class="date"><small>'+J[x.getDay()]+'</small><b>'+x.getDate()+'</b><small>'+M[x.getMonth()]+'</small></div>'+
+  '<span class="fmt">'+(FMT[p.format]||e(p.format))+'</span>'+
+  '<span class="st '+c+'">'+(prochain?'Prochain · '+e(p.heure):LIB[p.statut]||e(p.statut))+'</span></div>'}
 function rendre(D){
- var h='';
- document.getElementById('maj').textContent='Mis à jour le '+new Date(D.maj).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
- document.getElementById('chips').innerHTML='<span class="chip"><b>'+D.resume.prevus+'</b> prévus</span><span class="chip"><b>'+D.resume.publies+'</b> publiés</span>';
- if(!D.publicationActive)h+='<div class="alerte">Publication pas encore activée sur Instagram : les posts sont prêts et programmés, rien ne part tant que l\'accès n\'est pas ouvert.</div>';
- if(D.prochain){var x=d(D.prochain.date);h+='<div class="prochain"><small>Prochain post</small><h2>'+e(D.prochain.titre)+'</h2><p>'+x.j+' '+x.n+' '+x.m+' à '+e(D.prochain.heure)+' · '+e(D.prochain.libelle)+' · '+e(D.prochain.format)+'</p></div>'}
  var av=D.posts.filter(function(p){return p.statut==='prévu'||p.statut==='en retard'}),pa=D.posts.filter(function(p){return p.statut!=='prévu'&&p.statut!=='en retard'}).reverse();
- h+='<h3>À venir</h3>'+(av.length?av.map(carte).join(''):'<div class="vide">Rien de prévu pour le moment</div>');
- h+='<h3>Déjà passé</h3>'+(pa.length?pa.map(carte).join(''):'<div class="vide">Rien n\'est encore sorti</div>');
+ document.getElementById('n').innerHTML='<b>'+D.resume.prevus+'</b> prévus · <b>'+D.resume.publies+'</b> publiés';
+ var h=D.publicationActive?'':'<div class="alerte">Publication Instagram pas encore activée : rien ne part pour l’instant.</div>';
+ h+='<h3>À venir<span>'+av.length+'</span></h3><div class="grille">'+(av.length?av.map(function(p,i){return carte(p,i===0)}).join(''):'<div class="vide">Rien de prévu</div>')+'</div>';
+ h+='<h3>Déjà passé<span>'+pa.length+'</span></h3><div class="grille passe">'+(pa.length?pa.map(function(p){return carte(p,false)}).join(''):'<div class="vide">Rien n’est encore sorti</div>')+'</div>';
+ h+='<div class="maj">Mis à jour le '+new Date(D.maj).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'</div>';
  document.getElementById('main').innerHTML=h}
-function charger(){fetch('data.json?'+Date.now()).then(function(r){return r.json()}).then(rendre).catch(function(){document.getElementById('maj').textContent='Impossible de charger le planning'})}
+function charger(){fetch('data.json?'+Date.now()).then(function(r){return r.json()}).then(rendre).catch(function(){document.getElementById('n').textContent='Hors ligne'})}
 charger();setInterval(charger,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)charger()});
 </script></body></html>
