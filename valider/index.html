@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Validation Instagram SEI</title></head><body>
+<style>
+:root{--navy:#273D9A;--lime:#D8ED19;--ink:#14171f;--gris:#5d6371;--fond:#f2f3f6;--ok:#1f9d55}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fond);color:var(--ink)}
+.wrap{max-width:1400px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;letter-spacing:-.03em;line-height:1.05;margin:4px 0 8px}
+.intro{color:var(--gris);font-size:15px;line-height:1.5;margin:0 0 16px;max-width:720px}
+.carte{background:#fff;border-radius:22px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 16px 40px rgba(0,0,0,.05)}
+.actions{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;position:sticky;top:0;background:#fff;padding:10px 0 12px;z-index:5;border-bottom:1px solid #eceef2;margin-bottom:16px}
+.btn{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:12px;padding:12px 22px;cursor:pointer;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.45;cursor:default}
+.btn.valider{background:var(--lime);color:var(--ink)}
+.info{color:var(--gris);font-size:14px}
+.choix{display:flex;gap:7px;align-items:center;font-weight:600;font-size:13.5px;cursor:pointer;user-select:none}
+.choix input{width:17px;height:17px;margin:0;accent-color:var(--navy)}
+.tout{margin-left:auto}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px 14px}
+.post{display:flex;flex-direction:column;gap:6px;min-width:0}
+.vis{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#dde0e6}
+.vis img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.vis.reel{aspect-ratio:9/16;background:#0E1640}.vis video{width:100%;height:100%;object-fit:cover;display:block}
+.verif{margin:0;font-size:13px;line-height:1.35;background:#FFF4CC;color:#5A4500;border-left:3px solid #E0B000;padding:7px 9px;border-radius:6px}
+.vis .badge{position:absolute;left:10px;top:10px;background:#273D9A;color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;pointer-events:none}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.88);font-size:17px;line-height:1;cursor:pointer;padding:0;opacity:0;transition:opacity .2s}
+.vis:hover .nav{opacity:1}@media(hover:none){.nav{opacity:1}}
+.nav.g{left:6px}.nav.d{right:6px}
+.cpt{position:absolute;top:7px;right:7px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:600;padding:2px 7px;border-radius:99px}
+.etat{display:none;position:absolute;inset:0;background:rgba(255,255,255,.75);place-items:center;font-weight:800;font-size:18px;color:#b3261e;pointer-events:none}
+.post.off .etat{display:grid}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:2px}
+.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--fond);white-space:nowrap}
+.t-vente{background:#e7ecff;color:var(--navy)}.t-location{background:var(--navy);color:#fff}.t-sousoffre{background:var(--lime)}.t-conseil{background:#eef0f3;color:#333}
+.quand{font-size:12px;color:var(--gris);font-weight:600;white-space:nowrap}
+.post h3{margin:0;font-size:13.5px;line-height:1.3;letter-spacing:-.01em}
+details summary{cursor:pointer;color:var(--navy);font-size:12.5px;font-weight:600}
+details pre{white-space:pre-wrap;font:12.5px/1.45 system-ui,sans-serif;background:var(--fond);border-radius:10px;padding:10px;margin:6px 0 0}
+.motif{display:none;width:100%;min-height:50px;font:inherit;font-size:12.5px;padding:7px;border:1px solid #d9dbe2;border-radius:8px}
+.post.off .motif{display:block}
+#msg{margin:14px 0 0;font-weight:600}
+#msg.ok{background:#e6f6ec;color:#14532d;border-radius:14px;padding:14px 18px}
+#msg.ko{color:#b3261e}
+dialog{border:0;border-radius:16px;padding:22px;max-width:340px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.conf p{margin:0 0 6px;font-size:16px;line-height:1.4}
+.conf button{margin:12px 8px 0 0}
+.conf .non{font:inherit;background:var(--fond);border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
+dialog.insta{padding:0;width:min(440px,94vw);max-width:none;max-height:94vh;overflow:auto;background:#fff;color:#111}
+.insta .tete{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:14px}
+.insta .tete span{display:flex;gap:8px;align-items:center}.insta .av{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
+.insta button{cursor:pointer}.insta .x{border:0;background:none;font-size:18px;padding:4px}
+.insta .cadre{position:relative}.insta .cadre img{display:block;width:100%}
+.insta .p{position:absolute;top:50%;transform:translateY(-50%);border:0;border-radius:50%;width:32px;height:32px;background:#fffd;font-size:20px;padding:0}
+.insta .g{left:8px}.insta .d{right:8px}
+.insta .n{position:absolute;top:8px;right:8px;background:#000a;color:#fff;border-radius:10px;padding:2px 8px;font-size:12px}
+.insta .act{padding:10px 14px 4px;font-size:20px}
+.insta .leg{padding:4px 14px 18px;white-space:pre-wrap;font-size:14px;line-height:1.45}
+.insta .pied{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-top:1px solid #eee;position:sticky;bottom:0;background:#fff}
+.chg,.annuler{border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;padding:0;cursor:pointer;text-align:left;color:var(--navy);align-self:flex-start}
+.annuler{color:var(--gris);font-weight:500}
+.dateBox{display:none;flex-direction:column;gap:6px;background:var(--fond);border-radius:10px;padding:9px}
+.post.date .dateBox{display:flex}.post.off .chg,.post.off .dateBox{display:none}
+.dateBox select,.dateBox input{font:inherit;font-size:12.5px;padding:5px 6px;border:1px solid #d9dbe2;border-radius:7px;background:#fff;width:100%;min-width:0}
+.dateBox .ligne{display:flex;gap:6px}.dateBox .ligne input{flex:1}.dateBox .ligne select{flex:0 0 68px;width:68px}
+.dateBox small{font-size:11.5px;color:var(--gris)}
+.avert{font-size:11.5px;line-height:1.35;color:#7a4f00;background:#fff1c7;border-radius:7px;padding:5px 7px}
+.quand.change{background:var(--lime);color:var(--ink);padding:2px 7px;border-radius:99px}
+</style>
+<div class="wrap">
+  <h1 id="titre">Chargement…</h1>
+  <p class="intro">Touchez un visuel pour l'agrandir comme sur Instagram. Décochez les posts qui ne conviennent pas : le reste sera publié. Rien ne part sans votre validation.</p>
+  <div class="carte">
+    <div class="actions">
+      <button class="btn valider" id="valider" disabled>Valider la sélection</button>
+      <span class="info" id="info"></span>
+      <label class="choix tout"><input type="checkbox" id="tout" checked> Tout sélectionner / désélectionner</label>
+    </div>
+    <div class="grille" id="liste"></div>
+    <p id="msg"></p>
+  </div>
+</div>
+<dialog class="conf" id="conf"><form method="dialog"><p></p><button class="btn valider" value="oui">Oui, valider</button><button class="non" value="non">Annuler</button></form></dialog>
+<dialog class="insta" id="vue">
+  <div class="tete"><span><i class="av">SEI</i><b>Sud Est Immobilier</b></span><button class="x" aria-label="Fermer">✕</button></div>
+  <div class="cadre"><img alt=""><button class="p g" aria-label="Précédente">‹</button><button class="p d" aria-label="Suivante">›</button><span class="n"></span></div>
+  <div class="act">♡ &nbsp; 💬 &nbsp; ➤</div>
+  <div class="leg"></div>
+  <div class="pied"><label class="choix"><input type="checkbox" id="vueCoche"> Publier ce post</label><span class="quand" id="vueQuand"></span></div>
+</dialog>
+<script>
+var IDS={lot:(new URLSearchParams(location.search).get("lot")||"").replace(/[^w-]/g,""),t:(new URLSearchParams(location.search).get("t")||"").replace(/[^w-]/g,"")},API="https://script.google.com/macros/s/AKfycbwWCMQ6iUEDvBLqEJLtGmm555fb7KdMO2YPhvt8lCFTBTU2N-dKckGHecOWYcHOkg/exec",posts=[],LIBRES=[],OCCUPES=[],AUJ="",HEURES=["18:00","18:15","18:30","18:45","19:00"],LIB={vente:"À vendre",location:"À louer",sousoffre:"Sous offre",conseil:"Conseil"};
+// deux modes : page de la fiche Google (google.script.run) ou page seule (fetch vers le script, sans cookies : marche avec plusieurs comptes Google)
+function appel(nom,args,ok,ko){
+  if(!API){var r=google.script.run.withFailureHandler(ko).withSuccessHandler(ok);return r[nom].apply(r,args)}
+  var corps=nom==="chargerLot"?{action:"lotCharger",id:args[0],t:args[1]}:{action:"lotRepondre",id:args[0],t:args[1],decisions:args[2]};
+  fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(corps)})
+    .then(function(r){return r.json()}).then(function(j){if(j&&j.ok)ok(j.lot);else ko(new Error(j&&j.erreur||"Lien invalide"))}).catch(ko)}
+var $=function(s){return document.querySelector(s)};
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function src(b){return "data:image/jpeg;base64,"+b}
+function jour(d){if(!d)return "";var x=new Date(d+"T12:00:00");return x.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})}
+function hlib(h){return h&&h!=="18:00"?" · "+h.replace(":"," h "):""}
+function quand(d,h){return d?jour(d)+hlib(h):"date auto"}
+function cartes(){return [].slice.call(document.querySelectorAll(".post"))}
+function choisis(sauf){return cartes().filter(function(a){return a!==sauf&&a.choix&&a.querySelector(".coche").checked}).map(function(a){return a.choix.date})}
+function coches(){return [].slice.call(document.querySelectorAll(".coche"))}
+function maj(){var c=coches(),n=0;c.forEach(function(x){x.closest(".post").classList.toggle("off",!x.checked);if(x.checked)n++});
+  $("#info").textContent=n+" post"+(n>1?"s":"")+" sur "+c.length+(n>1?" seront publiés":" sera publié");
+  $("#tout").checked=n===c.length;$("#tout").indeterminate=n>0&&n<c.length;$("#valider").disabled=!c.length;return n}
+function carte(p,d){
+  var a=el("article","post");a.dataset.id=p.id;var v=el("div","vis"),img=el("img"),k=0;img.alt="";
+  if(p.video){var vid=el("video");vid.controls=true;vid.playsInline=true;vid.preload="metadata";if(p.images.length)vid.poster=src(p.images[0]);vid.src=p.video;
+    v.classList.add("reel");v.appendChild(vid);v.appendChild(el("span","badge","Reel"))}
+  else{if(p.images.length)img.src=src(p.images[0]);v.appendChild(img)}
+  if(p.images.length>1){var g=el("button","nav g","‹"),dr=el("button","nav d","›"),c=el("span","cpt","1/"+p.images.length);
+    var aller=function(s){k=(k+s+p.images.length)%p.images.length;img.src=src(p.images[k]);c.textContent=(k+1)+"/"+p.images.length};
+    g.onclick=function(){aller(-1)};dr.onclick=function(){aller(1)};v.appendChild(g);v.appendChild(dr);v.appendChild(c)}
+  v.appendChild(el("span","etat","Retiré"));img.onclick=function(){ouvrir(p,a,k)};a.appendChild(v);
+  var m=el("div","meta"),t=p.etiquette||(/^À louer/.test(p.titre)?"location":/^À vendre/.test(p.titre)?"vente":/^Sous offre/.test(p.titre)?"sousoffre":"conseil");m.appendChild(el("span","tag t-"+t,LIB[t]||t));var qd=el("span","quand",quand(p.date,p.heure));m.appendChild(qd);a.appendChild(m);a.qd=qd;a.p=p;
+  a.appendChild(el("h3","",p.titre));
+  if(p.verifier)a.appendChild(el("p","verif","À vérifier avant de valider : "+p.verifier));
+  panneau(a,p);
+  var det=el("details");det.appendChild(el("summary","","Voir la légende"));det.appendChild(el("pre","",p.legende));a.appendChild(det);
+  var l=el("label","choix"),cb=el("input","coche");cb.type="checkbox";cb.checked=!(d&&!d.ok);cb.onchange=maj;l.appendChild(cb);l.appendChild(document.createTextNode(" Publier ce post"));a.appendChild(l);
+  var mo=el("textarea","motif");mo.placeholder="Pourquoi ce refus ? (facultatif)";mo.value=d&&d.motif||"";a.appendChild(mo);
+  if(d&&d.ok&&d.date&&(d.date!==p.date||d.heure!==p.heure))fixer(a,{date:d.date,heure:d.heure,mode:d.mode});
+  return a}
+// changer la date : « Déplacer vers… » (jours libres) ou date + heure précises
+function panneau(a,p){
+  var b=el("button","chg","Changer la date"),box=el("div","dateBox");b.type="button";
+  b.onclick=function(){a.classList.toggle("date");majMenus()};
+  var sel=el("select","dep");box.appendChild(sel);
+  box.appendChild(el("small","","ou une date précise :"));
+  var li=el("div","ligne"),di=el("input");di.type="date";if(AUJ)di.min=AUJ;var hs=el("select");
+  HEURES.forEach(function(h){var o=el("option","",h.replace(":","h"));o.value=h;hs.appendChild(o)});hs.value=p.heure||"18:00";
+  li.appendChild(di);li.appendChild(hs);box.appendChild(li);
+  var av=el("div","avert");av.hidden=true;box.appendChild(av);
+  var an=el("button","annuler","Annuler le changement");an.type="button";an.hidden=true;box.appendChild(an);
+  sel.onchange=function(){if(!sel.value)return;var x=sel.value.split("|");di.value="";fixer(a,{date:x[0],heure:x[1],mode:"libre"})};
+  var precis=function(){if(!di.value)return;sel.value="";fixer(a,{date:di.value,heure:hs.value,mode:"precis"})};
+  di.onchange=precis;hs.onchange=function(){if(di.value)precis();else if(a.choix)fixer(a,{date:a.choix.date,heure:hs.value,mode:a.choix.mode});else if(p.date)fixer(a,{date:p.date,heure:hs.value,mode:"precis"})};
+  an.onclick=function(){sel.value="";di.value="";hs.value=p.heure||"18:00";fixer(a,null)};
+  a.appendChild(b);a.appendChild(box);a.sel=sel;a.di=di;a.hs=hs;a.av=av;a.an=an}
+function fixer(a,c){var p=a.p;
+  if(c&&c.date===p.date&&c.heure===(p.heure||"18:00"))c=null;
+  a.choix=c;a.qd.textContent=c?"→ "+quand(c.date,c.heure):quand(p.date,p.heure);a.qd.classList.toggle("change",!!c);a.an.hidden=!c;
+  if(c&&c.mode==="precis"){a.di.value=c.date;a.hs.value=c.heure}
+  var av="";
+  if(c&&c.date<AUJ)av="Cette date est passée : choisissez un jour à venir.";
+  else if(c&&c.mode==="precis"){
+    var o=OCCUPES.filter(function(x){return x.date===c.date&&x.date!==p.date})[0];
+    if(o||choisis(a).indexOf(c.date)>=0)av="Déjà un post ce jour-là"+(o?" : « "+o.titre+" »":"")+". "+(p.date?"Les deux posts échangeront leur date.":"L'autre passera au prochain jour libre.");
+  }
+  a.av.textContent=av;a.av.hidden=!av;majMenus()}
+function majMenus(){cartes().forEach(function(a){if(!a.sel)return;var pris=choisis(a),v=a.sel.value;a.sel.innerHTML="";
+  var o0=el("option","","Déplacer vers…");o0.value="";a.sel.appendChild(o0);
+  LIBRES.forEach(function(x){if(pris.indexOf(x.date)>=0)return;var o=el("option","",quand(x.date,x.heure));o.value=x.date+"|"+x.heure;a.sel.appendChild(o)});
+  if(a.choix&&a.choix.mode==="libre"){a.sel.value=a.choix.date+"|"+a.choix.heure;if(a.sel.value!==a.choix.date+"|"+a.choix.heure){var o=el("option","",quand(a.choix.date,a.choix.heure));o.value=a.choix.date+"|"+a.choix.heure;a.sel.appendChild(o);a.sel.value=o.value}}
+  else a.sel.value=v&&[].some.call(a.sel.options,function(o){return o.value===v})?v:""})}
+// vue agrandie façon Instagram
+var vue=$("#vue"),cour=null,ks=0;
+function voir(s){var im=cour.p.images;if(!im.length)return;ks=(ks+s+im.length)%im.length;vue.querySelector(".cadre img").src=src(im[ks]);
+  vue.querySelector(".n").textContent=(ks+1)+"/"+im.length;[].forEach.call(vue.querySelectorAll(".p,.n"),function(e){e.hidden=im.length<2})}
+function ouvrir(p,a,k){cour={p:p,a:a};ks=k;voir(0);vue.querySelector(".leg").textContent=p.legende;$("#vueQuand").textContent=a.qd.textContent;
+  $("#vueCoche").checked=a.querySelector(".coche").checked;vue.showModal();vue.scrollTop=0}
+vue.querySelector(".g").onclick=function(){voir(-1)};vue.querySelector(".d").onclick=function(){voir(1)};
+vue.querySelector(".x").onclick=function(){vue.close()};vue.addEventListener("click",function(e){if(e.target===vue)vue.close()});
+$("#vueCoche").onchange=function(){cour.a.querySelector(".coche").checked=this.checked;maj()};
+document.addEventListener("keydown",function(e){if(!vue.open)return;if(e.key==="ArrowLeft")voir(-1);if(e.key==="ArrowRight")voir(1)});
+// sélection et envoi
+$("#tout").onchange=function(){var v=this.checked;coches().forEach(function(c){c.checked=v});maj()};
+function msg(t,c){var m=$("#msg");m.textContent=t;m.className=c||""}
+$("#valider").onclick=function(){var n=maj(),c=coches().length;var conf=$("#conf");conf.returnValue="";
+  conf.querySelector("p").textContent=n?"Êtes-vous sûr de vouloir publier "+n+" post"+(n>1?"s":"")+" sur "+c+" ?":"Aucun post coché : les "+c+" posts seront refusés. Confirmer ?";conf.showModal()};
+$("#conf").addEventListener("close",function(){if(this.returnValue!=="oui")return;var b=$("#valider"),r={};
+  coches().forEach(function(c){var a=c.closest(".post");var x=r[a.dataset.id]={ok:c.checked,motif:c.checked?"":a.querySelector(".motif").value};
+    if(c.checked&&a.choix){x.date=a.choix.date;x.heure=a.choix.heure;x.mode=a.choix.mode}});
+  var passe=cartes().filter(function(a){return a.choix&&a.choix.date<AUJ&&a.querySelector(".coche").checked});
+  if(passe.length){msg("Une date choisie est passée : corrigez-la avant de valider.","ko");return}
+  b.disabled=true;b.textContent="Envoi…";
+  appel("repondre",[IDS.lot,IDS.t,r],function(){b.disabled=false;b.textContent="Valider la sélection";var n=maj();msg("Validé ✓ "+n+" post"+(n>1?"s":"")+" programmé"+(n>1?"s":"")+". Les changements de date sont pris en compte avant la publication. Le système les publie seul, à l'heure prévue. Vous pouvez encore modifier et valider à nouveau.","ok")},function(e){b.disabled=false;b.textContent="Valider la sélection";msg("Erreur : "+e.message,"ko")});});
+appel("chargerLot",[IDS.lot,IDS.t],function(l){
+  posts=l.posts;LIBRES=l.libres||[];OCCUPES=l.occupes||[];AUJ=l.aujourdhui||new Date().toLocaleDateString("sv-SE");$("#titre").textContent=l.titre;var g=$("#liste");
+  posts.forEach(function(p){g.appendChild(carte(p,l.reponse&&l.reponse.decisions[p.id]))});maj();majMenus();
+  if(l.reponse)msg("Déjà validé le "+new Date(l.reponse.maj).toLocaleDateString("fr-FR")+". Vous pouvez modifier puis valider à nouveau.")},function(e){$("#titre").textContent="Lien invalide";msg(e.message,"ko")});
+</script>
+
+</body></html>
