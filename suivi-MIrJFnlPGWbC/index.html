@@ -308,14 +308,16 @@ $('oui').onclick=function(){$('conf').className='conf';var v=$('valider'),r={};
  Object.keys(choix).forEach(function(id){r[id]=cp(serveur[id]&&serveur[id].ok!==false?serveur[id]:{},choix[id]);delete r[id].le});
  if(Object.keys(r).some(function(id){return r[id].date&&r[id].date<=D.aujourdhui})){barre('Une date choisie est passée : corrigez-la avant de valider.','ko');return}
  var nk=Object.keys(r).filter(function(id){return /^n-/.test(id)&&alerteB(r[id].conseil)})[0];if(nk){barre('Nouveau conseil à compléter : '+alerteB(r[nk].conseil),'ko');return}
- envoi=true;v.disabled=true;$('annuler').hidden=true;v.innerHTML='<span class="rond"></span>Envoi…';$('nbch').textContent='Envoi de vos choix…';
+ // affiché tout de suite, avant même la réponse du script Google (qui lance GitHub, ~5 s) ; annulé en cas d'erreur
+ var avant=JSON.parse(JSON.stringify(serveur)),gardes=choix;Object.keys(r).forEach(function(id){serveur[id]=cp(r[id],{le:new Date().toISOString()})});choix={};
+ envoi=true;rendre();v.disabled=true;$('annuler').hidden=true;v.innerHTML='<span class="rond"></span>Envoi…';$('nbch').textContent='Affiché. Envoi au cloud…';$('barre').className='barre on';
  api({action:'planningDecider',cle:CLE,decisions:r}).then(function(j){
-  envoi=false;var le=j.le||new Date().toISOString();Object.keys(r).forEach(function(id){serveur[id]=cp(r[id],{le:le})});choix={};garder();rendre();
+  envoi=false;var le=j.le||new Date().toISOString();Object.keys(r).forEach(function(id){serveur[id]=cp(r[id],{le:le})});garder();rendre();
   v.hidden=false;v.className='btn vert';v.disabled=true;v.textContent='Validé ✓';$('annuler').hidden=true;suivi=true;
   barre(j.lance?'Validé ✓ Déjà affiché. Synchro avec le cloud en moins d’une minute.':'Validé ✓ Déjà affiché. Appliqué au passage de 6 h, toujours avant 18 h.','ok');
   setTimeout(function(){if(!suivi)return;suivi=false;barre()},5000);
   if(j.lance)synchro(Date.now())
- }).catch(function(x){envoi=false;barre();barre('Erreur : '+x.message+'. Rien n’a été envoyé, réessayez.','ko');$('valider').hidden=false})};
+ }).catch(function(x){envoi=false;serveur=avant;choix=gardes;rendre();barre('Erreur : '+x.message+'. Rien n’a été envoyé, réessayez.','ko');$('valider').hidden=false})};
 // demande au script Google les choix encore en attente et les données plus récentes (sans attendre GitHub Pages)
 function attente(){return api({action:'planningEnAttente',cle:CLE,maj:D.maj}).then(function(j){
   if(j.donnees&&j.donnees.maj>D.maj){D=j.donnees;serveur={}}
