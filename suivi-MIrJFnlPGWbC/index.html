@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#273D9A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Planning SEI">
+<meta name="theme-color" content="#16171b"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Planning SEI">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <title>Planning Instagram · SEI</title>
 <!-- Page planning (2026-12-10) : design de la 1re version (bandeau bleu, grandes vignettes, ✓/✕, panneau du bas),
@@ -209,14 +209,61 @@ header .n{background:none;padding:0;font-size:14px;font-weight:500;color:var(--g
  .profil b{display:block;font-size:13.5px}.profil small{display:block;font-size:12px;color:#9ea3b0;margin-top:1px}
  .barre{bottom:12px;left:264px;right:24px;border-radius:18px}
 }
+
+/* v32 (2026-12-13) : même habillage que sur ordinateur, adapté au téléphone et à la tablette (< 900 px) :
+   fond sombre, carte blanche arrondie, logo + profil en haut, barre d'onglets sombre en bas, calendrier compact */
+.top{display:none}
+.lp,.pts{display:none}
+@media(min-width:900px) and (max-width:1199px){.cj .pl{font-size:10px;padding:4px 7px}}
+@media(max-width:899px){
+ body{background:var(--side);padding-bottom:0}
+ .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 14px}
+ .top .mq{display:block;background:#fff;border-radius:11px;padding:5px 9px;line-height:0}.top .mq img{height:28px;display:block}
+ .top .pf{display:flex;align-items:center;gap:10px;color:#fff;font-size:13.5px;font-weight:650;min-width:0}
+ .top .pf span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .top .av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lime);color:var(--ink);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+ .zone{display:block;background:#fff;border-radius:24px 24px 0 0;min-height:calc(100vh - 66px);padding:2px 14px calc(200px + env(safe-area-inset-bottom))}
+ header{padding:20px 4px 2px}
+ main{padding:10px 0 20px}
+ .tabs{background:var(--side);border-top:0;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+ .tab{max-width:none;color:#9ea3b0;border-radius:14px;padding:6px 2px 5px;font-size:10.5px;line-height:1.15;text-align:center;justify-content:flex-start}
+ .tab svg{width:24px;height:24px}
+ .tab.on{background:#272a31;color:#fff}.tab.on svg{stroke-width:2}
+ .pastille{top:2px;left:calc(50% + 4px);border-color:var(--side)}
+ .barre{bottom:calc(66px + env(safe-area-inset-bottom))}
+}
+@media(max-width:699px){
+ .calg{gap:4px}
+ .calg .js{text-align:center;padding:2px 0 4px;font-size:10px;letter-spacing:.04em}
+ .cj{border-radius:11px}
+ .cj span{left:6px;top:5px;font-size:11px}
+ .cj.p,.cj.p.gen{border:0;box-shadow:0 0 0 1px var(--ligne)}
+ .cj img{inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);border-radius:8px}
+ .cj.p span{display:flex;align-items:center;gap:3px;background:#fff;color:var(--ink);border-radius:99px;padding:1px 5px 1px 4px;left:5px;top:5px;font-size:10.5px;box-shadow:0 1px 4px rgba(20,23,31,.18)}
+ .cj.p span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--bien)}
+ .cj.p.gen span::before{background:var(--gen)}
+ .cj.auj span,.cj.auj.p span{display:block;background:var(--navy);color:#fff;border-radius:99px;min-width:20px;height:20px;line-height:20px;text-align:center;padding:0 4px;left:5px;top:4px}
+ .cj.auj.p span::before{display:none}
+ .cj.auj{box-shadow:0 0 0 1.5px var(--navy)}
+ .cj .pl{display:block;position:absolute;right:6px;bottom:6px;z-index:2;width:11px;height:11px;border-radius:50%;padding:0;font-size:0;border:2px solid #fff;background:#2457c5;box-shadow:0 1px 4px rgba(20,23,31,.3)}
+ .cj .pl.pub{background:#17803d}.cj .pl.ret{background:#b3261e}.cj .pl.syn{background:var(--lime)}.cj .pl.gr{background:#9aa0ae}
+ .cj .s,.cj .ok2{display:none}
+ .cj.passe{opacity:1}.cj.passe:not(.p){background:#f7f7f9}.cj.p.retire{opacity:.55}
+ .lc{display:none}.lp{display:inline}
+ .pts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;flex-basis:100%;font-size:12px}
+ .pts i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2457c5;margin-left:8px}.pts i:first-child{margin-left:0}
+ .pts i.pub{background:#17803d}.pts i.ret{background:#b3261e}.pts i.gr{background:#9aa0ae}
+}
+@media(max-width:379px){.top .pf span:first-child{display:none}}
 </style></head><body>
+<div class="top"><span class="mq"><img src="icone.png" alt="Sud Est Immobilier"></span><div class="pf"><span>Sud Est Immobilier</span><span class="av">SEI</span></div></div>
 <div class="zone"><header><h1>Planning</h1><span class="hsync" id="hsync"></span><span class="n" id="n">…</span></header>
 <main id="main"><p class="vide">Chargement…</p></main></div>
 <div class="barre" id="barre"><div class="prog" id="prog"><i></i></div><div class="l"><p id="nbch"></p><button class="btn gris" id="annuler">Annuler</button><button class="btn" id="valider">Valider la sélection</button></div></div>
 <nav class="tabs" id="tabs">
  <div class="lg"><span class="mq"><img src="icone.png" alt="Sud Est Immobilier"></span></div>
  <button class="tab" data-tab="planning"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Planning</button>
- <button class="tab" data-tab="banque"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>Banque de conseils</button>
+ <button class="tab" data-tab="banque"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span class="lc">Banque de conseils</span><span class="lp">Conseils</span></button>
  <button class="tab" data-tab="corriger"><svg viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.1"/></svg>À corriger<span class="pastille" id="pastille" hidden></span></button>
  <button class="tab" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg>Stats</button>
 <div class="profil"><span class="av">SEI</span><div><b>Sud Est Immobilier</b><small>Villiers-sur-Marne</small></div></div></nav>
@@ -287,7 +334,7 @@ function trous(av){var h=[],avant=D.aujourdhui;av.forEach(function(p,i){var ec=M
   if(ec>=4){var a=jd(plus(avant,1)),b=jd(plus(p.date,-1));h.push({i:i,t:(a.m===b.m?a.n:a.n+' '+a.m)+' au '+b.n+' '+b.m,n:ec-1})}avant=p.date});return h}
 var ONG='planning';try{ONG=(location.hash||'').slice(1)||localStorage.getItem('seiOnglet')||'planning'}catch(x){}if(['planning','banque','corriger','stats'].indexOf(ONG)<0)ONG='planning';
 var TITRES={planning:'Planning',banque:'Banque de conseils',corriger:'À corriger',stats:'Statistiques'};
-var VUE=memo('seiVue')||(window.innerWidth>=900?'cal':'grille'),MOIS=null;
+var VUE=memo('seiVue2')||'cal',MOIS=null;
 function onglets(){[].forEach.call(document.querySelectorAll('.tab'),function(b){b.classList.toggle('on',b.getAttribute('data-tab')===ONG)});document.querySelector('header h1').textContent=TITRES[ONG];
  var n=D&&D.corrections?D.corrections.length:0,pa=$('pastille');pa.hidden=!n;pa.textContent=n;
  if(ONG==='banque')$('n').innerHTML='<b>'+banque().length+'</b> conseils';else if(ONG==='corriger')$('n').innerHTML=n?'<b>'+n+'</b> à corriger':'Tout est bon';else if(ONG==='stats')$('n').innerHTML=D.stats&&D.stats.abonnes!=null?'<b>'+D.stats.abonnes+'</b> abonnés':'Stats';
@@ -329,12 +376,12 @@ function calendrier(){var a=D.aujourdhui;if(!MOIS)MOIS=a.slice(0,7);
   if(p){if(p.genre==='bien')b++;else g++;var off=modifiable(p)&&!cur(p).ok;
    h+='<div class="'+cl+' p'+(p.genre==='bien'?'':' gen')+(off?' retire':'')+'" data-id="'+e(p.id)+'"><span>'+d+'</span>'+(p.visuel||(p.images&&p.images[0])?'<img loading="lazy" src="'+e(p.visuel||p.images[0])+'" alt="" onerror="this.remove()">':'')+(p.sync?'<i class="s"></i>':p.statut==='publié'?'<i class="ok2">✓</i>':'')+'<svg class="rs" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9"/></svg><em class="pl '+(p.sync?'syn':off||p.statut==='non publié'||p.statut==='en retard'?'ret':p.statut==='publié'?'pub':p.statut==='simulation'?'gr':'pgm')+'">'+(p.sync?'Synchro':off?'Retiré':p.statut==='publié'?'Publié':p.statut==='prévu'?'Programmé':(LIB[p.statut]||'Programmé'))+'</em></div>'}
   else{if(ds>a)vides++;h+='<div class="'+cl+(ds>a?' libre'+(cons[ds]?' ok':''):'')+'"><span>'+d+'</span></div>'}}
- h+='</div><div class="calr"><span><b>'+b+'</b> bien'+(b>1?'s':'')+'</span><span><b>'+g+'</b> générique'+(g>1?'s':'')+'</span><span><b>'+vides+'</b> jour'+(vides>1?'s':'')+' libre'+(vides>1?'s':'')+' à venir</span><span>Liseré gris : jour conseillé libre</span></div></div>';
+ h+='</div><div class="calr"><span><b>'+b+'</b> bien'+(b>1?'s':'')+'</span><span><b>'+g+'</b> générique'+(g>1?'s':'')+'</span><span><b>'+vides+'</b> jour'+(vides>1?'s':'')+' libre'+(vides>1?'s':'')+' à venir</span><span>Liseré gris : jour conseillé libre</span><span class="pts"><i class="pgm"></i>Programmé<i class="pub"></i>Publié<i class="gr"></i>Test<i class="ret"></i>Retiré</span></div></div>';
  return h}
 $('main').addEventListener('change',function(ev){var b=ev.target.closest('[data-coche]');if(b)basculer(b.getAttribute('data-coche'))});
 $('main').addEventListener('click',function(ev){var t=ev.target,x;
  if((x=t.closest('[data-filtre]'))){FB=x.getAttribute('data-filtre');rendre();return}
- if((x=t.closest('[data-vue]'))){VUE=x.getAttribute('data-vue');memo('seiVue',VUE);rendre();return}
+ if((x=t.closest('[data-vue]'))){VUE=x.getAttribute('data-vue');memo('seiVue2',VUE);rendre();return}
  if((x=t.closest('[data-mois]'))){var y=+MOIS.slice(0,4),m=+MOIS.slice(5,7)-1+(+x.getAttribute('data-mois'));MOIS=new Date(Date.UTC(y,m,1)).toISOString().slice(0,7);rendre();return}
  if((x=t.closest('[data-corrige]'))){corrige(x.getAttribute('data-corrige'));return}
  if(t.closest('#nouveauB')){ouvrirN();return}
