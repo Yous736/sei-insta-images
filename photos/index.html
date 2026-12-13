@@ -143,7 +143,7 @@ function fiche(){var hors=$("#hors").checked,f={ref:val("ref"),horsHektor:hors,e
     if(TRANS==="vente"){f.honoraires=val("honoraires");f.taux=val("taux")}else{f.charges=val("charges");f.honoraires=val("honorairesLoc")}}
   return f}
 function erreur(f){if(!f.horsHektor&&!f.ref)return"Indiquez la référence Hektor, ou cochez « pas sur Hektor ».";
-  if(f.horsHektor){var m=[];if(!f.ville)m.push("ville");if(!f.prix)m.push(TRANS==="location"?"loyer":"prix");if(!f.surface)m.push("surface");if(!f.pieces&&f.type!=="terrain"&&f.type!=="parking")m.push("pièces");if(!f.dpe&&TRANS==="vente"&&f.type!=="terrain"&&f.type!=="parking")m.push("DPE");
+  if(f.horsHektor){var m=[];if(!f.ville)m.push("ville");if(!f.prix)m.push(TRANS==="location"?"loyer":"prix");if(!f.surface)m.push("surface");if(!f.pieces&&f.type!=="terrain"&&f.type!=="parking")m.push("pièces");
     if(TRANS==="vente"&&f.honoraires==="acquereur"&&!f.taux)m.push("taux d'honoraires");if(m.length)return"À remplir : "+m.join(", ")+"."}
   if(VID&&VID.trop)return"Vidéo trop lourde (450 Mo maximum) : filmez en 1080p ou raccourcissez-la.";
   if(PHOTOS.length<3&&!(VID&&!f.horsHektor&&f.ref))return VID?"Vidéo seule : indiquez la référence Hektor, ou ajoutez au moins 3 photos.":"Ajoutez au moins 3 photos.";return""}
