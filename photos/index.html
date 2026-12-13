@@ -126,10 +126,17 @@ function reduire(f,ok){var r=new FileReader();r.onload=function(){var img=new Im
 $("#fichiers").onchange=function(){var fs=[].slice.call(this.files),inp=this;
   (function suivant(){var f=fs.shift();if(!f){inp.value="";return dessiner()}if(PHOTOS.length>=10){msg("10 photos maximum.","ko");inp.value="";return dessiner()}
     reduire(f,function(p){PHOTOS.push(p);dessiner();pomper();suivant()})})()};
-function dessiner(){var g=$("#grille");g.innerHTML="";PHOTOS.forEach(function(p,i){var d=document.createElement("div");d.className="ph"+(i===0?" couv":"");
-  d.innerHTML="<img src='"+p.url+"' alt=''><span class='num'>"+(i===0?"Couverture":i+1)+"</span>"+(p.horizontale?"<span class='hz'>horizontale : sera recadrée</span>":"")+"<button class='x' type='button' aria-label='Retirer'>×</button>"+(i?"<button class='prem' type='button' aria-label='Mettre en couverture'>★</button>":"");
-  d.querySelector(".x").onclick=function(){PHOTOS.splice(i,1);dessiner();pomper()};
-  if(i)d.querySelector(".prem").onclick=function(){PHOTOS.unshift(PHOTOS.splice(i,1)[0]);dessiner();pomper()};g.appendChild(d)})}
+function dessiner(){var g=$("#grille");
+  // chaque photo garde son bloc (et son image déjà décodée) : on ne reconstruit jamais la grille, donc plus de clignotement
+  [].slice.call(g.children).forEach(function(c){if(!PHOTOS.some(function(p){return p.el===c}))g.removeChild(c)});
+  PHOTOS.forEach(function(p,i){
+    if(!p.el){var n=document.createElement("div");
+      n.innerHTML="<img src='"+p.url+"' alt='' decoding='sync'><span class='num'></span><span class='hz'>horizontale : sera recadrée</span><button class='x' type='button' aria-label='Retirer'>×</button><button class='prem' type='button' aria-label='Mettre en couverture'>★</button>";
+      n.querySelector(".x").onclick=function(){PHOTOS.splice(PHOTOS.indexOf(p),1);dessiner();pomper()};
+      n.querySelector(".prem").onclick=function(){PHOTOS.unshift(PHOTOS.splice(PHOTOS.indexOf(p),1)[0]);dessiner();pomper()};p.el=n}
+    var d=p.el;d.className="ph"+(i===0?" couv":"");d.querySelector(".num").textContent=i===0?"Couverture":i+1;
+    d.querySelector(".hz").style.display=p.horizontale?"":"none";d.querySelector(".prem").style.display=i?"":"none";
+    if(g.children[i]!==d)g.insertBefore(d,g.children[i]||null)})}
 function val(id){return $("#"+id).value.trim()}
 function fiche(){var hors=$("#hors").checked,f={ref:val("ref"),horsHektor:hors,envoyePar:val("par")};
   if(hors){f.transaction=TRANS;["type","ville","cp","prix","surface","pieces","chambres","terrain","dpe","description"].forEach(function(k){f[k]=val(k)});f.ges=f.dpe;
