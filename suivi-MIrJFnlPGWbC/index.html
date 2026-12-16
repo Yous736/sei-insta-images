@@ -370,6 +370,7 @@ var CLE="",API="",PHOTOS=[],TRANS="vente";
 function appel(nom,args,ok,ko){
   if(!API){var r=google.script.run.withFailureHandler(ko).withSuccessHandler(ok);return r[nom].apply(r,args)}
   var corps=nom==="envoyerPhoto"?{action:"photoEnvoyer",cle:args[0],envoi:args[1],n:args[2],data:args[3]}:nom==="envoyerVideo"?{action:"photoVideo",cle:args[0],envoi:args[1],k:args[2],data:args[3]}:{action:"photoTerminer",cle:args[0],envoi:args[1],fiche:args[2],nb:args[3],nbv:args[4]};
+  try{var se=localStorage.getItem("seiSession");if(se)corps.session=se}catch(e){}
   fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(corps)})
     .then(function(r){return r.json()}).then(function(j){if(j&&j.ok)ok();else ko(new Error(j&&j.erreur||"refusé"))}).catch(ko)}
 var R=document.getElementById("photos-vue");var $=function(s){return R.querySelector(s)};
@@ -491,7 +492,22 @@ function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return 
 function jd(s){var x=new Date(s+'T12:00:00');return {j:J[x.getDay()],n:x.getDate(),m:M[x.getMonth()]}}
 function plus(d,n){return new Date(Date.parse(d+'T12:00:00Z')+n*864e5).toISOString().slice(0,10)}
 function hl(h){return h&&h!=='18:00'?h.replace(':',' h '):'18 h'}
-function api(corps){return fetch(D.api,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(corps)}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw new Error(j&&j.erreur||'refus');return j})}
+function sess(){try{return localStorage.getItem('seiSession')||''}catch(x){return ''}}
+function oublier(){try{localStorage.removeItem('seiSession');Object.keys(localStorage).forEach(function(k){if(/^seiServeur/.test(k))localStorage.removeItem(k)})}catch(x){}}
+// écran de connexion (bouton « Se connecter avec Google ») : tant que la session manque, aucune donnée n'est chargée
+function ecranConnexion(d,message){if(document.getElementById('connexion'))return;var z=document.createElement('div');z.id='connexion';
+ z.style.cssText='position:fixed;inset:0;z-index:999;background:#16224F;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center';
+ z.innerHTML='<img src="logo.png" alt="Sud Est Immobilier" style="max-width:220px"><p style="margin:0">Logiciel interne : connecte-toi avec ton compte autorisé.</p><div id="bouton-google"></div><p id="connexion-msg" style="margin:0;color:#fca5a5"></p>';
+ document.body.appendChild(z);$('connexion-msg').textContent=message||'';
+ var sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';
+ sc.onload=function(){google.accounts.id.initialize({client_id:d.clientId,callback:function(rep){$('connexion-msg').textContent='Vérification…';
+   fetch(d.api,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'connexion',jeton:rep.credential})}).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok){$('connexion-msg').textContent='Refusé : '+((j&&j.erreur)||'erreur');return}
+    localStorage.setItem('seiSession',j.session);location.reload()}).catch(function(){$('connexion-msg').textContent='Connexion impossible, réessaie.'})}});
+  google.accounts.id.renderButton($('bouton-google'),{theme:'filled_blue',size:'large',locale:'fr'})};
+ sc.onerror=function(){$('connexion-msg').textContent='Bouton Google indisponible, vérifie la connexion internet.'};document.head.appendChild(sc)}
+function api(corps){if(sess())corps.session=sess();return fetch(D.api,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(corps)}).then(function(r){return r.json()}).then(function(j){if(j&&j.erreur==='connexion requise'&&D&&D.connexion){oublier();location.reload()}
+ if(!j||!j.ok)throw new Error(j&&j.erreur||'refus');return j})}
 function cp(p,x){var o={},k;for(k in p)o[k]=p[k];for(k in x||{})o[k]=x[k];return o}
 function memo(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(x){return null}}
 // légende d'un conseil (même modèle que le moteur, commun.js legendeConseil)
@@ -617,6 +633,16 @@ function rendreAccueil(){var av=aVenir(),nv=av.filter(aValiderP).length,al=D.ale
  h+='<h3>Cette semaine</h3><div class="acc"><div class="tuile"><small>Posts sortis (7 j)</small><b>'+sortis+'</b></div><div class="tuile"><small>dont biens</small><b>'+biens7+'</b></div><div class="tuile"><small>Prévus (7 prochains jours)</small><b>'+prevus+'</b></div></div>';
  h+='<h3>Mes derniers envois</h3><div id="envois-acc"></div>'+maj();
  $('main').innerHTML=h;majEnvois()}
+function blocEquipe(op,mail){api({action:'equipe',op:op||'liste',mail:mail||''}).then(function(j){
+ if(ONG!=='etat')return;var z=$('equipe');if(!z){z=document.createElement('div');z.id='equipe';$('main').appendChild(z)}
+ var h='<h3>Équipe</h3><p>Connecté : '+e(j.moi.email)+' <button class="btn gris" id="deco">Se déconnecter</button></p>';
+ if(j.membres){j.membres.forEach(function(m){h+='<p>'+e(m.mail)+' · '+(m.role==='admin'?'administrateur':'membre')+(m.mail===j.moi.email?'':' <button class="btn gris" data-retirer="'+e(m.mail)+'">Retirer</button>')+'</p>'});
+  h+='<p><input id="eq-mail" type="email" placeholder="adresse Google à autoriser"> <button class="btn" id="eq-ajouter">Ajouter</button></p>'}
+ z.innerHTML=h;
+ $('deco').onclick=function(){api({action:'deconnexion'}).then(function(){oublier();location.reload()})};
+ if(j.membres){$('eq-ajouter').onclick=function(){blocEquipe('ajouter',$('eq-mail').value)};
+  z.querySelectorAll('[data-retirer]').forEach(function(b){b.onclick=function(){if(confirm('Retirer l’accès de '+b.dataset.retirer+' ?'))blocEquipe('retirer',b.dataset.retirer)}})}
+}).catch(function(x){var z=$('equipe');if(z)z.insertAdjacentHTML('beforeend','<p>'+e(x.message)+'</p>')})}
 function rendreEtat(){var S=D.systeme||{},al=D.alertes||[];$('n').textContent='Santé de l’automatisation';
  var ic=function(d){return '<svg viewBox="0 0 24 24">'+d+'</svg>'};
  var h='';al.forEach(function(a){h+='<div class="alerte al-'+e(a.niveau)+'">'+e(a.texte)+'</div>'});
@@ -633,7 +659,7 @@ function rendreEtat(){var S=D.systeme||{},al=D.alertes||[];$('n').textContent='S
   ['Dernière mise à jour',ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),new Date(D.maj).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),'info',new Date(D.maj).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})]];
  h+='<div class="mode etat2">'+K.map(function(k){return '<div class="mc st-'+k[3]+'"><span class="mi">'+k[1]+'</span><i class="pt"></i><small>'+k[0]+'</small><b class="gros">'+e(k[2])+'</b><p>'+e(k[4])+'</p></div>'}).join('')+'</div>';
  h+='<h3>Accès à renouveler</h3><div class="mode etat2">'+(S.jetons||[]).map(function(j){var c=j.reste==null?'info':j.reste<=7?'bad':j.reste<=30?'att':'ok';return '<div class="mc st-'+c+'"><i class="pt"></i><small>'+e(j.nom)+'</small><b class="gros">'+(j.expire?fmtJ(j.expire):'Pas de date')+'</b><p>'+(j.reste!=null?'Dans '+j.reste+' jours. ':'')+e(j.aide||'')+'</p></div>'}).join('')+'</div>'+maj();
- $('main').innerHTML=h}
+ $('main').innerHTML=h;if(D.connexion)blocEquipe()}
 // ---------- onglet Inspis : envoi d’un post à refaire + suivi des posts créés par ce biais ----------
 var INSPI_IMG='';
 function inspisLoc(){var v=memo('seiInspis');return Array.isArray(v)?v:[]}
@@ -647,7 +673,7 @@ function rendreInspis(){var L=V.tous.filter(function(p){return p.inspi});var nv=
  h+=L.length?'<div class="grille">'+L.map(function(p){return carte(p,false)}).join('')+'</div>':'<div class="vide">Aucun post d’inspi pour l’instant.</div>';
  $('main').innerHTML=h+maj();
  $('i-fichier').onchange=function(){var f=this.files[0];INSPI_IMG='';if(!f)return;var r=new FileReader();r.onload=function(){var img=new Image();img.onerror=function(){$('i-msg').textContent='Capture illisible, réessaie.';$('i-msg').className='ko'};img.onload=function(){var l=Math.min(1080,img.width),hh=Math.round(img.height*l/img.width),c=document.createElement('canvas');c.width=l;c.height=hh;c.getContext('2d').drawImage(img,0,0,l,hh);var u=c.toDataURL('image/jpeg',.82);INSPI_IMG=u.split(',')[1];$('i-apercu').src=u;$('i-apercu').style.display='block';$('i-zone').firstChild.textContent='Changer la capture'};img.src=r.result};r.readAsDataURL(f)};
- $('i-envoyer').onclick=function(){var m=$('i-msg'),d={action:'inspi',cle:D.cleInspi,lien:$('i-lien').value.trim(),note:$('i-note').value.trim(),image:INSPI_IMG};
+ $('i-envoyer').onclick=function(){var m=$('i-msg'),d={action:'inspi',cle:D.cleInspi,lien:$('i-lien').value.trim(),note:$('i-note').value.trim(),image:INSPI_IMG};if(sess())d.session=sess();
   if(!D.cleInspi||!D.api){m.textContent='Envoi pas encore disponible : réessaie dans quelques minutes.';m.className='ko';return}
   if(!d.lien&&!d.image&&!d.note){m.textContent='Ajoute au moins un lien, une capture ou un mot.';m.className='ko';return}
   var b=this;b.disabled=true;b.textContent='Envoi…';var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ac)ac.abort()},60000);
@@ -972,7 +998,14 @@ function rendreStats(){var S=D.stats||{actif:false,posts:[],groupes:{}},G=S.grou
   return '<tr><td><i class="pastg '+p.genre+'"></i>'+(p.lien?'<a href="'+e(p.lien)+'" target="_blank" rel="noopener">'+e(p.titre)+'</a>':e(p.titre))+'</td><td>'+x.n+' '+x.m+'</td><td>'+nf(p.vues)+'</td><td>'+nf(p.likes)+'</td><td>'+nf(p.commentaires)+'</td><td>'+nf(p.enregistrements)+'</td><td>'+nf(p.abonnes)+'</td></tr>'}).join('')+'</tbody></table></div>':'<div class="vide">Aucun post publié pour l’instant.</div>';
  $('main').innerHTML=h+maj();barre()}
 // ---------- chargement ----------
-function charger(silencieux){return fetch('data.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+function lireDonnees(){return fetch('data.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+ if(!d.connexion)return d;
+ if(!sess()){ecranConnexion(d);return null}
+ return fetch(d.api,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'planningDonnees',session:sess()})}).then(function(r){return r.json()}).then(function(j){
+  if(j&&j.erreur==='connexion requise'){oublier();D=null;ecranConnexion(d,'Session expirée, reconnecte-toi.');return null}
+  if(!j||!j.ok||!j.donnees)throw new Error('données indisponibles');return j.donnees})})}
+function charger(silencieux){return lireDonnees().then(function(d){
+ if(!d)return D;
  if(D&&d.maj<=D.maj)return D;var neuf=!D;D=d;
  if(neuf){var m=memo('seiServeur'+CLE)||{};Object.keys(m).forEach(function(k){if(m[k]&&m[k].le&&m[k].le>D.maj)serveur[k]=m[k]})}
  else Object.keys(serveur).forEach(function(k){if(!serveur[k].le||serveur[k].le<D.maj)delete serveur[k]});
