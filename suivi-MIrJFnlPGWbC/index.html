@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#16171b"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Planning SEI">
+<meta name="theme-color" content="#273D9A"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Planning SEI">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <title>Planning Instagram · SEI</title>
 <!-- Page planning (2026-12-10) : design de la 1re version (bandeau bleu, grandes vignettes, ✓/✕, panneau du bas),
@@ -151,7 +151,7 @@ input.chp{width:100%;font:inherit;font-size:15px;padding:10px;border:1px solid #
 .attendu b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 
 /* v31 (2026-12-13) : refonte façon appli (menu à gauche sur ordinateur, calendrier en cartes), mêmes onglets et mêmes options */
-:root{--fond:#f5f5f7;--ligne:#e7e8ee;--side:#16171b}
+:root{--fond:#f5f5f7;--ligne:#e7e8ee;--side:#273D9A}
 body{font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--fond)}
 .zone{display:contents}
 header{background:transparent;color:var(--ink);position:static;flex-wrap:wrap;gap:2px 12px;padding:calc(20px + env(safe-area-inset-top)) 18px 2px}
@@ -188,9 +188,9 @@ header .n{background:none;padding:0;font-size:14px;font-weight:500;color:var(--g
  .zone{display:block;background:#fff;border-radius:22px;min-height:calc(100vh - 24px);padding:10px 28px 28px}
  header{padding:22px 0 4px}main{max-width:1180px;margin:0;padding:10px 0 20px}
  .tabs{top:0;right:auto;bottom:0;width:240px;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:3px;background:transparent;border:0;padding:22px 14px 16px}
- .lg{display:block;padding:2px 8px 22px}.lg .mq{display:inline-block;background:#fff;border-radius:12px;padding:8px 12px}.lg img{height:36px;display:block}
- .tab{flex:none;max-width:none;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;font-size:14.5px;font-weight:600;color:#9ea3b0;padding:11px 14px;border-radius:12px;text-align:left}
- .tab svg{width:20px;height:20px;flex:none}.tab:hover{color:#fff}.tab.on{background:#272a31;color:#fff}
+ .lg{display:block;padding:2px 8px 22px}.lg .mq{display:inline-block}.lg img{height:52px;display:block}
+ .tab{flex:none;max-width:none;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;font-size:14.5px;font-weight:600;color:#fff;padding:11px 14px;border-radius:12px;text-align:left}
+ .tab svg{width:20px;height:20px;flex:none}.tab:hover{background:rgba(255,255,255,.12)}.tab.on{background:rgba(255,255,255,.22);box-shadow:inset 3px 0 0 var(--lime);color:#fff;font-weight:700}
  .pastille{position:static;margin-left:auto;border:0}
  .profil{display:flex;align-items:center;gap:10px;margin-top:auto;padding:12px;border-radius:14px;background:#1f2127;color:#fff}
  .profil .av{width:36px;height:36px;border-radius:50%;background:var(--lime);color:var(--ink);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
@@ -207,9 +207,9 @@ header .n{background:none;padding:0;font-size:14px;font-weight:500;color:var(--g
 @media(max-width:899px){
  body{background:var(--side);padding-bottom:0}
  .top{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 14px}
- .burger{display:flex;flex-direction:column;justify-content:center;gap:5px;flex:none;width:42px;height:42px;padding:0 11px;border-radius:12px;background:#1f2127}
+ .burger{display:flex;flex-direction:column;justify-content:center;gap:5px;flex:none;width:42px;height:42px;padding:0 11px;border-radius:12px;background:rgba(255,255,255,.16)}
  .burger span{display:block;height:2.5px;border-radius:2px;background:#fff}
- .top .mq{display:block;background:#fff;border-radius:11px;padding:5px 9px;line-height:0}.top .mq img{height:28px;display:block}
+ .top .mq{display:block;line-height:0}.top .mq img{height:40px;display:block}
  .top .pf{display:flex;align-items:center;gap:10px;margin-left:auto;color:#fff;font-size:13.5px;font-weight:650;min-width:0}
  .top .pf span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .top .av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lime);color:var(--ink);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
@@ -219,9 +219,9 @@ header .n{background:none;padding:0;font-size:14px;font-weight:500;color:var(--g
  /* menu : le même que sur ordinateur, il se déroule depuis la gauche avec le bouton 3 traits */
  .tabs{position:fixed;top:0;bottom:0;left:0;right:auto;width:272px;max-width:84vw;z-index:20;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:3px;background:var(--side);border:0;padding:calc(20px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));transform:translateX(-105%);visibility:hidden;transition:transform .26s cubic-bezier(.3,.8,.3,1),visibility 0s .26s}
  .tabs.ouvert{transform:none;visibility:visible;box-shadow:14px 0 44px rgba(0,0,0,.45);transition:transform .26s cubic-bezier(.3,.8,.3,1),visibility 0s}
- .lg{display:block;padding:2px 8px 22px}.lg .mq{display:inline-block;background:#fff;border-radius:12px;padding:8px 12px}.lg img{height:36px;display:block}
- .tab{flex:none;max-width:none;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;font-size:14.5px;font-weight:600;color:#9ea3b0;padding:12px 14px;border-radius:12px;text-align:left;line-height:1.2}
- .tab svg{width:20px;height:20px;flex:none}.tab.on{background:#272a31;color:#fff}.tab.on svg{stroke-width:2}
+ .lg{display:block;padding:2px 8px 22px}.lg .mq{display:inline-block}.lg img{height:52px;display:block}
+ .tab{flex:none;max-width:none;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;font-size:14.5px;font-weight:600;color:#fff;padding:12px 14px;border-radius:12px;text-align:left;line-height:1.2}
+ .tab svg{width:20px;height:20px;flex:none}.tab.on{background:rgba(255,255,255,.22);box-shadow:inset 3px 0 0 var(--lime);color:#fff;font-weight:700}.tab.on svg{stroke-width:2}
  .profil{display:flex;align-items:center;gap:10px;margin-top:auto;padding:12px;border-radius:14px;background:#1f2127;color:#fff}
  .profil .av{width:36px;height:36px;border-radius:50%;background:var(--lime);color:var(--ink);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
  .profil b{display:block;font-size:13.5px}.profil small{display:block;font-size:12px;color:#9ea3b0;margin-top:1px}
@@ -252,7 +252,7 @@ header .n{background:none;padding:0;font-size:14px;font-weight:500;color:var(--g
 }
 @media(max-width:379px){.top .pf span:first-child{display:none}}
 </style></head><body>
-<div class="top"><button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button><span class="mq"><img src="icone.png" alt="Sud Est Immobilier"></span><div class="pf"><span>Sud Est Immobilier</span><span class="av">SEI</span></div></div>
+<div class="top"><button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button><span class="mq"><img src="logo.png" alt="Sud Est Immobilier"></span><div class="pf"><span>Sud Est Immobilier</span><span class="av">SEI</span></div></div>
 <div class="zone"><header><h1>Planning</h1><span class="hsync" id="hsync"></span><span class="n" id="n">…</span></header>
 <main id="main"><p class="vide">Chargement…</p></main>
 <section id="photos-vue" hidden>
@@ -462,12 +462,11 @@ window.seiPhotos={init:function(cle,api){CLE=cle||"";API=api||"";if(!CLE||!API)m
 <div class="barre" id="barre"><div class="prog" id="prog"><i></i></div><div class="l"><p id="nbch"></p><button class="btn gris" id="annuler">Annuler</button><button class="btn" id="valider">Valider la sélection</button></div></div>
 <div class="vo" id="vo"></div>
 <nav class="tabs" id="tabs">
- <div class="lg"><span class="mq"><img src="icone.png" alt="Sud Est Immobilier"></span></div>
+ <div class="lg"><span class="mq"><img src="logo.png" alt="Sud Est Immobilier"></span></div>
  <button class="tab" data-tab="accueil"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/></svg>Accueil</button>
  <button class="tab" data-tab="planning"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Planning</button>
  <button class="tab" data-tab="valider"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.6 2.6 4.9-5.4"/></svg><span class="lc">À valider</span><span class="lp">À valider</span><span class="pastille" id="nbval" hidden></span></button>
  <button class="tab" data-tab="inspis"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.8 5.4-.7z"/></svg>Inspis</button>
- <button class="tab" data-tab="biens"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19zM10 20.5v-6h4v6"/></svg>Biens</button>
  <button class="tab" data-tab="photos"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.3-2h6l1.3 2h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg>Photos</button>
  <button class="tab" data-tab="historique"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="lc">Historique</span><span class="lp">Passé</span></button>
  <button class="tab" data-tab="banque"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span class="lc">Banque de conseils</span><span class="lp">Conseils</span></button>
@@ -541,8 +540,8 @@ function carte(p,prochain){
 // trou dans le planning : 4 jours ou plus sans post entre deux posts prévus
 function trous(av){var h=[],avant=D.aujourdhui;av.forEach(function(p,i){var ec=Math.round((Date.parse(p.date)-Date.parse(avant))/864e5);
   if(ec>=4){var a=jd(plus(avant,1)),b=jd(plus(p.date,-1));h.push({i:i,t:(a.m===b.m?a.n:a.n+' '+a.m)+' au '+b.n+' '+b.m,n:ec-1})}avant=p.date});return h}
-var ONG='accueil';try{ONG=(location.hash||'').slice(1)||'accueil'}catch(x){}if(['accueil','planning','valider','inspis','photos','historique','banque','stats','etat','biens','mode'].indexOf(ONG)<0)ONG='accueil';
-var TITRES={accueil:'Accueil',etat:'État du système',biens:'Biens',mode:'Mode d’emploi',planning:'Planning',valider:'À valider',inspis:'Inspis',photos:'Photos',historique:'Historique',banque:'Banque de conseils',stats:'Statistiques'};
+var ONG='accueil';try{ONG=(location.hash||'').slice(1)||'accueil'}catch(x){}if(['accueil','planning','valider','inspis','photos','historique','banque','stats','etat','mode'].indexOf(ONG)<0)ONG='accueil';
+var TITRES={accueil:'Accueil',etat:'État du système',mode:'Mode d’emploi',planning:'Planning',valider:'À valider',inspis:'Inspis',photos:'Photos',historique:'Historique',banque:'Banque de conseils',stats:'Statistiques'};
 var VUE=memo('seiVue2')||'cal',MOIS=null;
 function onglets(){[].forEach.call(document.querySelectorAll('.tab'),function(b){b.classList.toggle('on',b.getAttribute('data-tab')===ONG)});document.querySelector('header h1').textContent=TITRES[ONG];
  if(ONG==='banque')$('n').innerHTML='<b>'+banque().length+'</b> conseils';else if(ONG==='stats')$('n').innerHTML=D.stats&&D.stats.abonnes!=null?'<b>'+D.stats.abonnes+'</b> abonnés':'Stats';
@@ -559,7 +558,7 @@ function rendre(){
  var ph=$('photos-vue');if(ph){ph.hidden=ONG!=='photos';$('main').style.display=ONG==='photos'?'none':'';document.body.classList.toggle('sur-photos',ONG==='photos')}
  var nv=aVenir().filter(aValiderP).length,bg=$('nbval');if(bg){bg.textContent=nv;bg.hidden=!nv}
  if(ONG==='photos'){$('n').textContent='Envoyer un bien';if(window.seiPhotos)window.seiPhotos.init(D.clePhotos,D.api);if(!$('envois-zone')){var z=document.createElement('div');z.id='envois-zone';$('photos-vue').appendChild(z)}majEnvois();return}
- if(ONG==='biens')return rendreBiens();if(ONG==='mode')return rendreMode();if(ONG==='inspis')return rendreInspis();if(ONG==='accueil')return rendreAccueil();if(ONG==='etat')return rendreEtat();
+if(ONG==='mode')return rendreMode();if(ONG==='inspis')return rendreInspis();if(ONG==='accueil')return rendreAccueil();if(ONG==='etat')return rendreEtat();
  if(ONG==='valider')return rendreValider();if(ONG==='historique')return rendreHistorique();
  if(ONG==='banque')return rendreBanque();if(ONG==='stats')return rendreStats();
  var av=V.av,pa=V.pa,re=V.re;
@@ -648,13 +647,6 @@ function rendreInspis(){var L=V.tous.filter(function(p){return p.inspi});var nv=
    b.textContent='Envoyer une autre inspi';$('i-lien').value='';$('i-note').value='';$('i-apercu').style.display='none';$('i-zone').firstChild.textContent='+ Ajouter une capture d’écran';m.textContent='Bien reçu ! Le post sera créé dans quelques minutes et apparaîtra ici, à valider.';m.className='ok'
   }).catch(function(x){b.disabled=false;b.textContent='Envoyer l’inspi';m.textContent='Erreur réseau : '+x.message;m.className='ko'})};
  barre()}
-// ---------- onglet Biens : une ligne par bien, avec l’état de son post ; annonces en pause ----------
-function rendreBiens(){var B={},bl=(D.systeme&&D.systeme.bloques)||[];
- V.tous.filter(function(p){return p.genre==='bien'&&!p.pseudo}).forEach(function(p){var k=p.bienId||p.id;(B[k]=B[k]||[]).push(p)});
- var K=Object.keys(B);$('n').innerHTML='<b>'+K.length+'</b> bien'+(K.length>1?'s':'')+(bl.length?' · <b>'+bl.length+'</b> en pause':'');
- var h='';if(bl.length)h+='<h3>Annonces en pause · '+bl.length+'</h3>'+bl.map(function(t){return '<div class="alerte al-attention">'+e(t)+'</div>'}).join('');
- h+='<h3>Biens avec un post</h3>'+(K.length?K.map(function(k){var L=B[k],p=L[0];return '<div class="env"><b>'+e(p.titre||('Bien '+k))+'</b>'+(p.ref?' · réf. '+e(p.ref):'')+L.map(function(q){return '<span class="'+(q.statut==='publié'?'env-ok':q.statut==='retiré'?'env-bad':'env-att')+'">'+e(q.libelle||'Post')+' · '+e(q.statut)+(q.date?' · '+fmtJ(q.date):'')+'</span>'}).join('')+'</div>'}).join(''):'<div class="vide">Aucun bien pour l’instant.</div>')+maj();
- $('main').innerHTML=h}
 // ---------- onglet Mode d’emploi ----------
 function rendreMode(){$('n').textContent='Comment ça marche';
  var T=[['Chaque jour, tout seul','Le système relève les annonces du site, prépare les posts des biens et les place au planning. Les posts de biens partent sans action de ta part.'],
