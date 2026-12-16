@@ -467,11 +467,13 @@ window.seiPhotos={init:function(cle,api){CLE=cle||"";API=api||"";if(!CLE||!API)m
  <button class="tab" data-tab="planning"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Planning</button>
  <button class="tab" data-tab="valider"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.6 2.6 4.9-5.4"/></svg><span class="lc">À valider</span><span class="lp">À valider</span><span class="pastille" id="nbval" hidden></span></button>
  <button class="tab" data-tab="inspis"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.8 5.4-.7z"/></svg>Inspis</button>
+ <button class="tab" data-tab="biens"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19zM10 20.5v-6h4v6"/></svg>Biens</button>
  <button class="tab" data-tab="photos"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.3-2h6l1.3 2h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg>Photos</button>
  <button class="tab" data-tab="historique"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="lc">Historique</span><span class="lp">Passé</span></button>
  <button class="tab" data-tab="banque"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span class="lc">Banque de conseils</span><span class="lp">Conseils</span></button>
  <button class="tab" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg>Stats</button>
  <button class="tab" data-tab="etat"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><span class="lc">État du système</span><span class="lp">Système</span></button>
+ <button class="tab" data-tab="mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1.1.9-1.1 1.7M12 16.8v.1"/></svg><span class="lc">Mode d’emploi</span><span class="lp">Aide</span></button>
 <div class="profil"><span class="av">SEI</span><div><b>Sud Est Immobilier</b><small>Villiers-sur-Marne</small></div></div></nav>
 <div class="fiche" id="fiche"><div class="panneau" id="panneau"></div></div>
 <style>.acc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 14px}.tuile{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 3px #0001;cursor:default}.tuile[data-ongl]{cursor:pointer}.tuile.att{outline:2px solid #f59e0b}.tuile small{display:block;color:#6b7280;font-size:12px}.tuile b{font-size:20px}.tuile em{display:block;font-style:normal;color:#f59e0b;font-weight:700;font-size:13px;margin-top:4px}.al-attention{background:#fff7e6;color:#8a5a00}.al-urgent{background:#ffe9e7;color:#b3261e}.al-info,.al-ok{background:#eef6ff;color:#1d4e89}.etat{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;margin-bottom:10px}.etat td{padding:10px 14px;border-bottom:1px solid #eee;font-size:14px}.etat td:first-child{color:#6b7280;width:45%}.env{background:#fff;border-radius:12px;padding:10px 14px;margin:6px 0;font-size:14px}.env span{display:block;font-size:13px;margin-top:2px}.env-ok{color:#1a7f37}.env-att{color:#8a5a00}.env-bad{color:#b3261e}#envois-zone{max-width:560px;margin:0 auto;padding:0 16px 40px}</style><style>.bloc-insp{background:#fff;border-radius:16px;padding:14px;margin:8px 0 16px;display:flex;flex-direction:column;gap:10px}.bloc-insp h3{margin:0}.bloc-insp input[type=url],.bloc-insp textarea{font:inherit;font-size:16px;padding:12px;border:1px solid #d9dbe2;border-radius:12px;width:100%;box-sizing:border-box}.bloc-insp textarea{min-height:70px}.i-cap{border:1.5px dashed #c5c9d3;border-radius:14px;padding:12px;text-align:center;font-weight:700;cursor:pointer}#i-msg{margin:0;font-weight:600}#i-msg.ok{color:#14532d}#i-msg.ko{color:#b3261e}</style><style>.st.aval{background:#f59e0b;color:#fff}.pastille{margin-left:6px;background:#f59e0b;color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:1px 7px;line-height:1.5}body.sur-photos .barre{display:none!important}#photos-vue{max-width:620px;margin:0 auto;padding:6px 4px 20px}</style>
@@ -539,8 +541,8 @@ function carte(p,prochain){
 // trou dans le planning : 4 jours ou plus sans post entre deux posts prévus
 function trous(av){var h=[],avant=D.aujourdhui;av.forEach(function(p,i){var ec=Math.round((Date.parse(p.date)-Date.parse(avant))/864e5);
   if(ec>=4){var a=jd(plus(avant,1)),b=jd(plus(p.date,-1));h.push({i:i,t:(a.m===b.m?a.n:a.n+' '+a.m)+' au '+b.n+' '+b.m,n:ec-1})}avant=p.date});return h}
-var ONG='accueil';try{ONG=(location.hash||'').slice(1)||'accueil'}catch(x){}if(['accueil','planning','valider','inspis','photos','historique','banque','stats','etat'].indexOf(ONG)<0)ONG='accueil';
-var TITRES={accueil:'Accueil',etat:'État du système',planning:'Planning',valider:'À valider',inspis:'Inspis',photos:'Photos',historique:'Historique',banque:'Banque de conseils',stats:'Statistiques'};
+var ONG='accueil';try{ONG=(location.hash||'').slice(1)||'accueil'}catch(x){}if(['accueil','planning','valider','inspis','photos','historique','banque','stats','etat','biens','mode'].indexOf(ONG)<0)ONG='accueil';
+var TITRES={accueil:'Accueil',etat:'État du système',biens:'Biens',mode:'Mode d’emploi',planning:'Planning',valider:'À valider',inspis:'Inspis',photos:'Photos',historique:'Historique',banque:'Banque de conseils',stats:'Statistiques'};
 var VUE=memo('seiVue2')||'cal',MOIS=null;
 function onglets(){[].forEach.call(document.querySelectorAll('.tab'),function(b){b.classList.toggle('on',b.getAttribute('data-tab')===ONG)});document.querySelector('header h1').textContent=TITRES[ONG];
  if(ONG==='banque')$('n').innerHTML='<b>'+banque().length+'</b> conseils';else if(ONG==='stats')$('n').innerHTML=D.stats&&D.stats.abonnes!=null?'<b>'+D.stats.abonnes+'</b> abonnés':'Stats';
@@ -557,7 +559,7 @@ function rendre(){
  var ph=$('photos-vue');if(ph){ph.hidden=ONG!=='photos';$('main').style.display=ONG==='photos'?'none':'';document.body.classList.toggle('sur-photos',ONG==='photos')}
  var nv=aVenir().filter(aValiderP).length,bg=$('nbval');if(bg){bg.textContent=nv;bg.hidden=!nv}
  if(ONG==='photos'){$('n').textContent='Envoyer un bien';if(window.seiPhotos)window.seiPhotos.init(D.clePhotos,D.api);if(!$('envois-zone')){var z=document.createElement('div');z.id='envois-zone';$('photos-vue').appendChild(z)}majEnvois();return}
- if(ONG==='inspis')return rendreInspis();if(ONG==='accueil')return rendreAccueil();if(ONG==='etat')return rendreEtat();
+ if(ONG==='biens')return rendreBiens();if(ONG==='mode')return rendreMode();if(ONG==='inspis')return rendreInspis();if(ONG==='accueil')return rendreAccueil();if(ONG==='etat')return rendreEtat();
  if(ONG==='valider')return rendreValider();if(ONG==='historique')return rendreHistorique();
  if(ONG==='banque')return rendreBanque();if(ONG==='stats')return rendreStats();
  var av=V.av,pa=V.pa,re=V.re;
@@ -646,6 +648,23 @@ function rendreInspis(){var L=V.tous.filter(function(p){return p.inspi});var nv=
    b.textContent='Envoyer une autre inspi';$('i-lien').value='';$('i-note').value='';$('i-apercu').style.display='none';$('i-zone').firstChild.textContent='+ Ajouter une capture d’écran';m.textContent='Bien reçu ! Le post sera créé dans quelques minutes et apparaîtra ici, à valider.';m.className='ok'
   }).catch(function(x){b.disabled=false;b.textContent='Envoyer l’inspi';m.textContent='Erreur réseau : '+x.message;m.className='ko'})};
  barre()}
+// ---------- onglet Biens : une ligne par bien, avec l’état de son post ; annonces en pause ----------
+function rendreBiens(){var B={},bl=(D.systeme&&D.systeme.bloques)||[];
+ V.tous.filter(function(p){return p.genre==='bien'&&!p.pseudo}).forEach(function(p){var k=p.bienId||p.id;(B[k]=B[k]||[]).push(p)});
+ var K=Object.keys(B);$('n').innerHTML='<b>'+K.length+'</b> bien'+(K.length>1?'s':'')+(bl.length?' · <b>'+bl.length+'</b> en pause':'');
+ var h='';if(bl.length)h+='<h3>Annonces en pause · '+bl.length+'</h3>'+bl.map(function(t){return '<div class="alerte al-attention">'+e(t)+'</div>'}).join('');
+ h+='<h3>Biens avec un post</h3>'+(K.length?K.map(function(k){var L=B[k],p=L[0];return '<div class="env"><b>'+e(p.titre||('Bien '+k))+'</b>'+(p.ref?' · réf. '+e(p.ref):'')+L.map(function(q){return '<span class="'+(q.statut==='publié'?'env-ok':q.statut==='retiré'?'env-bad':'env-att')+'">'+e(q.libelle||'Post')+' · '+e(q.statut)+(q.date?' · '+fmtJ(q.date):'')+'</span>'}).join('')+'</div>'}).join(''):'<div class="vide">Aucun bien pour l’instant.</div>')+maj();
+ $('main').innerHTML=h}
+// ---------- onglet Mode d’emploi ----------
+function rendreMode(){$('n').textContent='Comment ça marche';
+ var T=[['Chaque jour, tout seul','Le système relève les annonces du site, prépare les posts des biens et les place au planning. Les posts de biens partent sans action de ta part.'],
+ ['Les posts à valider','Les posts génériques (conseils, taux, inspis) attendent ta validation dans l’onglet À valider : coche, puis « Valider la sélection ». Sans validation, rien ne part.'],
+ ['Envoyer des photos','Onglet Photos : choisis le bien (ou saisis-le hors Hektor), ajoute photos, DPE, vidéo. Le suivi de l’envoi s’affiche dans « Mes envois récents ».'],
+ ['Envoyer une inspi','Onglet Inspis : colle le lien d’un post à refaire. Le post créé arrive ici, à valider.'],
+ ['Si quelque chose bloque','Onglet État du système : alertes, accès qui expirent, annonces en pause (ex. prix ou honoraires manquants dans l’annonce).'],
+ ['Retirer ou décaler un post','Ouvre le post depuis le Planning : « Retirer ce post » ou choisis un autre jour.'],
+ ['Accès à renouveler','Le jeton des images expire chaque année (voir État du système). À refaire sur GitHub, compte de l’agence.']];
+ $('main').innerHTML=T.map(function(t){return '<div class="env"><b>'+t[0]+'</b><span style="color:#374151">'+t[1]+'</span></div>'}).join('')+maj()}
 // ---------- onglet Historique : posts déjà passés et posts retirés ----------
 function rendreHistorique(){var pa=V.pa,re=V.re;
  $('n').innerHTML='<b>'+pa.length+'</b> passés';
