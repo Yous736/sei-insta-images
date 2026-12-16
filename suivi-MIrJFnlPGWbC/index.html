@@ -444,7 +444,7 @@ $("#envoyer").onclick=function(){if(!CLE||!API){msg("Envoi de photos pas encore 
   var b=this,total=PHOTOS.length,nbv=VID?VID.n:0;b.disabled=true;
   function echec(x){b.disabled=false;b.textContent="Réessayer";msg("Erreur : "+(x&&x.message||x)+". Vérifiez la connexion puis réessayez.","ko")}
   function finir(){b.textContent="Finalisation…";
-    appel("terminerEnvoi",[CLE,ENV,f,total,nbv],function(){PHOTOS=[];VID=null;majVideo();ENV="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);dessiner();$("#ref").value="";b.disabled=false;b.textContent="Envoyer un autre bien";
+    appel("terminerEnvoi",[CLE,ENV,f,total,nbv],function(){try{if(window.seiEnvoiFait)window.seiEnvoiFait({id:ENV,ref:f.ref||"",hors:!!f.horsHektor,type:f.type||"",ville:f.ville||"",nb:total,nbv:nbv,le:Date.now()})}catch(x){}PHOTOS=[];VID=null;majVideo();ENV="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);dessiner();$("#ref").value="";b.disabled=false;b.textContent="Envoyer un autre bien";
       msg("Bien reçu, merci ! "+(nbv?(total?"Le carrousel et le reel vidéo seront fabriqués dans quelques minutes, puis proposés":"Le reel vidéo sera fabriqué dans quelques minutes, puis proposé")+" à la validation.":"Le post sera fabriqué dans quelques minutes et vous sera proposé à la validation."),"ok")},echec)}
   SUITE={finir:finir,echec:echec};ERR=null;pomper();pomperVideo();verifier()};
 // ville : suggestions + code postal automatiques (base officielle geo.api.gouv.fr)
@@ -463,15 +463,17 @@ window.seiPhotos={init:function(cle,api){CLE=cle||"";API=api||"";if(!CLE||!API)m
 <div class="vo" id="vo"></div>
 <nav class="tabs" id="tabs">
  <div class="lg"><span class="mq"><img src="icone.png" alt="Sud Est Immobilier"></span></div>
+ <button class="tab" data-tab="accueil"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/></svg>Accueil</button>
  <button class="tab" data-tab="planning"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Planning</button>
  <button class="tab" data-tab="valider"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.6 2.6 4.9-5.4"/></svg><span class="lc">À valider</span><span class="lp">À valider</span><span class="pastille" id="nbval" hidden></span></button>
  <button class="tab" data-tab="photos"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.3-2h6l1.3 2h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg>Photos</button>
  <button class="tab" data-tab="historique"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="lc">Historique</span><span class="lp">Passé</span></button>
  <button class="tab" data-tab="banque"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span class="lc">Banque de conseils</span><span class="lp">Conseils</span></button>
  <button class="tab" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg>Stats</button>
+ <button class="tab" data-tab="etat"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><span class="lc">État du système</span><span class="lp">Système</span></button>
 <div class="profil"><span class="av">SEI</span><div><b>Sud Est Immobilier</b><small>Villiers-sur-Marne</small></div></div></nav>
 <div class="fiche" id="fiche"><div class="panneau" id="panneau"></div></div>
-<style>.st.aval{background:#f59e0b;color:#fff}.pastille{margin-left:6px;background:#f59e0b;color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:1px 7px;line-height:1.5}body.sur-photos .barre{display:none!important}#photos-vue{max-width:620px;margin:0 auto;padding:6px 4px 20px}</style>
+<style>.acc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 14px}.tuile{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 3px #0001;cursor:default}.tuile[data-ongl]{cursor:pointer}.tuile.att{outline:2px solid #f59e0b}.tuile small{display:block;color:#6b7280;font-size:12px}.tuile b{font-size:20px}.tuile em{display:block;font-style:normal;color:#f59e0b;font-weight:700;font-size:13px;margin-top:4px}.al-attention{background:#fff7e6;color:#8a5a00}.al-urgent{background:#ffe9e7;color:#b3261e}.al-info,.al-ok{background:#eef6ff;color:#1d4e89}.etat{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;margin-bottom:10px}.etat td{padding:10px 14px;border-bottom:1px solid #eee;font-size:14px}.etat td:first-child{color:#6b7280;width:45%}.env{background:#fff;border-radius:12px;padding:10px 14px;margin:6px 0;font-size:14px}.env span{display:block;font-size:13px;margin-top:2px}.env-ok{color:#1a7f37}.env-att{color:#8a5a00}.env-bad{color:#b3261e}#envois-zone{max-width:560px;margin:0 auto;padding:0 16px 40px}</style><style>.st.aval{background:#f59e0b;color:#fff}.pastille{margin-left:6px;background:#f59e0b;color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:1px 7px;line-height:1.5}body.sur-photos .barre{display:none!important}#photos-vue{max-width:620px;margin:0 auto;padding:6px 4px 20px}</style>
 <div class="conf" id="conf"><div><p></p><div class="actions"><button class="btn" id="oui">Oui, valider</button><button class="btn gris" id="non">Annuler</button></div></div></div>
 <script>
 var J=['dim','lun','mar','mer','jeu','ven','sam'],M=['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'];
@@ -536,8 +538,8 @@ function carte(p,prochain){
 // trou dans le planning : 4 jours ou plus sans post entre deux posts prévus
 function trous(av){var h=[],avant=D.aujourdhui;av.forEach(function(p,i){var ec=Math.round((Date.parse(p.date)-Date.parse(avant))/864e5);
   if(ec>=4){var a=jd(plus(avant,1)),b=jd(plus(p.date,-1));h.push({i:i,t:(a.m===b.m?a.n:a.n+' '+a.m)+' au '+b.n+' '+b.m,n:ec-1})}avant=p.date});return h}
-var ONG='planning';try{ONG=(location.hash||'').slice(1)||localStorage.getItem('seiOnglet')||'planning'}catch(x){}if(['planning','valider','photos','historique','banque','stats'].indexOf(ONG)<0)ONG='planning';
-var TITRES={planning:'Planning',valider:'À valider',photos:'Photos',historique:'Historique',banque:'Banque de conseils',stats:'Statistiques'};
+var ONG='accueil';try{ONG=(location.hash||'').slice(1)||'accueil'}catch(x){}if(['accueil','planning','valider','photos','historique','banque','stats','etat'].indexOf(ONG)<0)ONG='accueil';
+var TITRES={accueil:'Accueil',etat:'État du système',planning:'Planning',valider:'À valider',photos:'Photos',historique:'Historique',banque:'Banque de conseils',stats:'Statistiques'};
 var VUE=memo('seiVue2')||'cal',MOIS=null;
 function onglets(){[].forEach.call(document.querySelectorAll('.tab'),function(b){b.classList.toggle('on',b.getAttribute('data-tab')===ONG)});document.querySelector('header h1').textContent=TITRES[ONG];
  if(ONG==='banque')$('n').innerHTML='<b>'+banque().length+'</b> conseils';else if(ONG==='stats')$('n').innerHTML=D.stats&&D.stats.abonnes!=null?'<b>'+D.stats.abonnes+'</b> abonnés':'Stats';
@@ -553,7 +555,8 @@ function rendre(){
  if(!D)return;calc();onglets();
  var ph=$('photos-vue');if(ph){ph.hidden=ONG!=='photos';$('main').style.display=ONG==='photos'?'none':'';document.body.classList.toggle('sur-photos',ONG==='photos')}
  var nv=aVenir().filter(aValiderP).length,bg=$('nbval');if(bg){bg.textContent=nv;bg.hidden=!nv}
- if(ONG==='photos'){$('n').textContent='Envoyer un bien';if(window.seiPhotos)window.seiPhotos.init(D.clePhotos,D.api);return}
+ if(ONG==='photos'){$('n').textContent='Envoyer un bien';if(window.seiPhotos)window.seiPhotos.init(D.clePhotos,D.api);if(!$('envois-zone')){var z=document.createElement('div');z.id='envois-zone';$('photos-vue').appendChild(z)}majEnvois();return}
+ if(ONG==='accueil')return rendreAccueil();if(ONG==='etat')return rendreEtat();
  if(ONG==='valider')return rendreValider();if(ONG==='historique')return rendreHistorique();
  if(ONG==='banque')return rendreBanque();if(ONG==='stats')return rendreStats();
  var av=V.av,pa=V.pa,re=V.re;
@@ -584,6 +587,41 @@ function rendreValider(){var L=aVenir().filter(aValiderP),n=L.filter(function(p)
  $('main').innerHTML=h;
  var t=$('toutV');if(t){t.indeterminate=n>0&&n<L.length;t.onchange=function(){var v=this.checked;L.forEach(function(p){if(v)choix['v-'+p.id]={ok:true};else delete choix['v-'+p.id]});rendre()}}
  barre();if(ouvert)ouvrir(ouvert,true)}
+// ---------- Accueil, État du système, suivi des envois de photos ----------
+function fmtJ(d){try{return new Date(d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}catch(x){return d}}
+function envoisLoc(){return memo('seiEnvois')||[]}
+window.seiEnvoiFait=function(o){var L=envoisLoc().filter(function(x){return x.id!==o.id});L.unshift(o);memo('seiEnvois',L.slice(0,12));if(ONG==='photos'||ONG==='accueil')majEnvois()};
+function statutEnvoi(x){var s=(D.envois||[]).filter(function(y){return y.id===x.id})[0];
+ if(!s)return Date.now()-x.le>30*60000?{c:'att',t:'Pas encore traité (plus de 30 min) : vérifie l’onglet État du système'}:{c:'att',t:'Reçu, en attente du moteur (quelques minutes)'};
+ if(s.bloque&&s.bloque.length)return {c:'bad',t:'Bloqué : il manque '+[].concat(s.bloque).join(', ')};
+ var p=(D.posts||[]).filter(function(q){return (s.bienId&&String(q.bienId)===String(s.bienId))||(s.ref&&q.ref&&q.ref===s.ref)})[0];
+ if(p)return {c:'ok',t:'Photos récupérées · post '+(p.statut==='prévu'||p.statut==='en retard'?'prévu le '+fmtJ(p.date):'publié')};
+ return {c:'ok',t:'Photos récupérées ('+s.nb+') · post en préparation'}}
+function envoisHTML(){var L=envoisLoc();if(!L.length)return '<div class="vide">Aucun envoi depuis ce téléphone pour l’instant.</div>';
+ return L.map(function(x){var st=statutEnvoi(x);return '<div class="env"><b>'+e(x.hors?[x.type,x.ville].filter(Boolean).join(' '):('Réf. '+x.ref))+'</b> · '+x.nb+' photo'+(x.nb>1?'s':'')+'<span class="env-'+st.c+'">'+e(st.t)+'</span></div>'}).join('')}
+function majEnvois(){var z=$('envois-zone');if(z)z.innerHTML='<h3>Mes envois récents</h3>'+envoisHTML();var a=$('envois-acc');if(a)a.innerHTML=envoisHTML()}
+function rendreAccueil(){var av=aVenir(),nv=av.filter(aValiderP).length,al=D.alertes||[];
+ $('n').textContent='Vue d’ensemble';
+ var h='';al.forEach(function(a){h+='<div class="alerte al-'+e(a.niveau)+'">'+e(a.texte)+'</div>'});
+ var pr=av.filter(function(p){return !aValiderP(p)&&cur(p).ok})[0];
+ h+='<div class="acc"><div class="tuile"><small>Prochain post</small><b>'+(pr?fmtJ(pr.date)+(pr.heure?' · '+e(pr.heure):''):'Aucun')+'</b></div>';
+ h+='<div class="tuile'+(nv?' att':'')+'" data-ongl="valider"><small>À valider</small><b>'+nv+'</b>'+(nv?'<em>Ouvrir →</em>':'')+'</div>';
+ h+='<div class="tuile"><small>Publiés</small><b>'+D.resume.publies+'</b></div>';
+ h+='<div class="tuile" data-ongl="photos"><small>Envoyer un bien</small><b>Photos →</b></div></div>';
+ h+='<h3>Mes derniers envois</h3><div id="envois-acc"></div>'+maj();
+ $('main').innerHTML=h;majEnvois()}
+function rendreEtat(){var S=D.systeme||{},al=D.alertes||[];$('n').textContent='Santé de l’automatisation';
+ var h='';al.forEach(function(a){h+='<div class="alerte al-'+e(a.niveau)+'">'+e(a.texte)+'</div>'});
+ if(!al.length)h+='<div class="alerte al-ok">Tout est en ordre.</div>';
+ function li(k,v){return '<tr><td>'+k+'</td><td>'+v+'</td></tr>'}
+ h+='<table class="etat">'+li('Publication sur Instagram',S.publicationActive?(S.repetition?'En répétition (rien n’est publié)':'Active'):'Éteinte')
+  +li('Validation des posts génériques',S.approbation?'Activée':'Désactivée')
+  +li('Planning prêt jusqu’au',S.planningJusqua?fmtJ(S.planningJusqua):'—')
+  +li('Envoi de photos',S.photosDisponibles?'Disponible':'Indisponible')
+  +li('Annonces bloquées',(S.bloques&&Object.keys(S.bloques).length)||0)
+  +li('Dernière mise à jour',new Date(D.maj).toLocaleString('fr-FR'))+'</table>';
+ h+='<h3>Accès à renouveler</h3><table class="etat">'+(S.jetons||[]).map(function(j){return li(e(j.nom),(j.expire?fmtJ(j.expire)+(j.reste!=null?' · dans '+j.reste+' j':''):'Pas de date')+(j.aide?'<br><small>'+e(j.aide)+'</small>':''))}).join('')+'</table>';
+ $('main').innerHTML=h}
 // ---------- onglet Historique : posts déjà passés et posts retirés ----------
 function rendreHistorique(){var pa=V.pa,re=V.re;
  $('n').innerHTML='<b>'+pa.length+'</b> passés';
