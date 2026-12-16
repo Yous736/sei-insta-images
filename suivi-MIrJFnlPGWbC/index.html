@@ -592,13 +592,13 @@ function rendreValider(){var L=aVenir().filter(aValiderP),n=L.filter(function(p)
  barre();if(ouvert)ouvrir(ouvert,true)}
 // ---------- Accueil, État du système, suivi des envois de photos ----------
 function fmtJ(d){try{return new Date(d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}catch(x){return d}}
-function envoisLoc(){return memo('seiEnvois')||[]}
+function envoisLoc(){var v=memo('seiEnvois');return Array.isArray(v)?v:[]}
 window.seiEnvoiFait=function(o){var L=envoisLoc().filter(function(x){return x.id!==o.id});L.unshift(o);memo('seiEnvois',L.slice(0,12));if(ONG==='photos'||ONG==='accueil')majEnvois()};
 function statutEnvoi(x){var s=(D.envois||[]).filter(function(y){return y.id===x.id})[0];
  if(!s)return Date.now()-x.le>30*60000?{c:'att',t:'Pas encore traité (plus de 30 min) : vérifie l’onglet État du système'}:{c:'att',t:'Reçu, en attente du moteur (quelques minutes)'};
  if(s.bloque&&s.bloque.length)return {c:'bad',t:'Bloqué : il manque '+[].concat(s.bloque).join(', ')};
- var p=(D.posts||[]).filter(function(q){return (s.bienId&&String(q.bienId)===String(s.bienId))||(s.ref&&q.ref&&q.ref===s.ref)})[0];
- if(p)return {c:'ok',t:'Photos récupérées · post '+(p.statut==='prévu'||p.statut==='en retard'?'prévu le '+fmtJ(p.date):'publié')};
+ var P=D.posts||[],p=(s.bienId?P.filter(function(q){return q.bienId&&String(q.bienId)===String(s.bienId)}):[]).concat(s.ref?P.filter(function(q){return q.ref&&q.ref===s.ref}):[])[0];
+ if(p)return {c:'ok',t:'Photos récupérées · post '+(p.statut==='prévu'||p.statut==='en retard'?'prévu le '+fmtJ(p.date):p.statut==='publié'?'publié':p.statut||'en préparation')};
  return {c:'ok',t:'Photos récupérées ('+s.nb+') · post en préparation'}}
 function envoisHTML(){var L=envoisLoc();if(!L.length)return '<div class="vide">Aucun envoi depuis ce téléphone pour l’instant.</div>';
  return L.map(function(x){var st=statutEnvoi(x);return '<div class="env"><b>'+e(x.hors?[x.type,x.ville].filter(Boolean).join(' '):('Réf. '+x.ref))+'</b> · '+x.nb+' photo'+(x.nb>1?'s':'')+'<span class="env-'+st.c+'">'+e(st.t)+'</span></div>'}).join('')}
@@ -627,7 +627,7 @@ function rendreEtat(){var S=D.systeme||{},al=D.alertes||[];$('n').textContent='S
  $('main').innerHTML=h}
 // ---------- onglet Inspis : envoi d’un post à refaire + suivi des posts créés par ce biais ----------
 var INSPI_IMG='';
-function inspisLoc(){return memo('seiInspis')||[]}
+function inspisLoc(){var v=memo('seiInspis');return Array.isArray(v)?v:[]}
 function rendreInspis(){var L=V.tous.filter(function(p){return p.inspi});var nv=L.filter(aValiderP).length;
  $('n').innerHTML='<b>'+L.length+'</b> inspi'+(L.length>1?'s':'')+(nv?' · <b>'+nv+'</b> à valider':'');
  var h='<div class="bloc-insp"><h3>Envoyer une inspi</h3><p class="aide">Un post vu ailleurs (Instagram, TikTok…) à refaire dans le style de l’agence. Colle le lien, ajoute une capture si besoin. Le post recréé apparaît ci-dessous, à valider avant de rejoindre le planning.</p>'
@@ -637,14 +637,14 @@ function rendreInspis(){var L=V.tous.filter(function(p){return p.inspi});var nv=
  h+='</div><h3>Posts créés à partir d’inspis · '+L.length+'</h3>';
  h+=L.length?'<div class="grille">'+L.map(function(p){return carte(p,false)}).join('')+'</div>':'<div class="vide">Aucun post d’inspi pour l’instant.</div>';
  $('main').innerHTML=h+maj();
- $('i-fichier').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){var l=Math.min(1080,img.width),hh=Math.round(img.height*l/img.width),c=document.createElement('canvas');c.width=l;c.height=hh;c.getContext('2d').drawImage(img,0,0,l,hh);var u=c.toDataURL('image/jpeg',.82);INSPI_IMG=u.split(',')[1];$('i-apercu').src=u;$('i-apercu').style.display='block';$('i-zone').firstChild.textContent='Changer la capture'};img.src=r.result};r.readAsDataURL(f)};
+ $('i-fichier').onchange=function(){var f=this.files[0];INSPI_IMG='';if(!f)return;var r=new FileReader();r.onload=function(){var img=new Image();img.onerror=function(){$('i-msg').textContent='Capture illisible, réessaie.';$('i-msg').className='ko'};img.onload=function(){var l=Math.min(1080,img.width),hh=Math.round(img.height*l/img.width),c=document.createElement('canvas');c.width=l;c.height=hh;c.getContext('2d').drawImage(img,0,0,l,hh);var u=c.toDataURL('image/jpeg',.82);INSPI_IMG=u.split(',')[1];$('i-apercu').src=u;$('i-apercu').style.display='block';$('i-zone').firstChild.textContent='Changer la capture'};img.src=r.result};r.readAsDataURL(f)};
  $('i-envoyer').onclick=function(){var m=$('i-msg'),d={action:'inspi',cle:D.cleInspi,lien:$('i-lien').value.trim(),note:$('i-note').value.trim(),image:INSPI_IMG};
   if(!D.cleInspi||!D.api){m.textContent='Envoi pas encore disponible : réessaie dans quelques minutes.';m.className='ko';return}
   if(!d.lien&&!d.image&&!d.note){m.textContent='Ajoute au moins un lien, une capture ou un mot.';m.className='ko';return}
-  var b=this;b.disabled=true;b.textContent='Envoi…';
-  fetch(D.api,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){
+  var b=this;b.disabled=true;b.textContent='Envoi…';var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ac)ac.abort()},60000);
+  fetch(D.api,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),signal:ac?ac.signal:undefined}).then(function(r){clearTimeout(to);if(!r.ok)throw new Error('réponse '+r.status);return r.json()}).then(function(j){
    b.disabled=false;if(!j||!j.ok){b.textContent='Envoyer l’inspi';m.textContent='Refusé : '+((j&&j.erreur)||'erreur');m.className='ko';return}
-   var l=inspisLoc();l.unshift({t:d.lien?d.lien.replace(/^https?:\/\/(www\.)?/,'').slice(0,28):'capture',le:Date.now()});memo('seiInspis',l.slice(0,10));INSPI_IMG='';
+   try{var l=inspisLoc();l.unshift({t:d.lien?d.lien.replace(/^https?:\/\/(www\.)?/,'').slice(0,28):'capture',le:Date.now()});memo('seiInspis',l.slice(0,10))}catch(x){}INSPI_IMG='';$('i-fichier').value='';
    b.textContent='Envoyer une autre inspi';$('i-lien').value='';$('i-note').value='';$('i-apercu').style.display='none';$('i-zone').firstChild.textContent='+ Ajouter une capture d’écran';m.textContent='Bien reçu ! Le post sera créé dans quelques minutes et apparaîtra ici, à valider.';m.className='ok'
   }).catch(function(x){b.disabled=false;b.textContent='Envoyer l’inspi';m.textContent='Erreur réseau : '+x.message;m.className='ko'})};
  barre()}
