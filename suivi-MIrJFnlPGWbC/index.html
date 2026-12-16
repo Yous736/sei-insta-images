@@ -560,7 +560,7 @@ function rendre(){
  var nOk=av.filter(function(p){return cur(p).ok}).length;
  $('n').innerHTML='<b>'+nOk+'</b> prévus · <b>'+D.resume.publies+'</b> publiés';
  var h=D.publicationActive?'':'<div class="alerte">Publication Instagram pas encore activée : rien ne part pour l’instant.</div>';
- h+='<p class="aide">'+(D.approbation?'Un post ne part que s’il est validé (onglet À valider). ':'Chaque post part tout seul à sa date. ')+'Décochez « Publier ce post » pour le retirer. Touchez un visuel pour le voir en entier, modifier la légende ou changer la date. Puis « Valider la sélection » : c’est affiché tout de suite.</p>';
+ h+='<p class="aide">'+(D.approbation?'Les posts génériques ne partent que s’ils sont validés (onglet À valider) ; les posts de bien partent tout seuls. ':'Chaque post part tout seul à sa date. ')+'Décochez « Publier ce post » pour le retirer. Touchez un visuel pour le voir en entier, modifier la légende ou changer la date. Puis « Valider la sélection » : c’est affiché tout de suite.</p>';
  h+='<div class="vues"><button data-vue="grille" class="'+(VUE==='grille'?'on':'')+'">Grille</button><button data-vue="cal" class="'+(VUE==='cal'?'on':'')+'">Calendrier</button></div>';
  var nb2=0,ng=0;av.forEach(function(p){if(p.genre==='bien')nb2++;else ng++});
  h+='<div class="leg2"><span><i></i>Bien · '+nb2+'</span><span><i class="gen"></i>Conseil, inspi, taux · '+ng+'</span><span>Rythme visé : 2 biens puis 1 générique</span></div>';
@@ -574,11 +574,11 @@ function rendre(){
  var t=$('tout');if(t){t.indeterminate=nOk>0&&nOk<av.length;t.onchange=function(){var v=this.checked;av.forEach(function(p){if(!modifiable(p))return;var c=cur(p);if(c.ok!==v)poser(p,{ok:v,date:c.date,heure:c.heure,mode:c.mode,motif:c.motif})});rendre()}}
  barre();if(ouvert)ouvrir(ouvert,true)}
 // ---------- onglet À valider (2026-12-16) : rien ne part sans la validation de Gabriel (APPROBATION=1 côté moteur) ----------
-function aValiderP(p){return !!(D&&D.approbation&&!p.approuve&&!p.pseudo&&(p.statut==='prévu'||p.statut==='en retard')&&!(serveur['v-'+p.id]&&serveur['v-'+p.id].ok))}
+function aValiderP(p){return !!(D&&D.approbation&&p.genre==='generique'&&!p.approuve&&!p.pseudo&&(p.statut==='prévu'||p.statut==='en retard')&&!(serveur['v-'+p.id]&&serveur['v-'+p.id].ok))}
 function rendreValider(){var L=aVenir().filter(aValiderP),n=L.filter(function(p){return choix['v-'+p.id]}).length;
  $('n').innerHTML='<b>'+L.length+'</b> à valider';
  var h=D.approbation?'':'<div class="alerte">La validation n’est pas activée : les posts partent tout seuls à leur date.</div>';
- h+='<p class="aide">Rien ne part tant que tu n’as pas validé. Touche un visuel pour voir le post en entier (visuel, légende, date), coche ceux que tu valides, puis « Valider la sélection ». Pour refuser un post, ouvre-le et touche « Retirer ce post ».</p>';
+ h+='<p class="aide">Ici, seulement les posts génériques (conseils, inspis, taux) et les nouveaux : rien ne part tant que tu n’as pas validé. Les posts de bien partent tout seuls. Touche un visuel pour voir le post en entier (visuel, légende, date), coche ceux que tu valides, puis « Valider la sélection ». Pour refuser un post, ouvre-le et touche « Retirer ce post ».</p>';
  h+='<h3>À valider · '+L.length+(L.length?'<label class="tout"><input type="checkbox" id="toutV"'+(n===L.length?' checked':'')+'> Tout sélectionner</label>':'')+'</h3>';
  h+='<div class="grille">'+(L.length?L.map(function(p){return carte(p,false)}).join(''):'<div class="vide">Rien à valider pour l’instant ✓</div>')+'</div>'+maj();
  $('main').innerHTML=h;
