@@ -23,7 +23,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 20px}
 h3{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--gris);margin:20px 6px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 h3 span{letter-spacing:0;text-transform:none;font-weight:500}
 .tout{display:flex;align-items:center;gap:7px;letter-spacing:0;text-transform:none;font-weight:600;font-size:13px;color:var(--ink);cursor:pointer;user-select:none}
-.tout input{width:17px;height:17px;margin:0;accent-color:var(--navy)}
+.dbl{display:flex;justify-content:space-between;gap:8px}.sel.sup,.tout.sup{color:#b42318}.touts{display:flex;gap:16px;flex-wrap:wrap}.tout input{width:17px;height:17px;margin:0;accent-color:var(--navy)}
 .grille{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:620px){.grille{grid-template-columns:repeat(3,1fr)}}@media(min-width:900px){.grille{grid-template-columns:repeat(4,1fr)}}
 .post{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -554,7 +554,7 @@ function carte(p,prochain){
   '<div class="sans">'+e(p.titre)+(p.pseudo==='n'?'<br><small style="font-weight:600;color:#5d6371">Visuel en préparation</small>':'')+'</div>'+(p.visuel||n?'<img loading="lazy" src="'+e(p.visuel||p.images[0])+'" alt="" onerror="this.remove()">':'')+
   '<div class="date'+(c.ok&&c.date?' chg':'')+'"><small>'+x.j+'</small><b>'+x.n+'</b><small>'+x.m+'</small></div><span class="fmt">'+(FMT[p.format]||e(p.format))+'</span>'+(n>1?'<span class="cpt">'+n+' slides</span>':'')+
   '<span class="st '+(av2?'aval':off&&s!=='retiré'?'retiré':cl)+'">'+lab+'</span>'+att+
-  '</div>'+(av2&&ONG==='valider'?'<label class="sel"><input type="checkbox" data-vcoche="'+e(p.id)+'"'+(choix['v-'+p.id]?' checked':'')+'> Valider ce post</label>':mod?'<label class="sel"><input type="checkbox" data-coche="'+e(p.id)+'"'+(s==='retiré'?(off?'':' checked'):(off?' checked':''))+'> '+(s==='retiré'?'Remettre ce post':av2?'Supprimer ce post':'Retirer ce post')+'</label>':'')+'</div>'}
+  '</div>'+(av2&&ONG==='valider'?'<div class="dbl"><label class="sel"><input type="checkbox" data-vcoche="'+e(p.id)+'"'+(choix['v-'+p.id]?' checked':'')+'> Valider</label><label class="sel sup"><input type="checkbox" data-dcoche="'+e(p.id)+'"'+(choix['d-'+p.id]?' checked':'')+'> Supprimer</label></div>':mod?'<label class="sel"><input type="checkbox" data-coche="'+e(p.id)+'"'+(s==='retiré'?(off?'':' checked'):(off?' checked':''))+'> '+(s==='retiré'?'Remettre ce post':av2?'Supprimer ce post':'Retirer ce post')+'</label>':'')+'</div>'}
 // trou dans le planning : 4 jours ou plus sans post entre deux posts prévus
 function trous(av){var h=[],avant=D.aujourdhui;av.forEach(function(p,i){var ec=Math.round((Date.parse(p.date)-Date.parse(avant))/864e5);
   if(ec>=4){var a=jd(plus(avant,1)),b=jd(plus(p.date,-1));h.push({i:i,t:(a.m===b.m?a.n:a.n+' '+a.m)+' au '+b.n+' '+b.m,n:ec-1})}avant=p.date});return h}
@@ -598,14 +598,15 @@ if(ONG==='dossiers')return rendreDossiers();if(ONG==='mode')return rendreMode();
  barre();if(ouvert)ouvrir(ouvert,true)}
 // ---------- onglet À valider (2026-12-16) : rien ne part sans la validation de Gabriel (APPROBATION=1 côté moteur) ----------
 function aValiderP(p){return !!(D&&D.approbation&&p.genre==='generique'&&!p.approuve&&!p.pseudo&&(p.statut==='prévu'||p.statut==='en retard')&&!(serveur['v-'+p.id]&&serveur['v-'+p.id].ok))}
-function rendreValider(){var L=aVenir().filter(aValiderP),n=L.filter(function(p){return choix['v-'+p.id]}).length;
+function rendreValider(){var L=aVenir().filter(aValiderP),n=L.filter(function(p){return choix['v-'+p.id]}).length,nd=L.filter(function(p){return choix['d-'+p.id]}).length;
  $('n').innerHTML='<b>'+L.length+'</b> à valider';
  var h=D.approbation?'':'<div class="alerte">La validation n’est pas activée : les posts partent tout seuls à leur date.</div>';
- h+='<p class="aide">Ici, seulement les posts génériques (conseils, inspis, taux) et les nouveaux : rien ne part tant que tu n’as pas validé. Les posts de bien partent tout seuls. Touche un visuel pour voir le post en entier (visuel, légende, date), coche ceux que tu valides, puis « Valider la sélection ». Pour refuser un post, ouvre-le et touche « Retirer ce post ».</p>';
- h+='<h3>À valider · '+L.length+(L.length?'<label class="tout"><input type="checkbox" id="toutV"'+(n===L.length?' checked':'')+'> Tout sélectionner</label>':'')+'</h3>';
+ h+='<p class="aide">Ici, seulement les posts génériques (conseils, inspis, taux) et les nouveaux : rien ne part tant que tu n’as pas validé. Les posts de bien partent tout seuls. Touche un visuel pour voir le post en entier (visuel, légende, date), coche ceux que tu valides ou ceux que tu supprimes (« Tout valider » / « Tout supprimer » pour tout cocher d’un coup), puis « Valider la sélection ». Un post supprimé disparaît pour de bon et son conseil ne revient plus.</p>';
+ h+='<h3>À valider · '+L.length+(L.length?'<span class="touts"><label class="tout"><input type="checkbox" id="toutV"'+(n===L.length?' checked':'')+'> Tout valider</label><label class="tout sup"><input type="checkbox" id="toutS"'+(nd===L.length?' checked':'')+'> Tout supprimer</label></span>':'')+'</h3>';
  h+='<div class="grille">'+(L.length?L.map(function(p){return carte(p,false)}).join(''):'<div class="vide">Rien à valider pour l’instant ✓</div>')+'</div>'+maj();
  $('main').innerHTML=h;
- var t=$('toutV');if(t){t.indeterminate=n>0&&n<L.length;t.onchange=function(){var v=this.checked;L.forEach(function(p){if(v)choix['v-'+p.id]={ok:true};else delete choix['v-'+p.id]});rendre()}}
+ var t=$('toutV');if(t){t.indeterminate=n>0&&n<L.length;t.onchange=function(){var v=this.checked;L.forEach(function(p){if(v){choix['v-'+p.id]={ok:true};delete choix['d-'+p.id]}else delete choix['v-'+p.id]});rendre()}}
+ var ts=$('toutS');if(ts){ts.indeterminate=nd>0&&nd<L.length;ts.onchange=function(){var v=this.checked;L.forEach(function(p){if(v){choix['d-'+p.id]={ok:true};delete choix['v-'+p.id]}else delete choix['d-'+p.id]});rendre()}}
  barre();if(ouvert)ouvrir(ouvert,true)}
 // ---------- Accueil, État du système, suivi des envois de photos ----------
 function fmtJ(d){try{return new Date(d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}catch(x){return d}}
@@ -782,7 +783,7 @@ function moisVoisin(m,n){return new Date(Date.UTC(+m.slice(0,4),+m.slice(5,7)-1+
 function precharger(m){setTimeout(function(){[m,moisVoisin(m,1),moisVoisin(m,-1)].forEach(function(x){srcsMois(x).forEach(pre)})},250)}
 function pretMois(m){var l=srcsMois(m).filter(function(s){return !PRE[s]||!PRE[s].fini});if(!l.length)return null;return Promise.race([Promise.all(l.map(pre)),new Promise(function(r){setTimeout(r,2500)})])}
 $('main').addEventListener('change',function(ev){var b=ev.target.closest('[data-coche]');if(b)basculer(b.getAttribute('data-coche'))});
-$('main').addEventListener('change',function(ev){var d=ev.target.closest('[data-dcoche]');if(d){var kd='d-'+d.getAttribute('data-dcoche');if(choix[kd])delete choix[kd];else choix[kd]={ok:true};rendre();return}var b=ev.target.closest('[data-vcoche]');if(!b)return;var k='v-'+b.getAttribute('data-vcoche');if(choix[k])delete choix[k];else choix[k]={ok:true};rendre()});
+$('main').addEventListener('change',function(ev){var d=ev.target.closest('[data-dcoche]');if(d){var kd='d-'+d.getAttribute('data-dcoche');if(choix[kd])delete choix[kd];else{choix[kd]={ok:true};delete choix['v-'+d.getAttribute('data-dcoche')]}rendre();return}var b=ev.target.closest('[data-vcoche]');if(!b)return;var k='v-'+b.getAttribute('data-vcoche');if(choix[k])delete choix[k];else{choix[k]={ok:true};delete choix['d-'+b.getAttribute('data-vcoche')]}rendre()});
 $('main').addEventListener('click',function(ev){var t=ev.target,x;
  if((x=t.closest('[data-filtre]'))){FB=x.getAttribute('data-filtre');rendre();return}
  if((x=t.closest('[data-vue]'))){VUE=x.getAttribute('data-vue');memo('seiVue2',VUE);rendre();return}
@@ -862,7 +863,7 @@ function avert(p,c){if(!c.date)return '';var o=aVenir().filter(function(x){retur
 function fermer(){var n0=ouvertN&&choix[ouvertN];if(n0&&!n0.conseil.titre&&!n0.conseil.texte&&!n0.conseil.astuce)delete choix[ouvertN];var v=document.querySelector('#cadre video');if(v)v.pause();$('fiche').className='fiche';ouvert=null;ouvertB=null;ouvertN=null;document.body.style.overflow='';rendre()}
 $('fiche').addEventListener('click',function(ev){var t=ev.target,p=ouvert&&trouver(ouvert);if(t===this||t.id==='fermer')return fermer();if(ouvertN)return clicN(t);if(ouvertB)return clicB(t);if(!p)return;var c=cur(p),s,b;
  if((s=t.closest('[data-s]'))){ks=(ks+(+s.getAttribute('data-s'))+medias(p).length)%medias(p).length;ouvrir(p.id,true);return}
- if((b=t.closest('[data-vv]'))){var kv='v-'+p.id;if(choix[kv])delete choix[kv];else choix[kv]={ok:true};rendre();return}
+ if((b=t.closest('[data-vv]'))){var kv='v-'+p.id;if(choix[kv])delete choix[kv];else{choix[kv]={ok:true};delete choix['d-'+p.id]}rendre();return}
  if((b=t.closest('[data-ok]'))){if(b.getAttribute('data-ok')==='0'&&aValiderP(p)){choix['d-'+p.id]={ok:true};fermer();rendre();return}poser(p,{ok:b.getAttribute('data-ok')==='1',motif:c.motif});return}
  if((b=t.closest('[data-jour]'))){poser(p,{ok:true,date:b.getAttribute('data-jour'),heure:$('heure')?$('heure').value:p.heure,mode:'precis'});return}
  if(t.id==='sansdate'){poser(p,{ok:true});return}
