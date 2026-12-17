@@ -514,7 +514,7 @@ function memo(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k
 function legC(c){return String(c.titre||'').replace(/<[^>]+>/g,'').replace(/\*/g,'')+'\n\n'+(c.texte||'')+'\n\n👉 '+(c.astuce||'')+'\n\nUne question sur votre projet ? Appelez-nous au 01 49 30 81 30 ou demandez votre estimation offerte (lien en bio).\n\n#immobilier #sudestimmobilier #valdemarne #conseilimmo #vendremaison'}
 // ---------- affichage instantané : le planning tel qu'il sera une fois les choix envoyés appliqués ----------
 function calc(){var sv=serveur,av=[],re=[],pa=[];
- D.posts.forEach(function(p){if(sv['d-'+p.id]||choix['d-'+p.id])return;if(p.statut!=='prévu'&&p.statut!=='en retard'){pa.push(p);return}
+ D.posts.forEach(function(p){if(sv['d-'+p.id]||(choix['d-'+p.id]&&!aValiderP(p)))return;if(p.statut!=='prévu'&&p.statut!=='en retard'){pa.push(p);return}
   var s=sv[p.id];if(s&&!s.ok){re.push(cp(p,{statut:'retiré',sync:1}));return}
   av.push(s&&s.date?cp(p,{date:s.date,heure:s.heure||p.heure,sync:1,orig:p.date}):cp(p))});
  Object.keys(sv).forEach(function(k){if(/^b-/.test(k)&&sv[k].ecarter===true){var cid=k.slice(2);av=av.filter(function(p){if(p.conseil===cid){re.push(cp(p,{statut:'retiré',sync:1}));return false}return true})}});
@@ -540,13 +540,13 @@ function pareil(a,b){return a.ok===b.ok&&(a.date||'')===(b.date||'')&&(a.heure||
 function poser(p,c){if(c.legende===undefined&&cur(p).legende!=null)c.legende=cur(p).legende;if(c.legende!=null&&c.legende===(p.legende||''))delete c.legende;if(c.ok&&c.date===p.date&&c.heure===(p.heure||'18:00')){delete c.date;delete c.heure;delete c.mode}
   if(!c.ok){delete c.date;delete c.heure;delete c.mode}else delete c.motif;
   if(pareil(c,base(p)))delete choix[p.id];else choix[p.id]=c;rendre()}
-function basculer(id){var p=trouver(id),c=cur(p);if(c.ok&&aValiderP(p)){choix['d-'+p.id]={ok:true};rendre();return}poser(p,{ok:!c.ok,motif:c.motif})}
+function basculer(id){var p=trouver(id),c=cur(p);if(choix['d-'+p.id]){delete choix['d-'+p.id];rendre();return}if(c.ok&&aValiderP(p)){choix['d-'+p.id]={ok:true};rendre();return}poser(p,{ok:!c.ok,motif:c.motif})}
 function annuler(){choix={};rendre()}
 function nb(){return Object.keys(choix).length}
 function enSynchro(){return Object.keys(serveur).length}
 // ---------- grille ----------
 function carte(p,prochain){
- var c=cur(p),dt=c.ok&&c.date?c.date:p.date,x=jd(dt),s=p.statut,cl=s==='non publié'?'non':s==='en retard'?'retard':s,mod=modifiable(p),off=mod&&!c.ok;
+ var c=cur(p),dt=c.ok&&c.date?c.date:p.date,x=jd(dt),s=p.statut,cl=s==='non publié'?'non':s==='en retard'?'retard':s,mod=modifiable(p),off=mod&&(!c.ok||!!choix['d-'+p.id]);
  var av2=aValiderP(p),cls='post g-'+(p.genre||'generique')+(prochain&&!off&&!av2&&!choix[p.id]?' prochain':'')+(off?' off':'')+(choix[p.id]?' change':'');
  var lab=av2?'À valider':prochain&&!off?'Prochain · '+e(c.heure||p.heure):s==='retiré'&&c.ok?'Remis':off&&s!=='retiré'?'Retiré':LIB[s]||e(s);
  var n=(p.images||[]).length,att=p.sync&&!choix[p.id]?'<span class="sync">Synchro</span>':p.visuelEnCours?'<span class="sync">Visuel en cours</span>':'';
@@ -845,8 +845,8 @@ function ouvrir(id,maj){var p=trouver(id);if(!p)return;ouvertB=null;ouvertN=null
  h+='<p class="q'+(c.ok&&c.date?' chg':'')+'"><b>'+x.j+' '+x.n+' '+x.m+' à '+hl(hr)+'</b> · '+(p.genre==='bien'?'Bien':'Générique')+' · '+(FMT[p.format]||e(p.format))+' · '+(mod?(c.ok?(p.statut==='retiré'?'Remis':'Part à cette date'):'Ne part pas'):LIB[p.statut]||e(p.statut))+'</p>';
  if(p.sync)h+='<div class="avert">Changement envoyé, déjà affiché : synchro avec le cloud en cours (moins d’une minute).</div>';
 if(aValiderP(p)&&ONG==='valider')h+='<div class="actions"><button class="btn vert" data-vv="1">'+(choix['v-'+p.id]?'Sélectionné ✓ (annuler)':'Valider ce post')+'</button></div>';
- if(mod){h+='<div class="actions">'+(c.ok?'<button class="btn rouge" data-ok="0">'+(p.statut==='retiré'?'Laisser retiré':aValiderP(p)?'Supprimer ce post (définitif)':'Retirer ce post')+'</button>':'<button class="btn lime" data-ok="1">'+(p.statut==='retiré'?'Remettre ce post':'Garder ce post')+'</button>')+'</div>';
-  if(!c.ok&&p.statut!=='retiré')h+='<p class="lab">Pourquoi le retirer ? <span class="sous">(facultatif)</span></p><textarea id="motif" placeholder="Ex. : photo à refaire">'+e(c.motif||'')+'</textarea>';
+ if(mod){h+='<div class="actions">'+(c.ok&&!choix['d-'+p.id]?'<button class="btn rouge" data-ok="0">'+(p.statut==='retiré'?'Laisser retiré':aValiderP(p)?'Supprimer ce post (définitif)':'Retirer ce post')+'</button>':'<button class="btn lime" data-ok="1">'+(p.statut==='retiré'?'Remettre ce post':'Garder ce post')+'</button>')+'</div>';
+  if(!c.ok&&!choix['d-'+p.id]&&p.statut!=='retiré')h+='<p class="lab">Pourquoi le retirer ? <span class="sous">(facultatif)</span></p><textarea id="motif" placeholder="Ex. : photo à refaire">'+e(c.motif||'')+'</textarea>';
   if(c.ok){h+='<p class="lab">Changer la date</p><p class="sous">Entourés : jours conseillés (un jour sur deux). Tous les jours restent possibles. Un jour déjà pris : les deux posts échangent.</p><div class="jours">';
    (D.jours||[]).forEach(function(j){var o=aVenir().filter(function(q){return q.date===j.date&&q.id!==p.id})[0];if(j.date===p.date&&!c.date)return;var y=jd(j.date);
     h+='<button class="jour'+(j.conseille?' ok':'')+(dt===j.date?' on':'')+'" data-jour="'+j.date+'">'+y.j+'<b>'+y.n+'</b>'+y.m+(o?'<i>échange</i>':'')+'</button>'});
@@ -864,7 +864,7 @@ function fermer(){var n0=ouvertN&&choix[ouvertN];if(n0&&!n0.conseil.titre&&!n0.c
 $('fiche').addEventListener('click',function(ev){var t=ev.target,p=ouvert&&trouver(ouvert);if(t===this||t.id==='fermer')return fermer();if(ouvertN)return clicN(t);if(ouvertB)return clicB(t);if(!p)return;var c=cur(p),s,b;
  if((s=t.closest('[data-s]'))){ks=(ks+(+s.getAttribute('data-s'))+medias(p).length)%medias(p).length;ouvrir(p.id,true);return}
  if((b=t.closest('[data-vv]'))){var kv='v-'+p.id;if(choix[kv])delete choix[kv];else{choix[kv]={ok:true};delete choix['d-'+p.id]}rendre();return}
- if((b=t.closest('[data-ok]'))){if(b.getAttribute('data-ok')==='0'&&aValiderP(p)){choix['d-'+p.id]={ok:true};fermer();rendre();return}poser(p,{ok:b.getAttribute('data-ok')==='1',motif:c.motif});return}
+ if((b=t.closest('[data-ok]'))){if(b.getAttribute('data-ok')==='1'&&choix['d-'+p.id]){delete choix['d-'+p.id];rendre();return}if(b.getAttribute('data-ok')==='0'&&aValiderP(p)){choix['d-'+p.id]={ok:true};fermer();rendre();return}poser(p,{ok:b.getAttribute('data-ok')==='1',motif:c.motif});return}
  if((b=t.closest('[data-jour]'))){poser(p,{ok:true,date:b.getAttribute('data-jour'),heure:$('heure')?$('heure').value:p.heure,mode:'precis'});return}
  if(t.id==='sansdate'){poser(p,{ok:true});return}
  if(t.id==='legorig'){var o=cur(p);poser(p,{ok:o.ok,date:o.date,heure:o.heure,mode:o.mode,motif:o.motif,legende:p.legende||''});return}});
