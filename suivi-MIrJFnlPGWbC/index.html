@@ -390,6 +390,24 @@ button.indic{cursor:pointer}button.indic:hover{background:#eef0f6}
 .ta-l textarea{min-height:70px}
 .ta-meta{font-size:12.5px;color:var(--gris);margin:12px 0 0}.ta-err{color:#b3261e;font-weight:700;font-size:13.5px;min-height:18px;margin:8px 0 0}
 .ta-bt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.ta-sp{flex:1}
+/* Fiches des biens (S7) */
+.rech{font:inherit;font-size:14.5px;padding:9px 12px;border:1px solid #d7dae3;border-radius:12px;background:#fff;min-width:170px;flex:1;max-width:280px}
+.biens{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.bien{display:flex;flex-direction:column;text-align:left;background:#fff;border:1px solid #e7e8ee;border-radius:18px;overflow:hidden;font:inherit;color:inherit;padding:0;cursor:pointer;box-shadow:0 1px 2px #0000000a}.bien:hover{border-color:#c8cde0}
+.bien-ph{position:relative;display:block;aspect-ratio:16/10;background:#e9ebf2}.bien-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bien-ph em{position:absolute;left:10px;top:10px;font-style:normal;font-size:11.5px;font-weight:700;background:#fff;color:var(--navy);border-radius:99px;padding:3px 9px}
+.bien-tx{display:block;padding:11px 14px 14px}.bien-tx b{display:block;font-size:15px}.bien-tx small{display:block;font-size:13px;color:var(--gris);margin-top:2px}.bien-bd{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.fbien{padding-top:14px;margin-top:12px}.fb-t{display:grid;grid-template-columns:minmax(160px,300px) 1fr;gap:16px;align-items:start}
+.fb-ph{position:relative;aspect-ratio:4/3;background:#e9ebf2;border-radius:14px;overflow:hidden}.fb-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fbien h2{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}.fb-p{font-size:20px;font-weight:800;margin:0 0 8px}.fb-bd{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.fb-h{margin:16px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--gris)}.fb-d{font-size:14.5px;line-height:1.5;margin:0;white-space:pre-line}.fb-m{font-size:13px;color:var(--gris);margin:12px 0 0}
+.puces{display:flex;gap:6px;flex-wrap:wrap}.puces span{background:#f3f4f8;border-radius:99px;padding:5px 11px;font-size:13px}
+@media(max-width:620px){.fb-t{grid-template-columns:1fr}}
+/* Agenda (S8) */
+.ag-nav{margin-bottom:8px}.ag-sem{font-size:16px;letter-spacing:-.01em}
+.ag-it{gap:8px}.ag-it .statut{margin-left:2px}
+.bloc.ag-vide{opacity:.7}.bloc.ag-auj{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.ag-ck{display:flex;align-items:center;gap:8px;font-weight:600}.ag-ck input{width:auto;margin:0}
 </style></head><body>
 <div class="top"><button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button><span class="mq"><img src="logo.png" alt="Sud Est Immobilier"></span><div class="pf"><span>Sud Est Immobilier</span><span class="av">SEI</span></div></div>
 <div class="zone"><header><h1>Planning</h1><span class="hsync" id="hsync"></span><span class="n" id="n">…</span></header>
@@ -607,10 +625,10 @@ window.seiPhotos={init:function(cle,api){CLE=cle||"";API=api||"";if(!CLE||!API)m
  <button class="tab" data-tab="accueil"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/></svg>Accueil</button>
  <div class="grp">Organisation</div>
  <button class="tab" data-tab="taches"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.3 12.4l2.6 2.6 4.9-5.4"/></svg>Tâches</button>
- <span class="tab bientot" aria-disabled="true"><i class="pt"></i>Agenda<em>Bientôt</em></span>
+ <button class="tab" data-tab="agenda"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h3"/></svg>Agenda</button>
  <div class="grp">Activité immobilière</div>
  <span class="tab bientot" aria-disabled="true"><i class="pt"></i>Demandes de location<em>Bientôt</em></span>
- <span class="tab bientot" aria-disabled="true"><i class="pt"></i>Fiches des biens<em>Bientôt</em></span>
+ <button class="tab" data-tab="biens"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-6h5v6"/></svg>Fiches des biens</button>
  <div class="grp">Développement</div>
  <span class="tab bientot" aria-disabled="true"><i class="pt"></i>Boîtage et visibilité<em>Bientôt</em></span>
  <div class="grp">Communication · Instagram</div>
@@ -624,7 +642,7 @@ window.seiPhotos={init:function(cle,api){CLE=cle||"";API=api||"";if(!CLE||!API)m
  <button class="tab" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg>Stats</button>
  <div class="grp">Administration</div>
  <button class="tab" data-tab="activite"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Activité</button>
- <button class="tab" data-tab="etat"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><span class="lc">État du système</span><span class="lp">Système</span></button>
+ <button class="tab" data-tab="etat"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><span class="lc">Automatisations</span><span class="lp">Système</span></button>
  <button class="tab" data-tab="mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1.1.9-1.1 1.7M12 16.8v.1"/></svg><span class="lc">Mode d’emploi</span><span class="lp">Aide</span></button>
 <div class="profil"><span class="av">SEI</span><div><b>Sud Est Immobilier</b><small>Villiers-sur-Marne</small></div></div></nav>
 <div class="fiche" id="fiche"><div class="panneau" id="panneau"></div></div>
@@ -734,8 +752,8 @@ function carte(p,prochain){
 // trou dans le planning : 4 jours ou plus sans post entre deux posts prévus
 function trous(av){var h=[],avant=D.aujourdhui;av.forEach(function(p,i){var ec=Math.round((Date.parse(p.date)-Date.parse(avant))/864e5);
   if(ec>=4){var a=jd(plus(avant,1)),b=jd(plus(p.date,-1));h.push({i:i,t:(a.m===b.m?a.n:a.n+' '+a.m)+' au '+b.n+' '+b.m,n:ec-1})}avant=p.date});return h}
-var ONG='accueil';try{ONG=(location.hash||'').slice(1)||'accueil'}catch(x){}if(['accueil','planning','valider','inspis','photos','historique','banque','stats','etat','mode','dossiers','taches','activite'].indexOf(ONG)<0)ONG='accueil';
-var TITRES={accueil:'Accueil',taches:'Tâches',activite:'Activité',etat:'État du système',dossiers:'Visuels des biens',mode:'Mode d’emploi',planning:'Planning',valider:'À valider',inspis:'Inspis',photos:'Photos',historique:'Historique',banque:'Banque de posts',stats:'Statistiques'};
+var ONG='accueil';try{ONG=(location.hash||'').slice(1)||'accueil'}catch(x){}if(['accueil','planning','valider','inspis','photos','historique','banque','stats','etat','mode','dossiers','taches','activite','biens','agenda'].indexOf(ONG)<0)ONG='accueil';
+var TITRES={accueil:'Accueil',taches:'Tâches',activite:'Activité',biens:'Fiches des biens',agenda:'Agenda',etat:'Centre des automatisations',dossiers:'Visuels des biens',mode:'Mode d’emploi',planning:'Planning',valider:'À valider',inspis:'Inspis',photos:'Photos',historique:'Historique',banque:'Banque de posts',stats:'Statistiques'};
 var VUE=memo('seiVue2')||'cal',MOIS=null;
 function onglets(){var tb=document.querySelector('.tab[data-tab="stats"]');if(tb)tb.style.display=(D.stats&&D.stats.actif)||ONG==='stats'?'':'none';[].forEach.call(document.querySelectorAll('.tab'),function(b){b.classList.toggle('on',b.getAttribute('data-tab')===ONG)});document.querySelector('header h1').textContent=TITRES[ONG];
  if(ONG==='banque')$('n').innerHTML='<b>'+banqueVis().length+'</b> posts';else if(ONG==='stats')$('n').innerHTML=D.stats&&D.stats.abonnes!=null?'<b>'+D.stats.abonnes+'</b> abonnés':'Stats';
@@ -752,7 +770,7 @@ function rendre(){
  var ph=$('photos-vue');if(ph){ph.hidden=ONG!=='photos';$('main').style.display=ONG==='photos'?'none':'';document.body.classList.toggle('sur-photos',ONG==='photos')}
  var nv=aVenir().filter(aValiderP).length,bg=$('nbval');if(bg){bg.textContent=nv;bg.hidden=!nv}
  if(ONG==='photos'){$('n').textContent='Envoyer un bien';if(window.seiPhotos)window.seiPhotos.init(D.clePhotos,D.api);if(!$('envois-zone')){var z=document.createElement('div');z.id='envois-zone';$('photos-vue').appendChild(z)}majEnvois();return}
-if(ONG==='taches'){if(TA.t&&Date.now()-TA.le>10000)chargerTaches(true);return rendreTaches()}if(ONG==='activite'){if(AC.l&&Date.now()-AC.le>10000)chargerActivite(true);return rendreActivite()}if(ONG==='dossiers')return rendreDossiers();if(ONG==='mode')return rendreMode();if(ONG==='inspis')return rendreInspis();if(ONG==='accueil')return rendreAccueil();if(ONG==='etat')return rendreEtat();
+if(ONG==='agenda'){if(AG.e&&Date.now()-AG.le>10000)chargerAgenda(true);return rendreAgenda()}if(ONG==='biens')return rendreBiens();if(ONG==='taches'){if(TA.t&&Date.now()-TA.le>10000)chargerTaches(true);return rendreTaches()}if(ONG==='activite'){if(AC.l&&Date.now()-AC.le>10000)chargerActivite(true);return rendreActivite()}if(ONG==='dossiers')return rendreDossiers();if(ONG==='mode')return rendreMode();if(ONG==='inspis')return rendreInspis();if(ONG==='accueil')return rendreAccueil();if(ONG==='etat')return rendreEtat();
  if(ONG==='valider')return rendreValider();if(ONG==='historique')return rendreHistorique();
  if(ONG==='banque')return rendreBanque();if(ONG==='stats')return rendreStats();
  var av=V.av,pa=V.pa,re=V.re;
@@ -844,7 +862,7 @@ function blocEquipe(op,mail){api({action:'equipe',op:op||'liste',mail:mail||''})
  if(j.membres){$('eq-ajouter').onclick=function(){blocEquipe('ajouter',$('eq-mail').value)};
   z.querySelectorAll('[data-retirer]').forEach(function(b){b.onclick=function(){UI.confirmer('Retirer l’accès de '+b.dataset.retirer+' ?',{oui:'Retirer l’accès',danger:true}).then(function(ok){if(ok)blocEquipe('retirer',b.dataset.retirer)})}})}
 }).catch(function(x){var z=$('equipe');if(z)z.insertAdjacentHTML('beforeend','<p>'+e(x.message)+'</p>')})}
-function rendreEtat(){var S=D.systeme||{},al=D.alertes||[];$('n').textContent='Santé de l’automatisation';
+function rendreEtat(){var S=D.systeme||{},al=D.alertes||[];$('n').textContent='Santé et automatisations';
  var ic=function(d){return '<svg viewBox="0 0 24 24">'+d+'</svg>'};
  var h='';al.forEach(function(a){h+='<div class="alerte al-'+e(a.niveau)+'">'+e(a.texte)+'</div>'});
  var urg=al.some(function(a){return a.niveau==='urgent'}),att=al.some(function(a){return a.niveau==='attention'});
@@ -862,12 +880,42 @@ function rendreEtat(){var S=D.systeme||{},al=D.alertes||[];$('n').textContent='S
   ['Dernière mise à jour',ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),new Date(D.maj).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),'info',new Date(D.maj).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})]];
  h+='<div class="mode etat2">'+K.map(function(k){return '<div class="mc st-'+k[3]+'"><span class="mi">'+k[1]+'</span><i class="pt"></i><small>'+k[0]+'</small><b class="gros">'+e(k[2])+'</b><p>'+e(k[4])+'</p></div>'}).join('')+'</div>';
  h+='<h3>Accès à renouveler</h3><div class="mode etat2">'+(S.jetons||[]).map(function(j){var c=j.reste==null?'info':j.reste<=7?'bad':j.reste<=30?'att':'ok';return '<div class="mc st-'+c+'"><i class="pt"></i><small>'+e(j.nom)+'</small><b class="gros">'+(j.expire?fmtJ(j.expire):'Pas de date')+'</b><p>'+(j.reste!=null?'Dans '+j.reste+' jours. ':'')+e(j.aide||'')+'</p></div>'}).join('')+'</div>'+maj();
- $('main').innerHTML=h;if(D.connexion)blocEquipe();
+ h+=blocAutomatisations();$('main').innerHTML=h;if(D.connexion)blocEquipe();
  var pb=$('pubbtn');if(pb)pb.onclick=function(){var v=!pubEtat();
   UI.confirmer(v?'Allumer la publication ?':'Éteindre la publication ?',{detail:v?'Les posts validés partiront EN VRAI sur Instagram à leur date.':'Plus rien ne partira sur Instagram.',oui:v?'Allumer':'Éteindre',danger:v}).then(function(ok){if(!ok)return;
   pb.disabled=true;pb.textContent='Envoi…';
   api({action:'planningDecider',cle:CLE,decisions:{'pub-interrupteur':{ok:v}}}).then(function(j){serveur['pub-interrupteur']={ok:v,le:j.le||new Date().toISOString()};garder();rendre();if(j.lance)synchro(Date.now())}).catch(function(x){pb.disabled=false;pb.textContent=v?'Allumer':'Éteindre';alert('Refusé : '+x.message)})})}}
 function pubEtat(){var s=serveur['pub-interrupteur'];return s?s.ok===true:!!(D.systeme||{}).interrupteur}
+// ---------- Centre des automatisations (Espace agence S7, 2026-12-17) ----------
+// Évolution de « État du système » : à quoi sert chaque automatisme, quand il passe, et son état tel que la page peut le déduire des données (pas d'appel à GitHub).
+function procJour(n){var a=D.aujourdhui.split('-').map(Number),y=a[0],m=a[1];if(a[2]>n){m++;if(m>12){m=1;y++}}return y+'-'+String(m).padStart(2,'0')+'-'+String(n).padStart(2,'0')}
+function prochainDimanche(){var x=new Date(D.aujourdhui+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+((7-x.getUTCDay())%7||7));return x.toISOString().slice(0,10)}
+function listeAutomatisations(){
+ var S=D.systeme||{},h=(Date.now()-new Date(D.maj))/36e5,on=pubEtat(),hm=new Date(D.maj).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),
+  jr=S.planningJusqua?Math.round((new Date(S.planningJusqua)-new Date(D.aujourdhui))/864e5):null,nb=(S.bloques&&S.bloques.length)||0;
+ return [
+  {g:'Instagram',n:'Passage quotidien',q:'Chaque matin',r:'Relève les annonces du site, prépare le planning et les visuels, met cette page à jour.',
+   s:h<30?['ok','À jour · '+hm]:h<54?['att','Un passage manque']:['bad','Arrêté ? Dernier : '+hm],ongl:'etat'},
+  {g:'Instagram',n:'Publication',q:'Chaque soir, 18 h à 19 h',r:'Publie sur Instagram les posts prévus et validés.',
+   s:on?['ok','Allumée']:S.repetition?['info','En répétition']:['info','Éteinte'],ongl:'etat'},
+  {g:'Instagram',n:'Planning',q:'Mis à jour à chaque passage',r:'Garde au moins dix jours de posts d’avance.',
+   s:jr==null||jr<3?['bad','Vide ou presque']:jr<10?['att','Prêt jusqu’au '+fmtJ(S.planningJusqua)]:['ok','Prêt jusqu’au '+fmtJ(S.planningJusqua)],ongl:'planning'},
+  {g:'Instagram',n:'Annonces en pause',q:'À chaque passage',r:'Met de côté les annonces dont une info manque, pour ne rien publier d’incomplet.',
+   s:nb?['att',nb+' en pause']:['ok','Aucune'],ongl:'accueil'},
+  {g:'Instagram',n:'Posts du mois (taux, actus)',q:'Le 1er du mois',r:'Crée les posts de taux et d’actualité immobilière du mois.',s:['info','Prochain : '+fmtJ(procJour(1))]},
+  {g:'Instagram',n:'Conseils du mois',q:'Le 15 du mois',r:'Prépare les posts de conseils du mois suivant.',s:['info','Prochain : '+fmtJ(procJour(15))]},
+  {g:'Instagram',n:'Analyse des inspis',q:'Chaque matin',r:'Analyse les liens et fichiers d’inspiration déposés.',s:['info','Automatique'],ongl:'inspis'},
+  {g:'Instagram',n:'Vérification Meta',q:'À la demande',r:'Contrôle la connexion à Instagram sans rien publier.',s:['neutre','Manuel']},
+  {g:'Instagram',n:'Passage express',q:'À la demande',r:'Met cette page à jour tout de suite, sans attendre le lendemain.',s:['neutre','Manuel']},
+  {g:'Espace agence',n:'Tâches répétées',q:'Quand une tâche répétée est terminée',r:'Crée tout de suite la tâche suivante (jour, semaine ou mois).',s:['ok','Automatique'],ongl:'taches'},
+  {g:'Espace agence',n:'Corbeille des tâches',q:'Pendant 30 jours',r:'Une tâche supprimée peut être rétablie par un administrateur pendant 30 jours.',s:['ok','Automatique']},
+  {g:'Espace agence',n:'Sauvegarde du classeur',q:'Chaque dimanche',r:'Copie le classeur des tâches ; les 8 dernières copies sont gardées.',s:['info','Prochaine : '+fmtJ(prochainDimanche())]},
+  {g:'Espace agence',n:'Journal d’activité',q:'À chaque action',r:'Le serveur note qui a fait quoi ; personne ne peut le modifier.',s:['ok','Automatique'],ongl:'activite'}]}
+function blocAutomatisations(){var L=listeAutomatisations(),g={},o=[];L.forEach(function(a){if(!g[a.g]){g[a.g]=[];o.push(a.g)}g[a.g].push(a)});
+ var pb=L.filter(function(a){return a.s[0]==='bad'}).length,at=L.filter(function(a){return a.s[0]==='att'}).length;
+ return '<h3>Automatisations<span>'+L.length+'</span></h3><p class="aide">Ce qui tourne tout seul, et quand. L’état est déduit des données de la page ; le détail des passages est dans GitHub (Actions).</p>'
+  +(pb||at?'<div class="alerte">'+(pb?pb+' automatisation'+(pb>1?'s':'')+' à vérifier. ':'')+(at?at+' à surveiller.':'')+'</div>':'')
+  +o.map(function(k){return UI.bloc(k,UI.liste(g[k].map(function(a){return UI.ligne({titre:a.n,sous:a.q+' · '+a.r,droite:UI.statut(a.s[1],a.s[0]),ongl:a.ongl,niv:a.s[0]==='bad'?'bad':a.s[0]==='att'?'att':''})})))}).join('')}
 // ---------- onglet Inspis : envoi d’un post à refaire + suivi des posts créés par ce biais ----------
 var INSPI_IMG='';
 function inspisLoc(){var v=memo('seiInspis');return Array.isArray(v)?v:[]}
@@ -923,6 +971,65 @@ function rendreDossiers(){var L=dossiersListe(),q=DQ.trim().toLowerCase();
  $('main').innerHTML='<p class="aide">Un dossier par bien à vendre ou à louer, avec ses visuels. Ouvre un dossier pour voir ou télécharger chaque image. Seuls les visuels des posts encore au planning ou récents sont gardés ; supprimer un post de l’historique les efface.</p><input type="search" id="dq" class="rech" placeholder="Rechercher une ville, un type de bien…" value="'+e(DQ)+'"><div class="filtres fw">'+[['tous','Tous'],['vente','À vendre'],['location','À louer']].map(function(f){return '<button class="filtre'+(DT===f[0]?' on':'')+'" data-dt="'+f[0]+'">'+f[1]+'</button>'}).join('')+'<button class="filtre'+(DM?' on':'')+'" data-dmenu="1">'+(DM?new Date(DM+'-15T12:00:00').toLocaleDateString('fr-FR',{month:'long',year:'numeric'}):'Choisir une date')+' '+(DMENU?'▴':'▾')+'</button></div>'+(DMENU?menuMoisD():'')+'<div class="dossiers">'+(T.length?T.map(function(x){return '<button class="dos" data-dos="'+e(x.k)+'"><span class="couv"><span class="ddate"><small>'+jd(x.date).j+'</small><b>'+jd(x.date).n+'</b><small>'+jd(x.date).m+'</small></span>'+(x.couv?'<img loading="lazy" src="'+e(x.couv)+'" alt="" onerror="this.remove()">':'')+'</span><b>'+e(x.nom)+'</b><span class="px">'+e(x.sous||'Prix et surface à venir')+'</span><small>'+x.nf+' fichier'+(x.nf>1?'s':'')+'</small></button>'}).join(''):'<div class="vide">Aucun dossier.</div>')+'</div>'+maj();
  var d=$('dq');d.oninput=function(){DQ=this.value;var p=this.selectionStart;rendreDossiers();var n=$('dq');n.focus();n.setSelectionRange(p,p)}}
 $('main').addEventListener('click',function(ev){var hf=ev.target.closest('[data-hf]');if(hf&&ONG==='historique'){HF=hf.getAttribute('data-hf');rendreHistorique();return}if(ONG==='dossiers'){var q1;if((q1=ev.target.closest('[data-dt]'))){DT=q1.getAttribute('data-dt');rendreDossiers();return}if(ev.target.closest('[data-dmenu]')){DMENU=!DMENU;DAN=DM?DM.slice(0,4):'';rendreDossiers();return}if((q1=ev.target.closest('[data-dan]'))){DAN=String(+(DAN||D.aujourdhui.slice(0,4))+ +q1.getAttribute('data-dan'));rendreDossiers();return}if((q1=ev.target.closest('[data-dmo]'))){DM=q1.getAttribute('data-dmo');DMENU=false;rendreDossiers();return}}var fi=ev.target.closest('[data-fi]');if(fi&&ONG==='dossiers'){lightbox(+fi.getAttribute('data-fi'));return}var b=ev.target.closest('[data-dos]');if(!b||ONG!=='dossiers')return;DOS=b.getAttribute('data-dos')||null;window.scrollTo(0,0);rendreDossiers()});
+// ---------- Fiches des biens v1 (Espace agence S7, 2026-12-17) ----------
+// Tout est LU dans D.biensInfo (relevé du site + biens saisis à la main) : rien n'est ressaisi ici. Liens : posts Instagram (bienId), tâches (lien « bien:<réf> »), dossier de visuels.
+var BF={q:'',t:'tous',sel:null};
+function refLien(id,i){return 'bien:'+(i&&i.ref?i.ref:'site-'+id)}
+function typeBien(i){var t=i.type||'bien';return t.charAt(0).toUpperCase()+t.slice(1)}
+function listeBiens(){var BI=D.biensInfo||{};return Object.keys(BI).map(function(id){var i=BI[id];return {id:id,i:i,nom:typeBien(i)+(i.ville?' · '+i.ville:''),loc:i.t==='location'}})
+ .sort(function(a,b){return (b.i.datePublie||'').localeCompare(a.i.datePublie||'')||b.id-a.id})}
+function postsDuBien(id){return (V&&V.tous?V.tous:[]).filter(function(p){return String(p.bienId)===String(id)&&p.genre==='bien'&&!p.pseudo}).sort(function(a,b){return String(b.date).localeCompare(String(a.date))})}
+function prixBien(i){return i.prix?eur(i.prix)+(i.t==='location'?' / mois':''):'Prix non indiqué'}
+function mesure(i){return [i.surface?String(i.surface).replace('.',',')+' m²':'',i.pieces?i.pieces+' pièce'+(i.pieces>1?'s':''):'',i.chambres?i.chambres+' chambre'+(i.chambres>1?'s':''):''].filter(Boolean).join(' · ')}
+function carteBien(b){var i=b.i,bad=[];
+ if(i.sousOffre)bad.push(UI.statut('Sous offre','att'));else if((i.badges||[]).length)bad.push(UI.statut(i.badges[0],'info'));
+ if(i.manque&&i.manque.length)bad.push(UI.statut('Infos manquantes','bad'));
+ return '<button class="bien" data-bf="ouvrir" data-id="'+e(b.id)+'"><span class="bien-ph">'+(i.photo?'<img loading="lazy" src="'+e(i.photo)+'" alt="" onerror="this.remove()">':'')+'<em>'+(b.loc?'Location':'Vente')+'</em></span>'
+  +'<span class="bien-tx"><b>'+e(b.nom)+'</b><small>'+e(prixBien(i))+'</small><small>'+e(mesure(i))+'</small>'+(bad.length?'<span class="bien-bd">'+bad.join('')+'</span>':'')+'</span></button>'}
+
+function rendreBiens(){
+ if(!D.biensInfo)D.biensInfo={};
+ var L=listeBiens();
+ if(BF.sel){var b=L.filter(function(x){return x.id===BF.sel})[0];if(b)return ficheBien(b);BF.sel=null}
+ var q=BF.q.trim().toLowerCase(),nv=L.filter(function(x){return !x.loc}).length,nl=L.length-nv;
+ var T=L.filter(function(x){return (BF.t==='tous'||(BF.t==='location')===x.loc)&&(!q||(x.nom+' '+(x.i.ref||'')+' '+(x.i.cp||'')).toLowerCase().indexOf(q)>=0)});
+ $('n').innerHTML='<b>'+L.length+'</b> bien'+(L.length>1?'s':'');
+ var h='<p class="aide">Les biens de l’agence, lus automatiquement sur le site : rien à ressaisir. Ouvre une fiche pour voir ses infos, ses posts Instagram et ses tâches.</p>'
+  +'<div class="ta-haut">'+UI.filtres([['tous','Tous',L.length],['vente','À vendre',nv],['location','À louer',nl]],BF.t,'bft')+'<input id="bfq" class="rech" type="search" placeholder="Chercher (ville, réf…)" value="'+e(BF.q)+'"></div>'
+  +(T.length?'<div class="biens">'+T.map(carteBien).join('')+'</div>':'<p class="l-vide">'+(L.length?'Aucun bien ne correspond.':'Aucun bien reçu pour l’instant : le relevé du site n’a pas encore tourné.')+'</p>')+maj();
+ $('main').innerHTML=h;
+ var s=$('bfq');if(s)s.oninput=function(){BF.q=this.value;var p=this.selectionStart;rendreBiens();var n=$('bfq');n.focus();n.setSelectionRange(p,p)}}
+
+function ficheBien(b){var i=b.i,id=b.id,lien=refLien(id,i),posts=postsDuBien(id),tl=(TA.t||[]).filter(function(t){return t.lien===lien});
+ if(!TA.t&&!TA.err)chargerTaches(true);if(!AG.e&&!AG.err)chargerAgenda(true);
+ $('n').textContent=(b.loc?'À louer':'À vendre')+(i.ref?' · réf. '+i.ref:'');
+ var h='<button class="btn gris petit" data-bf="retour">‹ Tous les biens</button>'
+  +'<section class="bloc fbien"><div class="fb-t"><div class="fb-ph">'+(i.photo?'<img src="'+e(i.photo)+'" alt="" onerror="this.remove()">':'')+'</div><div><h2>'+e(b.nom)+'</h2><p class="fb-p">'+e(prixBien(i))+'</p>'
+  +'<div class="fb-bd">'+(i.sousOffre?UI.statut('Sous offre','att'):'')+(i.badges||[]).filter(function(x){return !(i.sousOffre&&/sous/i.test(x))}).map(function(x){return UI.statut(x,'info')}).join('')+'</div>'
+  +(i.url?'<p><a class="lien" href="'+e(i.url)+'" target="_blank" rel="noopener">Voir l’annonce sur le site →</a></p>':'')+'</div></div>'
+  +'<div class="indics">'+UI.indic('Surface',i.surface?String(i.surface).replace('.',',')+' m²':'—')+UI.indic('Pièces',i.pieces||'—',{sous:i.chambres?i.chambres+' chambre'+(i.chambres>1?'s':''):''})
+  +UI.indic('Terrain',i.terrain?i.terrain+' m²':'—')+UI.indic('DPE',i.dpe||'—',{sous:i.dpe?(i.ges?'GES '+i.ges:''):(i.mentionDpe||'Non communiqué'),att:!i.dpe})+'</div>'
+  +(i.manque&&i.manque.length?'<div class="alerte">Infos manquantes dans l’annonce : '+e(i.manque.join(', '))+'. L’annonce reste en pause côté Instagram tant que c’est incomplet.</div>':'')
+  +((i.caracteristiques||[]).length?'<h4 class="fb-h">Caractéristiques</h4><div class="puces">'+i.caracteristiques.map(function(c){return '<span>'+e(c)+'</span>'}).join('')+'</div>':'')
+  +(i.description?'<h4 class="fb-h">Description</h4><p class="fb-d">'+e(i.description)+(i.description.length>=1200?'…':'')+'</p>':'')
+  +(i.taxeFonciere?'<p class="fb-m">Taxe foncière : '+eur(i.taxeFonciere)+(i.charges?' · Charges : '+eur(i.charges):'')+'</p>':'')+'</section>';
+ h+=UI.bloc('Posts Instagram',UI.liste(posts.slice(0,8).map(function(p){var s=p.statut,c=s==='publié'?'ok':s==='en retard'?'bad':s==='retiré'||s==='non publié'?'neutre':'info';
+   return UI.ligne({titre:p.libelle||p.titre,sous:jourCourt(p.date)+(p.genre==='bien'?'':''),droite:UI.statut(LIB[s]||s,c),ongl:aValiderP(p)?'valider':(s==='publié'||s==='simulation'?'historique':'planning')})}),'Aucun post pour ce bien.'),{lien:['Visuels','dossiers']});
+ var ev=(AG.e||[]).filter(function(o){return o.lien===lien&&o.statut!=='annule'}).sort(function(p,q){return p.debut<q.debut?-1:1});
+ h+=UI.bloc('Rendez-vous et visites',(AG.e?UI.liste(ev.map(function(o){return UI.ligne({titre:o.titre,sous:jourCourt(o.debut.slice(0,10))+' · '+heureEvt(o),droite:UI.statut(TYP[o.type]||o.type,TYC[o.type]),ongl:'agenda'})}),'Aucun rendez-vous pour ce bien.'):'<p class="l-vide">Chargement…</p>')+'<p>'+UI.bouton('+ Rendez-vous pour ce bien',{petit:1,attr:'data-bf="rdv" data-id="'+e(id)+'"'})+'</p>');
+ h+=UI.bloc('Tâches liées',(TA.t?UI.liste(tl.map(function(t){return UI.ligne({titre:t.titre,sous:[nomMembre(t.responsable),t.echeance?jourCourt(t.echeance):''].filter(Boolean).join(' · '),droite:UI.statut(STAT[t.statut]||t.statut,t.statut==='terminee'?'ok':enRetard(t)?'bad':'neutre'),ongl:'taches'})}),'Aucune tâche pour ce bien.'):'<p class="l-vide">Chargement…</p>')
+  +'<p>'+UI.bouton('+ Tâche pour ce bien',{petit:1,attr:'data-bf="tache" data-id="'+e(id)+'"'})+'</p>');
+ $('main').innerHTML=h+maj();window.scrollTo(0,0)}
+
+document.addEventListener('click',function(ev){if(ONG!=='biens')return;
+ var f=ev.target.closest&&ev.target.closest('[data-bft]');if(f){BF.t=f.getAttribute('data-bft');rendreBiens();return}
+ var a=ev.target.closest&&ev.target.closest('[data-bf]');if(!a)return;var k=a.getAttribute('data-bf'),id=a.getAttribute('data-id');
+ if(k==='ouvrir'){BF.sel=id;rendreBiens();return}
+ if(k==='retour'){BF.sel=null;rendreBiens();return}
+ if(k==='rdv'){var j=(D.biensInfo||{})[id]||{};AG.pre={lien:refLien(id,j),titre:'Visite · '+typeBien(j)+(j.ville?' '+j.ville:'')};AG.ouv='nouveau';AG.info='';ONG='agenda';rendre();return}
+ if(k==='tache'){var i=(D.biensInfo||{})[id]||{};TA.pre={lien:refLien(id,i)};TA.ouv='nouveau';TA.info='';ONG='taches';rendre()}});
+// « Visuels » d'une fiche : ouvre le dossier de ce bien
+document.addEventListener('click',function(ev){var l=ev.target.closest&&ev.target.closest('.fbien ~ .bloc [data-ongl="dossiers"]');if(l&&BF.sel)DOS='b'+BF.sel},true);
 // ---------- onglet Mode d’emploi ----------
 function rendreMode(){$('n').textContent='Comment ça marche';
  var ic=function(d){return '<svg viewBox="0 0 24 24">'+d+'</svg>'};
@@ -957,7 +1064,7 @@ function rendreHistorique(){var pa=V.pa,re=V.re;
  barre();if(ouvert)ouvrir(ouvert,true)}
 // ---------- Tâches + Activité (Espace agence S6, 2026-12-17) ----------
 // Données = serveur seulement (tachesLire, tacheEnregistrer, tacheSupprimer, activiteLire). Toute l'équipe voit et modifie ; seul le créateur ou un admin supprime.
-var TA={t:null,eq:[],moi:null,fictif:false,f:'mes',ouv:null,err:'',info:'',occupe:false,annul:null,le:0};
+var TA={pre:null,t:null,eq:[],moi:null,fictif:false,f:'mes',ouv:null,err:'',info:'',occupe:false,annul:null,le:0};
 var AC={l:null,err:'',fictif:false,f:'tous',le:0};
 var PRIO={basse:'Basse',normale:'Normale',haute:'Haute'},STAT={a_faire:'À faire',en_cours:'En cours',terminee:'Terminée'},REC={'':'Ne se répète pas',quotidienne:'Chaque jour',hebdomadaire:'Chaque semaine',mensuelle:'Chaque mois'};
 function nomMembre(m){if(!m)return 'Personne';var n=String(m).split('@')[0].replace(/[._-]+/g,' ');return n.charAt(0).toUpperCase()+n.slice(1)}
@@ -977,7 +1084,7 @@ function bandeauEssai(f){return f?'<div class="alerte essai">Données d’essai 
 function chargerTaches(silencieux){
  return api({action:'tachesLire'}).then(function(j){TA.t=j.taches||[];TA.eq=j.equipe||[];TA.moi=j.moi||null;TA.fictif=!!j.fictif;TA.err='';TA.le=Date.now()})
   .catch(function(x){var m=erreurServeur(x);if(!silencieux||!TA.t)TA.err=m||'Chargement impossible'})
-  .then(function(){if(ONG==='taches'&&!TA.ouv)rendreTaches()})}
+  .then(function(){if(ONG==='taches'&&!TA.ouv)rendreTaches();else if(ONG==='biens'&&BF.sel)rendreBiens()})}
 
 function rendreTaches(){
  if(!TA.t&&!TA.err){$('n').textContent='…';$('main').innerHTML='<p class="vide">Chargement des tâches…</p>';chargerTaches();return}
@@ -1008,7 +1115,7 @@ function ligneTache(t){
   +'<button class="l-txt ta-tx" data-ta="ouvrir" data-id="'+e(t.id)+'"><b>'+e(t.titre)+'</b><small>'+e(sous.join(' · '))+'</small></button>'+d.join('')+'</div>'}
 
 function formTache(t){
- var n=!t,v=t||{statut:'a_faire',priorite:'normale',responsable:TA.moi?TA.moi.email:'',recurrence:'',echeance:'',description:'',lien:'',titre:''};
+ var n=!t,v=t||{statut:'a_faire',priorite:'normale',responsable:TA.moi?TA.moi.email:'',recurrence:'',echeance:'',description:'',lien:(TA.pre&&TA.pre.lien)||'',titre:''};
  function sel(id,opts,val){return '<select id="'+id+'">'+opts.map(function(o){return '<option value="'+e(o[0])+'"'+(o[0]===val?' selected':'')+'>'+e(o[1])+'</option>'}).join('')+'</select>'}
  var eq=TA.eq.slice();if(v.responsable&&eq.indexOf(v.responsable)<0)eq.push(v.responsable);
  var h='<section class="bloc ta-form"><div class="bloc-t"><h3>'+(n?'Nouvelle tâche':'Modifier la tâche')+'</h3></div>'
@@ -1037,7 +1144,7 @@ function enregistrerForm(){
  if($('tf-rec').value&&!$('tf-ech').value){err.textContent='Une tâche répétée a besoin d’une échéance.';return}
  var b=$('tf-ok');b.disabled=true;b.textContent='Enregistrement…';
  envoyerTache(cur?{action:'tacheEnregistrer',tache:q,vu:cur.majLe}:{action:'tacheEnregistrer',tache:q,nouveau:true},function(j){
-  majLocale(j.tache);if(j.suivante)majLocale(j.suivante);TA.ouv=null;TA.info=j.conflit?texteConflit(j.conflit):j.suivante?'Terminée. La prochaine est créée pour le '+jourCourt(j.suivante.echeance)+'.':'';rendreTaches()})
+  majLocale(j.tache);if(j.suivante)majLocale(j.suivante);TA.ouv=null;TA.pre=null;TA.info=j.conflit?texteConflit(j.conflit):j.suivante?'Terminée. La prochaine est créée pour le '+jourCourt(j.suivante.echeance)+'.':'';rendreTaches()})
   .catch(function(x){var m=erreurServeur(x);b.disabled=false;b.textContent=cur?'Enregistrer':'Créer la tâche';err.textContent=m||''})}
 function changerStatut(id,statut){var t=tacheParId(id);if(!t)return;
  envoyerTache({action:'tacheEnregistrer',tache:{id:id,statut:statut},vu:t.majLe},function(j){majLocale(j.tache);if(j.suivante)majLocale(j.suivante);
@@ -1056,7 +1163,7 @@ document.addEventListener('click',function(ev){
  var k=a.getAttribute('data-ta'),id=a.getAttribute('data-id');
  if(k==='nouveau'){TA.ouv='nouveau';TA.info='';rendreTaches();var x=$('tf-titre');if(x)x.focus();return}
  if(k==='ouvrir'){TA.ouv=id;TA.info='';rendreTaches();var z=$('tf-titre');if(z)z.scrollIntoView({block:'center'});return}
- if(k==='fermer'){TA.ouv=null;rendreTaches();return}
+ if(k==='fermer'){TA.ouv=null;TA.pre=null;rendreTaches();return}
  if(k==='enreg')return enregistrerForm();
  if(k==='fait')return changerStatut(id,'terminee');
  if(k==='rouvrir')return changerStatut(id,'a_faire');
@@ -1085,7 +1192,7 @@ function rendreActivite(){
  var jour='',lignes=[];
  L.forEach(function(a){var d=String(a.le||'').slice(0,10);if(d!==jour){if(lignes.length)h+=UI.bloc(jourLong(jour),UI.liste(lignes));lignes=[];jour=d}
   var heure=a.le?new Date(a.le).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'';
-  lignes.push(UI.ligne({titre:a.quoi,sous:nomMembre(a.qui)+' · '+heure,ongl:/^tache:/.test(a.lien||'')?'taches':''}))});
+  lignes.push(UI.ligne({titre:a.quoi,sous:nomMembre(a.qui)+' · '+heure,ongl:/^tache:/.test(a.lien||'')?'taches':/^evenement:/.test(a.lien||'')?'agenda':''}))});
  if(lignes.length)h+=UI.bloc(jourLong(jour),UI.liste(lignes));
  if(!L.length)h+=UI.liste([],'Aucune action pour ce filtre.');
  $('main').innerHTML=h+maj()}
@@ -1093,6 +1200,122 @@ function jourLong(d){if(!d)return '';var x=new Date(d+'T12:00:00');return x.toLo
 document.addEventListener('click',function(ev){if(ONG!=='activite')return;
  var f=ev.target.closest&&ev.target.closest('[data-acf]');if(f){AC.f=f.getAttribute('data-acf');rendreActivite();return}
  var a=ev.target.closest&&ev.target.closest('[data-ac]');if(a){chargerActivite()}});
+// ---------- Agenda (Espace agence S8, 2026-12-17) ----------
+// Visites, estimations, rendez-vous, échéances. Données = serveur (evenementsLire, evenementEnregistrer, evenementSupprimer, agendaLien).
+// Dates en heure de Paris sans fuseau : « 2026-12-18T14:30 », ou « 2026-12-18 » pour une journée entière.
+var AG={e:null,eq:[],moi:null,fictif:false,sem:null,f:'tous',ouv:null,pre:null,err:'',info:'',occupe:false,annul:null,le:0,sync:null};
+var TYP={visite:'Visite',estimation:'Estimation',rdv:'Rendez-vous',echeance:'Échéance'},TYC={visite:'info',estimation:'att',rdv:'neutre',echeance:'bad'};
+var SEV={prevu:'Prévu',confirme:'Confirmé',realise:'Réalisé',annule:'Annulé',non_honore:'Non honoré'},SEC={prevu:'neutre',confirme:'ok',realise:'ok',annule:'neutre',non_honore:'bad'};
+function lundi(d){var x=new Date(d+'T12:00:00Z'),w=(x.getUTCDay()+6)%7;return plus(d,-w)}
+function heureEvt(o){return o.debut.length>10?o.debut.slice(11,16).replace(':',' h '):'Journée'}
+function evtParId(id){return (AG.e||[]).filter(function(x){return x.id===id})[0]}
+function chargerAgenda(silencieux){
+ return api({action:'evenementsLire'}).then(function(j){AG.e=j.evenements||[];AG.eq=j.equipe||[];AG.moi=j.moi||null;AG.fictif=!!j.fictif;AG.err='';AG.le=Date.now()})
+  .catch(function(x){var m=erreurServeur(x);if(!silencieux||!AG.e)AG.err=m||'Chargement impossible'})
+  .then(function(){if(ONG==='agenda'&&!AG.ouv)rendreAgenda();else if(ONG==='biens'&&BF.sel)rendreBiens()})}
+function evtMajLocale(o){var i=(AG.e||[]).map(function(x){return x.id}).indexOf(o.id);if(i<0)AG.e.push(o);else AG.e[i]=o}
+function envoyerAg(corps,ok){if(AG.occupe)return Promise.resolve();AG.occupe=true;AG.err='';
+ return api(corps).then(function(j){AG.occupe=false;return ok(j)}).catch(function(x){AG.occupe=false;throw x})}
+
+function rendreAgenda(){
+ if(!AG.sem)AG.sem=lundi(D.aujourdhui);
+ if(!AG.e&&!AG.err){$('n').textContent='…';$('main').innerHTML='<p class="vide">Chargement de l’agenda…</p>';chargerAgenda();return}
+ if(!AG.e){$('n').textContent='';$('main').innerHTML='<div class="alerte">Agenda indisponible : '+e(AG.err)+'</div><p>'+UI.bouton('Réessayer',{id:'ag-retry'})+'</p>';$('ag-retry').onclick=function(){AG.err='';rendreAgenda()};return}
+ var moi=AG.moi?AG.moi.email:'',fin=plus(AG.sem,6),a=D.aujourdhui;
+ var tous=AG.e.filter(function(o){return o.statut!=='annule'||AG.f==='annules'}),
+  vis=AG.e.filter(function(o){var j=o.debut.slice(0,10);return j>=AG.sem&&j<=fin&&(AG.f==='tous'?o.statut!=='annule':AG.f==='mes'?o.qui===moi&&o.statut!=='annule':AG.f==='annules'?o.statut==='annule':o.type===AG.f&&o.statut!=='annule')});
+ var aVenir=AG.e.filter(function(o){return o.debut.slice(0,10)>=a&&o.statut!=='annule'}).length;
+ $('n').innerHTML='<b>'+aVenir+'</b> à venir';
+ var h=bandeauEssai(AG.fictif);
+ if(AG.info)h+='<div class="alerte info">'+e(AG.info)+'</div>';
+ if(AG.err)h+='<div class="alerte">'+e(AG.err)+'</div>';
+ if(AG.annul)h+='<div class="alerte info">Rendez-vous supprimé. '+UI.bouton('Annuler la suppression',{petit:1,v:'gris',attr:'data-ag="retablir"'})+'</div>';
+ var x=jd(AG.sem),y=jd(fin);
+ h+='<div class="ta-haut ag-nav"><span class="ta-act">'+UI.bouton('‹',{petit:1,v:'gris',attr:'data-ag="prec" aria-label="Semaine précédente"'})+UI.bouton('Aujourd’hui',{petit:1,v:'gris',attr:'data-ag="auj"'})+UI.bouton('›',{petit:1,v:'gris',attr:'data-ag="suiv" aria-label="Semaine suivante"'})+'</span>'
+  +'<b class="ag-sem">'+(x.m===y.m?x.n+' au '+y.n+' '+y.m:x.n+' '+x.m+' au '+y.n+' '+y.m)+'</b><span class="ta-act">'+UI.bouton('Actualiser',{petit:1,v:'gris',attr:'data-ag="maj"'})+UI.bouton('+ Rendez-vous',{petit:1,attr:'data-ag="nouveau"'})+'</span></div>';
+ h+=UI.filtres([['tous','Tous'],['mes','Les miens'],['visite','Visites'],['estimation','Estimations'],['rdv','Rendez-vous'],['echeance','Échéances'],['annules','Annulés']],AG.f,'agf');
+ if(AG.ouv)h+=formEvt(AG.ouv==='nouveau'?null:evtParId(AG.ouv));
+ var jours='';
+ for(var i=0;i<7;i++){var d=plus(AG.sem,i),L=vis.filter(function(o){return o.debut.slice(0,10)===d}).sort(function(p,q){return p.debut<q.debut?-1:1}),dj=jd(d);
+  var tt=dj.j+' '+dj.n+' '+dj.m+(d===a?' · aujourd’hui':'');
+  jours+=UI.bloc(tt,UI.liste(L.map(ligneEvt),'Rien de prévu.'),{cl:d===a?'ag-auj':(L.length?'':'ag-vide')})}
+ h+=jours;
+ h+=blocSyncAgenda()+maj();
+ $('main').innerHTML=h}
+
+function ligneEvt(o){var sous=[heureEvt(o)+(o.fin&&o.fin.length>10&&o.fin.slice(0,10)===o.debut.slice(0,10)?' → '+o.fin.slice(11,16).replace(':',' h '):''),o.qui?nomMembre(o.qui):'',o.lieu,o.lien?o.lien.replace(':',' '):''].filter(Boolean).join(' · ');
+ return '<button class="item ag-it'+(o.statut==='non_honore'?' n-bad':o.statut==='confirme'?' n-ok':'')+'" data-ag="ouvrir" data-id="'+e(o.id)+'"><span class="l-txt"><b>'+e(o.titre)+'</b><small>'+e(sous)+'</small></span>'
+  +UI.statut(TYP[o.type]||o.type,TYC[o.type])+(o.statut!=='prevu'?UI.statut(SEV[o.statut]||o.statut,SEC[o.statut]):'')+'</button>'}
+
+function formEvt(o){var n=!o,v=o||{type:'rdv',statut:'prevu',qui:AG.moi?AG.moi.email:'',debut:(AG.pre&&AG.pre.debut)||D.aujourdhui+'T10:00',fin:'',lieu:'',note:'',lien:(AG.pre&&AG.pre.lien)||'',titre:(AG.pre&&AG.pre.titre)||''};
+ var jour=v.debut.length===10;
+ function sel(id,opts,val){return '<select id="'+id+'">'+opts.map(function(p){return '<option value="'+e(p[0])+'"'+(p[0]===val?' selected':'')+'>'+e(p[1])+'</option>'}).join('')+'</select>'}
+ var eq=AG.eq.slice();if(v.qui&&eq.indexOf(v.qui)<0)eq.push(v.qui);
+ var typ=Object.keys(TYP).map(function(k){return [k,TYP[k]]}),st=Object.keys(SEV).map(function(k){return [k,SEV[k]]});
+ return '<section class="bloc ta-form"><div class="bloc-t"><h3>'+(n?'Nouveau rendez-vous':'Modifier le rendez-vous')+'</h3></div>'
+  +'<label class="ta-l">Titre<input id="ev-titre" type="text" maxlength="150" value="'+e(v.titre)+'" placeholder="Ex. : visite M. Dupont, rue Jean Jaurès"></label>'
+  +'<div class="ta-grille"><label class="ta-l">Type'+sel('ev-type',typ,v.type)+'</label><label class="ta-l">Statut'+sel('ev-stat',st,v.statut)+'</label>'
+  +'<label class="ta-l">Avec / pour'+sel('ev-qui',[['','Personne']].concat(eq.map(function(m){return [m,nomMembre(m)]})),v.qui)+'</label></div>'
+  +'<label class="ta-l ag-ck"><input type="checkbox" id="ev-jour"'+(jour?' checked':'')+'> Journée entière</label>'
+  +'<div class="ta-grille"><label class="ta-l">Début<input id="ev-debut" type="'+(jour?'date':'datetime-local')+'" value="'+e(v.debut)+'"></label>'
+  +'<label class="ta-l">Fin (facultatif)<input id="ev-fin" type="'+(jour?'date':'datetime-local')+'" value="'+e(v.fin)+'"></label>'
+  +'<label class="ta-l">Lieu<input id="ev-lieu" type="text" maxlength="150" value="'+e(v.lieu)+'"></label>'
+  +'<label class="ta-l">Lien (bien:réf ou dossier:nom)<input id="ev-lien" type="text" maxlength="70" value="'+e(v.lien)+'" placeholder="bien:12345"></label></div>'
+  +'<label class="ta-l">Notes<textarea id="ev-note" maxlength="1000">'+e(v.note)+'</textarea></label>'
+  +(n?'':'<p class="ta-meta">Créé par '+e(nomMembre(v.creePar))+' · dernière modification par '+e(nomMembre(v.majPar))+'</p>')
+  +'<p class="ta-err" id="ev-err"></p><div class="ta-bt">'+UI.bouton(n?'Créer':'Enregistrer',{id:'ev-ok',attr:'data-ag="enreg"'})+UI.bouton('Annuler',{v:'gris',attr:'data-ag="fermer"'})
+  +(!n&&AG.moi&&(AG.moi.role==='admin'||AG.moi.email===v.creePar)?'<span class="ta-sp"></span>'+UI.bouton('Supprimer',{v:'rouge',attr:'data-ag="suppr" data-id="'+e(v.id)+'"'}):'')+'</div></section>'}
+
+var EV_CHAMPS=[['titre','ev-titre'],['type','ev-type'],['statut','ev-stat'],['qui','ev-qui'],['debut','ev-debut'],['fin','ev-fin'],['lieu','ev-lieu'],['lien','ev-lien'],['note','ev-note']];
+function valEvt(id){var v=$(id).value;return v}
+function enregistrerEvt(){
+ var id=AG.ouv==='nouveau'?nouvelId():AG.ouv,cur=evtParId(id),q={id:id},err=$('ev-err'),jour=$('ev-jour').checked;
+ EV_CHAMPS.forEach(function(c){var v=valEvt(c[1]);if(jour&&(c[0]==='debut'||c[0]==='fin'))v=v.slice(0,10);if(!cur||v!==(cur[c[0]]||''))q[c[0]]=v});
+ if(!$('ev-titre').value.trim()){err.textContent='Donne un titre au rendez-vous.';return}
+ if(!valEvt('ev-debut')){err.textContent='Indique la date de début.';return}
+ var fin=q.fin!==undefined?q.fin:cur&&cur.fin,deb=q.debut!==undefined?q.debut:cur&&cur.debut;if(fin&&fin<deb){err.textContent='La fin est avant le début.';return}
+ var b=$('ev-ok');b.disabled=true;b.textContent='Enregistrement…';
+ envoyerAg(cur?{action:'evenementEnregistrer',evenement:q,vu:cur.majLe}:{action:'evenementEnregistrer',evenement:q,nouveau:true},function(j){
+  evtMajLocale(j.evenement);AG.ouv=null;AG.pre=null;AG.info=j.conflit?texteConflit(j.conflit).replace('cette tâche','ce rendez-vous'):'';
+  var dj=j.evenement.debut.slice(0,10);AG.sem=lundi(dj);rendreAgenda()})
+  .catch(function(x){var m=erreurServeur(x);b.disabled=false;b.textContent=cur?'Enregistrer':'Créer';err.textContent=m||''})}
+function supprimerEvt(id){var o=evtParId(id);if(!o)return;
+ UI.confirmer('Supprimer « '+o.titre+' » ?',{oui:'Supprimer',danger:true,detail:'Tu pourras annuler tout de suite après, et un administrateur pendant 30 jours.'}).then(function(ok){if(!ok)return;
+  envoyerAg({action:'evenementSupprimer',id:id},function(){AG.e=AG.e.filter(function(x){return x.id!==id});AG.ouv=null;AG.annul=id;AG.info='';rendreAgenda()}).catch(function(x){AG.err=erreurServeur(x);rendreAgenda()})})}
+function retablirEvt(){var id=AG.annul;if(!id)return;
+ envoyerAg({action:'evenementSupprimer',id:id,annuler:true},function(j){evtMajLocale(j.evenement);AG.annul=null;AG.info='Rendez-vous rétabli.';rendreAgenda()}).catch(function(x){AG.err=erreurServeur(x);rendreAgenda()})}
+
+// abonnement Apple Calendrier / Google Agenda (lecture seule, administrateur)
+function blocSyncAgenda(){
+ if(!AG.moi||AG.moi.role!=='admin')return '';
+ var c=AG.sync;
+ var corps='<p class="aide" style="margin:6px 0 10px">Affiche l’agenda de l’agence dans ton calendrier (iPhone, Mac, Google Agenda). C’est à sens unique : ce que tu crées ici apparaît dans ton calendrier, pas l’inverse. L’adresse est secrète : ne la partage qu’avec l’équipe.</p>';
+ if(!c)corps+=UI.bouton('Afficher l’adresse d’abonnement',{petit:1,v:'gris',attr:'data-ag="sync"'});
+ else{var u=D.api+(D.api.indexOf('?')<0?'?':'&')+'agenda='+c;
+  corps+='<label class="ta-l">Adresse à ajouter (iPhone : Réglages › Calendrier › Comptes › Ajouter un compte › Autre › Ajouter un calendrier avec abonnement)<input type="text" readonly value="'+e(u)+'" onclick="this.select()"></label>'
+   +'<p class="ta-meta">À vérifier sur ton iPhone avant de s’y fier : la première actualisation peut prendre quelques minutes, ensuite Apple relit l’adresse environ toutes les heures.</p>'}
+ return UI.bloc('Synchroniser avec ton calendrier',corps)}
+
+document.addEventListener('click',function(ev){
+ var f=ev.target.closest&&ev.target.closest('[data-agf]');if(f&&ONG==='agenda'){AG.f=f.getAttribute('data-agf');rendreAgenda();return}
+ var a=ev.target.closest&&ev.target.closest('[data-ag]');if(!a||ONG!=='agenda')return;
+ var k=a.getAttribute('data-ag'),id=a.getAttribute('data-id');
+ if(k==='prec'){AG.sem=plus(AG.sem,-7);rendreAgenda();return}
+ if(k==='suiv'){AG.sem=plus(AG.sem,7);rendreAgenda();return}
+ if(k==='auj'){AG.sem=lundi(D.aujourdhui);rendreAgenda();return}
+ if(k==='nouveau'){AG.ouv='nouveau';AG.info='';rendreAgenda();var t=$('ev-titre');if(t)t.focus();return}
+ if(k==='ouvrir'){AG.ouv=id;AG.info='';rendreAgenda();var z=$('ev-titre');if(z)z.scrollIntoView({block:'center'});return}
+ if(k==='fermer'){AG.ouv=null;AG.pre=null;rendreAgenda();return}
+ if(k==='enreg')return enregistrerEvt();
+ if(k==='suppr')return supprimerEvt(id);
+ if(k==='retablir')return retablirEvt();
+ if(k==='maj'){AG.info='';chargerAgenda();return}
+ if(k==='sync'){api({action:'agendaLien'}).then(function(j){AG.sync=j.jeton;rendreAgenda()}).catch(function(x){AG.err=erreurServeur(x);rendreAgenda()})}});
+// journée entière : bascule date / date et heure sans perdre la saisie
+document.addEventListener('change',function(ev){if(ev.target.id!=='ev-jour')return;var j=ev.target.checked;
+ ['ev-debut','ev-fin'].forEach(function(i){var c=$(i),v=c.value;c.type=j?'date':'datetime-local';c.value=j?v.slice(0,10):(v?(v.length===10?v+'T10:00':v):'')})});
+setInterval(function(){if(ONG==='agenda'&&!AG.ouv&&!AG.occupe&&!document.hidden)chargerAgenda(true)},30000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&ONG==='agenda'&&!AG.ouv)chargerAgenda(true)});
 // ---------- vue calendrier du mois (2026-12-10) : jours vides, rythme bien / générique ----------
 var MENUC=false,MENUAN='';
 function menuMois(y){var N=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],an=MENUAN||String(y),h='<div class="mmenu"><div class="man"><button data-an="-1" aria-label="Année précédente">‹</button><b>'+an+'</b><button data-an="1" aria-label="Année suivante">›</button></div><div class="mg">';
