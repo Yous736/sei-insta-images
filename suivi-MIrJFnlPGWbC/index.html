@@ -251,6 +251,145 @@ header .n{background:none;padding:0;font-size:14px;font-weight:500;color:var(--g
  .pts i.pub{background:#17803d}.pts i.ret{background:#b3261e}.pts i.gr{background:#9aa0ae}
 }
 @media(max-width:379px){.top .pf span:first-child{display:none}}
+/* menu par rubriques (S3) : titres de rubrique et modules à venir ; le menu défile s'il est plus haut que l'écran */
+.grp,.tab.bientot{display:none}
+@media(min-width:0px){
+ .tabs{overflow-y:auto;overscroll-behavior:contain}
+ .grp{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9ea3b0;padding:10px 14px 2px;white-space:nowrap}
+ .tab.bientot{display:flex;cursor:default;opacity:.5;font-size:13px;padding:3px 14px;color:#fff;align-items:center;gap:0;line-height:1.2;white-space:nowrap}.tab.bientot:hover{background:none}
+ .tab.bientot .pt{width:5px;height:5px;border-radius:50%;background:currentColor;margin:0 15px 0 7.5px;flex:none}.tab.bientot em{display:none}
+}
+@media(min-width:900px){.tabs .lg{padding-bottom:12px}.tabs .lg img{height:58px}.tabs .tab{padding-top:8px;padding-bottom:8px}.tabs .tab.bientot{padding-top:3px;padding-bottom:3px}}
+/* Espace agence S4 (2026-12-17) : les 3 blocs <style> « essai » ajoutés au fil des sessions, fusionnés ici.
+   Chargé juste après base.css (même ordre de cascade qu'avant). Doublons regroupés, !important retirés :
+   la valeur gardée est celle qui gagnait avant, par l'ordre ou par une spécificité plus forte. */
+
+/* aperçu d'un post (panneau) : image plus grande, le reste plus compact */
+.panneau{padding:8px 10px calc(18px + env(safe-area-inset-bottom))}
+.panneau h2{font-size:16px;margin:10px 0 2px}.panneau .q{font-size:12.5px;margin:0 0 8px}
+.panneau .leg{font-size:12.5px;line-height:1.35;padding:9px}.panneau details{margin:6px 0}.panneau summary{font-size:13px}
+.panneau .lab{font-size:13px;margin:10px 0 2px}.panneau .sous{font-size:11.5px}.panneau .ver{font-size:12px;padding:8px 10px;margin:8px 0}
+.panneau .btn{padding:10px 14px;font-size:14px;border-radius:12px}.panneau .actions{margin:8px 0}
+.cadre{background:transparent;border-radius:0;box-shadow:none}.cadre img,.cadre video{border-radius:0}
+
+/* état du système et accueil */
+.pubsw{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-radius:16px;padding:16px 18px;margin:10px 0 14px;box-shadow:0 1px 3px #0001;border-left:6px solid #9aa3b8}.pubsw.on{border-left-color:#16a34a}.pubsw b{font-size:16px}.pubsw p{margin:4px 0 0;font-size:13px;color:#5b6377}
+.acc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 14px}
+.tuile{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 3px #0001;cursor:default}.tuile[data-ongl]{cursor:pointer}.tuile.att{outline:2px solid #f59e0b}.tuile small{display:block;color:#6b7280;font-size:12px}.tuile b{font-size:20px}.tuile em{display:block;font-style:normal;color:#f59e0b;font-weight:700;font-size:13px;margin-top:4px}
+.al-attention{background:#fff7e6;color:#8a5a00}.al-urgent{background:#ffe9e7;color:#b3261e}.al-info,.al-ok{background:#eef6ff;color:#1d4e89}
+.etat{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;margin-bottom:10px}.etat td{padding:10px 14px;border-bottom:1px solid #eee;font-size:14px}.etat td:first-child{color:#6b7280;width:45%}
+.env{background:#fff;border-radius:12px;padding:10px 14px;margin:6px 0;font-size:14px}.env span{display:block;font-size:13px;margin-top:2px}.env-ok{color:#1a7f37}.env-att{color:#8a5a00}.env-bad{color:#b3261e}
+#envois-zone{max-width:560px;margin:0 auto;padding:0 16px 40px}
+
+/* inspis */
+.bloc-insp{background:#fff;border-radius:16px;padding:14px;margin:8px 0 16px;display:flex;flex-direction:column;gap:10px}.bloc-insp h3{margin:0}
+.bloc-insp input[type=url],.bloc-insp textarea{font:inherit;font-size:16px;padding:12px;border:1px solid #d9dbe2;border-radius:12px;width:100%;box-sizing:border-box}.bloc-insp textarea{min-height:70px}
+.i-cap{border:1.5px dashed #c5c9d3;border-radius:14px;padding:12px;text-align:center;font-weight:700;cursor:pointer}
+#i-msg{margin:0;font-weight:600}#i-msg.ok{color:#14532d}#i-msg.ko{color:#b3261e}
+
+/* mode d'emploi et cartes d'état */
+.mode{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:10px 0 18px}
+.mc{position:relative;background:#fff;border:1px solid #e7e8ee;border-radius:20px;padding:18px;box-shadow:0 1px 2px #0000000a,0 10px 28px #00000008}
+.mc .mi{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:#eef1fb;margin-bottom:12px}.mc .mi svg{width:22px;height:22px;fill:none;stroke:#273D9A;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mc small{position:absolute;top:16px;right:18px;color:#8a8f9c;font-size:12px;font-weight:700}.mc b{display:block;font-size:16px;letter-spacing:-.01em;margin-bottom:6px}.mc p{margin:0;color:#4b5160;font-size:13.5px;line-height:1.5}
+.mc.bleu{background:#273D9A;border-color:#273D9A}.mc.bleu small{position:static;display:block;color:#D8ED19;margin-bottom:8px;font-size:12px}.mc.bleu b{color:#fff}.mc.bleu p{color:#dfe5ff}
+.glob{display:flex;flex-direction:column;gap:2px;border-radius:20px;padding:16px 18px;margin:6px 0 12px;color:#fff}.glob b{font-size:18px}.glob span{font-size:13.5px;opacity:.9}.glob.vert{background:#1f9d55}.glob.orange{background:#d9822b}.glob.rouge{background:#b3261e}
+.etat2 .mc small{position:static;display:block;margin:0 0 4px;font-size:12.5px;color:#6b7280}.etat2 .mc b.gros{font-size:22px;letter-spacing:-.02em;margin-bottom:4px}.etat2 .mc{padding-right:34px}
+.etat2 .pt{position:absolute;top:18px;right:18px;width:11px;height:11px;border-radius:50%;background:#9aa0ad}.etat2 .st-ok .pt{background:#1f9d55}.etat2 .st-att .pt{background:#f59e0b}.etat2 .st-bad .pt{background:#b3261e}
+.cw{display:flex;flex-direction:column;gap:6px}.sel.sup{color:#b3261e;font-weight:700}
+
+/* visuels des biens (dossiers) et aperçu plein écran */
+.rech{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #d9dbe2;border-radius:14px;margin:0 0 8px;box-sizing:border-box}
+.dossiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.dos{background:#fff;border:1px solid #e7e8ee;border-radius:18px;padding:0;text-align:left;display:flex;flex-direction:column;gap:0;overflow:hidden;box-shadow:0 1px 2px #0000000a}
+.dos .couv{display:block;aspect-ratio:4/5;background:#eef0f5;width:100%}.dos .couv img{width:100%;height:100%;object-fit:cover;display:block}
+.dos b{padding:12px 14px 0;font-size:14.5px;line-height:1.25}.dos .px{font-weight:800;color:#273D9A;font-size:15px;padding:3px 14px 0}.dos small{padding:3px 14px 14px;color:#6b7280;font-size:12.5px}
+.fich{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px}
+.fi{background:#fff;border:1px solid #e7e8ee;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;padding:0;text-align:left;font:inherit;cursor:zoom-in}
+.fi img,.fi video{width:100%;aspect-ratio:4/5;object-fit:cover;background:#eef0f5}.fi span{font-size:12.5px;font-weight:700;padding:8px 10px 0}.fi small{font-size:11.5px;color:#6b7280;padding:0 10px 9px}
+.lb{display:none}.lb.on{display:flex;position:fixed;inset:0;z-index:60;background:rgba(10,14,35,.92);flex-direction:column}
+.lbh{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 10px;color:#fff;font-weight:700;font-size:14px}.lbh span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbh .btn{padding:9px 14px;font-size:14px;text-decoration:none;border-radius:12px;background:var(--lime);color:#14171f;font-weight:800}.lbh .btn.gris{background:rgba(255,255,255,.18);color:#fff}
+.lbc{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px calc(14px + env(safe-area-inset-bottom))}.lbc img,.lbc video{max-width:100%;max-height:100%;min-width:0;object-fit:contain;border-radius:12px}
+.lbn{flex:none;width:40px;height:56px;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;font-size:28px}
+.couv{position:relative}
+.ddate{position:absolute;top:7px;left:7px;z-index:2;background:#fff;border-radius:10px;padding:3px 7px;text-align:center;line-height:1.05;box-shadow:0 2px 8px #0003}
+.ddate small{display:block;font-size:9px;font-weight:700;color:#6b7280;text-transform:uppercase}.ddate b{display:block;font-size:15px;padding:0;color:#14171f}
+.dos .ddate small{font-size:9px;padding:0;margin:0;line-height:1.1}.dos .ddate b{font-size:15px;padding:0;margin:0;line-height:1.1}
+.filtres.fw{flex-wrap:wrap;overflow:visible;margin:0 0 18px}
+@media(max-width:520px){
+ .dossiers{grid-template-columns:repeat(4,1fr);gap:6px}.fich{grid-template-columns:repeat(3,1fr)}
+ .dos{border-radius:12px}.dos b{font-size:10.5px;padding:6px 6px 0;line-height:1.2}.dos .px{font-size:10px;padding:2px 6px 0}.dos small{font-size:9.5px;padding:2px 6px 8px}
+ .ddate{top:4px;left:4px;padding:2px 4px;border-radius:7px}.ddate small{font-size:7px}.ddate b{font-size:11px}
+ .dos .ddate small{font-size:9.5px}.dos .ddate b{font-size:11px}
+}
+
+/* choix du mois du calendrier */
+.moisb{cursor:pointer;user-select:none}.moisb i{font-style:normal;font-size:12px;color:var(--gris)}
+.mmenu{background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:12px;margin:0 0 12px;box-shadow:0 10px 30px #0000001a;max-width:420px}
+.man{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.man b{font-size:16px}.man button{width:34px;height:34px;border-radius:50%;background:var(--fond);font-size:18px}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mg button{padding:11px 0;border-radius:12px;background:var(--fond);font-weight:650;font-size:14px;color:var(--ink)}.mg button.on{background:var(--navy);color:#fff}.mg button.auj{box-shadow:inset 0 0 0 2px var(--lime)}
+
+/* à valider, pastille du menu, onglet photos */
+.st.aval{background:#f59e0b;color:#fff}
+.pastille{margin-left:6px;background:#f59e0b;color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:1px 7px;line-height:1.5}
+body.sur-photos .barre{display:none}
+#photos-vue{max-width:620px;margin:0 auto;padding:6px 4px 20px}
+/* Espace agence S4 (2026-12-17) : composants communs (js/01b-composants.js) et tableau de bord de l'Accueil.
+   Charte : bleu nuit #16224F, bleu #273D9A, lime #D8ED19, fonds blancs, cartes arrondies, ombres légères ; couleurs fonctionnelles seulement pour les statuts. */
+.btn.petit{padding:9px 14px;font-size:14px;border-radius:12px}
+.lien{flex:none;white-space:nowrap;background:none;color:var(--navy);font-weight:700;font-size:13px;letter-spacing:0;text-transform:none;padding:4px 0}
+/* statuts */
+.statut{display:inline-flex;align-items:center;flex:none;border-radius:99px;font-size:11.5px;font-weight:700;padding:3px 9px;white-space:nowrap;background:#eef0f5;color:#4b5160}
+.statut.s-ok{background:#e6f4ea;color:#1a7f37}.statut.s-att{background:#fff3dc;color:#8a5a00}.statut.s-bad{background:#ffe9e7;color:#b3261e}.statut.s-info{background:#eaf0ff;color:#273D9A}
+/* confirmation */
+.conf p small{display:block;margin-top:6px;font-size:14px;font-weight:500;color:var(--gris)}
+.conf .actions{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:0;background:none;max-width:none;border-radius:0}.conf .actions .btn{flex:1;justify-content:center}
+/* blocs, listes, indicateurs */
+.bloc{background:#fff;border:1px solid #e7e8ee;border-radius:18px;padding:4px 16px 12px;box-shadow:0 1px 2px #0000000a;margin:0 0 14px;min-width:0}
+.bloc-t{display:flex;align-items:center;justify-content:space-between;gap:10px}.bloc-t h3{margin:12px 0 6px}
+.liste{display:flex;flex-direction:column}
+.item{display:flex;align-items:center;gap:12px;width:100%;background:none;text-align:left;font:inherit;color:inherit;padding:10px 0;border-top:1px solid #eef0f4;position:relative}
+.liste .item:first-child{border-top:0}
+button.item{cursor:pointer}button.item:hover .l-txt b{color:var(--navy)}
+.item.n-bad,.item.n-att,.item.n-info,.item.n-ok{padding-left:12px}
+.item.n-bad::before,.item.n-att::before,.item.n-info::before,.item.n-ok::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:#9aa0ad}
+.item.n-bad::before{background:#b3261e}.item.n-att::before{background:#f59e0b}.item.n-info::before{background:#273D9A}.item.n-ok::before{background:#1f9d55}
+.l-txt{flex:1;min-width:0}.l-txt b{display:block;font-size:14.5px;line-height:1.3}.l-txt small{display:block;font-size:12.5px;color:var(--gris);margin-top:2px;line-height:1.35}
+.l-date{flex:none;width:44px;text-align:center;background:#f3f4f8;border-radius:10px;padding:5px 0;line-height:1.1}.l-date small{display:block;font-size:10px;font-weight:700;text-transform:uppercase;color:var(--gris)}.l-date b{display:block;font-size:17px}
+.l-fl{font-style:normal;color:#b5b9c4;font-size:20px;flex:none}
+.l-vide{color:var(--gris);font-size:13.5px;margin:4px 0 8px}
+.indics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:4px 0 6px}
+.indic{display:block;background:#f6f7fa;border-radius:14px;padding:12px 14px;text-align:left;font:inherit;color:inherit;min-width:0}
+button.indic{cursor:pointer}button.indic:hover{background:#eef0f6}
+.indic small{display:block;font-size:12px;color:var(--gris)}.indic b{display:block;font-size:20px;letter-spacing:-.02em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.indic em{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--gris);margin-top:2px}.indic.att em{color:#8a5a00}
+.indic.att{background:#fff3dc}
+/* tableau de bord */
+.db-date{color:var(--gris);font-size:14px;margin:0 4px 14px;font-weight:600}
+.db-rapide{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.db-rapide .btn{flex:1 1 auto;justify-content:center}
+.db{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:1000px){
+ .db{grid-template-columns:1.25fr 1fr;gap:0 16px;align-items:start}
+ .db-rapide .btn{flex:0 0 auto}
+}
+.db .indics{grid-template-columns:repeat(2,1fr)}
+/* Tâches et Activité (S6) */
+.ta-haut{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;margin:6px 0 12px}.ta-haut .filtres{margin:0}
+.ta-act{display:flex;gap:8px;flex-wrap:wrap}
+.alerte.essai{background:#fff3dc;color:#6d4700;border-color:#f2d49a}.alerte.info{background:#eaf0ff;color:#273D9A;border-color:#cdd9fb}
+.ta-it{gap:12px}.ta-it.fait .ta-tx b{text-decoration:line-through;color:var(--gris)}
+.ta-case{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #c3c7d3;background:#fff;color:#fff;font-weight:800;font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.ta-case:hover{border-color:var(--navy)}.ta-it.fait .ta-case{background:#1f9d55;border-color:#1f9d55}
+.ta-tx{background:none;text-align:left;font:inherit;color:inherit;padding:0;cursor:pointer;border:0}
+.ta-form{margin-bottom:14px;padding-bottom:16px}
+.ta-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.ta-l{display:block;font-size:12.5px;font-weight:700;color:var(--gris);margin-top:10px}
+.ta-l input,.ta-l select,.ta-l textarea{display:block;width:100%;font:inherit;font-size:15px;font-weight:500;color:var(--ink);padding:10px;border:1px solid #d7dae3;border-radius:12px;background:#fff;margin-top:4px;box-sizing:border-box}
+.ta-l textarea{min-height:70px}
+.ta-meta{font-size:12.5px;color:var(--gris);margin:12px 0 0}.ta-err{color:#b3261e;font-weight:700;font-size:13.5px;min-height:18px;margin:8px 0 0}
+.ta-bt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.ta-sp{flex:1}
 </style></head><body>
 <div class="top"><button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button><span class="mq"><img src="logo.png" alt="Sud Est Immobilier"></span><div class="pf"><span>Sud Est Immobilier</span><span class="av">SEI</span></div></div>
 <div class="zone"><header><h1>Planning</h1><span class="hsync" id="hsync"></span><span class="n" id="n">…</span></header>
@@ -466,19 +605,29 @@ window.seiPhotos={init:function(cle,api){CLE=cle||"";API=api||"";if(!CLE||!API)m
 <nav class="tabs" id="tabs">
  <div class="lg"><span class="mq"><img src="logo.png" alt="Sud Est Immobilier"></span></div>
  <button class="tab" data-tab="accueil"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/></svg>Accueil</button>
+ <div class="grp">Organisation</div>
+ <button class="tab" data-tab="taches"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.3 12.4l2.6 2.6 4.9-5.4"/></svg>Tâches</button>
+ <span class="tab bientot" aria-disabled="true"><i class="pt"></i>Agenda<em>Bientôt</em></span>
+ <div class="grp">Activité immobilière</div>
+ <span class="tab bientot" aria-disabled="true"><i class="pt"></i>Demandes de location<em>Bientôt</em></span>
+ <span class="tab bientot" aria-disabled="true"><i class="pt"></i>Fiches des biens<em>Bientôt</em></span>
+ <div class="grp">Développement</div>
+ <span class="tab bientot" aria-disabled="true"><i class="pt"></i>Boîtage et visibilité<em>Bientôt</em></span>
+ <div class="grp">Communication · Instagram</div>
  <button class="tab" data-tab="planning"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Planning</button>
  <button class="tab" data-tab="valider"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.6 2.6 4.9-5.4"/></svg><span class="lc">À valider</span><span class="lp">À valider</span><span class="pastille" id="nbval" hidden></span></button>
  <button class="tab" data-tab="inspis"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.8 5.4-.7z"/></svg>Inspis</button>
  <button class="tab" data-tab="photos"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.3-2h6l1.3 2h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg>Photos</button>
- <button class="tab" data-tab="dossiers"><svg viewBox="0 0 24 24"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>Dossiers</button>
+ <button class="tab" data-tab="dossiers"><svg viewBox="0 0 24 24"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>Visuels des biens</button>
  <button class="tab" data-tab="historique"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="lc">Historique</span><span class="lp">Passé</span></button>
  <button class="tab" data-tab="banque"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span class="lc">Banque de posts</span><span class="lp">Posts</span></button>
  <button class="tab" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg>Stats</button>
+ <div class="grp">Administration</div>
+ <button class="tab" data-tab="activite"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Activité</button>
  <button class="tab" data-tab="etat"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><span class="lc">État du système</span><span class="lp">Système</span></button>
  <button class="tab" data-tab="mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1.1.9-1.1 1.7M12 16.8v.1"/></svg><span class="lc">Mode d’emploi</span><span class="lp">Aide</span></button>
 <div class="profil"><span class="av">SEI</span><div><b>Sud Est Immobilier</b><small>Villiers-sur-Marne</small></div></div></nav>
 <div class="fiche" id="fiche"><div class="panneau" id="panneau"></div></div>
-<style>/* essai 2026-12-17 : aperçu plus grand, le reste du panneau plus compact */.panneau{padding:12px 12px calc(14px + env(safe-area-inset-bottom))}.panneau h2{font-size:16px;margin:10px 0 2px}.panneau .q{font-size:12.5px;margin:0 0 8px}.panneau .leg{font-size:12.5px;line-height:1.35;padding:9px}.panneau details{margin:6px 0}.panneau summary{font-size:13px}.panneau .lab{font-size:13px;margin:10px 0 2px}.panneau .sous{font-size:11.5px}.panneau .ver{font-size:12px;padding:8px 10px;margin:8px 0}.panneau .btn{padding:10px 14px;font-size:14px;border-radius:12px}.panneau .actions{margin:8px 0}.pubsw{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-radius:16px;padding:16px 18px;margin:10px 0 14px;box-shadow:0 1px 3px #0001;border-left:6px solid #9aa3b8}.pubsw.on{border-left-color:#16a34a}.pubsw b{font-size:16px}.pubsw p{margin:4px 0 0;font-size:13px;color:#5b6377}.acc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 14px}.tuile{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 3px #0001;cursor:default}.tuile[data-ongl]{cursor:pointer}.tuile.att{outline:2px solid #f59e0b}.tuile small{display:block;color:#6b7280;font-size:12px}.tuile b{font-size:20px}.tuile em{display:block;font-style:normal;color:#f59e0b;font-weight:700;font-size:13px;margin-top:4px}.al-attention{background:#fff7e6;color:#8a5a00}.al-urgent{background:#ffe9e7;color:#b3261e}.al-info,.al-ok{background:#eef6ff;color:#1d4e89}.etat{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;margin-bottom:10px}.etat td{padding:10px 14px;border-bottom:1px solid #eee;font-size:14px}.etat td:first-child{color:#6b7280;width:45%}.env{background:#fff;border-radius:12px;padding:10px 14px;margin:6px 0;font-size:14px}.env span{display:block;font-size:13px;margin-top:2px}.env-ok{color:#1a7f37}.env-att{color:#8a5a00}.env-bad{color:#b3261e}#envois-zone{max-width:560px;margin:0 auto;padding:0 16px 40px}</style><style>.bloc-insp{background:#fff;border-radius:16px;padding:14px;margin:8px 0 16px;display:flex;flex-direction:column;gap:10px}.bloc-insp h3{margin:0}.bloc-insp input[type=url],.bloc-insp textarea{font:inherit;font-size:16px;padding:12px;border:1px solid #d9dbe2;border-radius:12px;width:100%;box-sizing:border-box}.bloc-insp textarea{min-height:70px}.i-cap{border:1.5px dashed #c5c9d3;border-radius:14px;padding:12px;text-align:center;font-weight:700;cursor:pointer}#i-msg{margin:0;font-weight:600}#i-msg.ok{color:#14532d}#i-msg.ko{color:#b3261e}.mode{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:10px 0 18px}.mc{position:relative;background:#fff;border:1px solid #e7e8ee;border-radius:20px;padding:18px;box-shadow:0 1px 2px #0000000a,0 10px 28px #00000008}.mc .mi{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:#eef1fb;margin-bottom:12px}.mc .mi svg{width:22px;height:22px;fill:none;stroke:#273D9A;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.mc small{position:absolute;top:16px;right:18px;color:#8a8f9c;font-size:12px;font-weight:700}.mc b{display:block;font-size:16px;letter-spacing:-.01em;margin-bottom:6px}.mc p{margin:0;color:#4b5160;font-size:13.5px;line-height:1.5}.mc.bleu{background:#273D9A;border-color:#273D9A}.mc.bleu small{position:static;display:block;color:#D8ED19;margin-bottom:8px;font-size:12px}.mc.bleu b{color:#fff}.mc.bleu p{color:#dfe5ff}.glob{display:flex;flex-direction:column;gap:2px;border-radius:20px;padding:16px 18px;margin:6px 0 12px;color:#fff}.glob b{font-size:18px}.glob span{font-size:13.5px;opacity:.9}.glob.vert{background:#1f9d55}.glob.orange{background:#d9822b}.glob.rouge{background:#b3261e}.etat2 .mc small{position:static;display:block;margin:0 0 4px;font-size:12.5px;color:#6b7280}.etat2 .mc b.gros{font-size:22px;letter-spacing:-.02em;margin-bottom:4px}.etat2 .mc{padding-right:34px}.etat2 .pt{position:absolute;top:18px;right:18px;width:11px;height:11px;border-radius:50%;background:#9aa0ad}.etat2 .st-ok .pt{background:#1f9d55}.etat2 .st-att .pt{background:#f59e0b}.etat2 .st-bad .pt{background:#b3261e}.cw{display:flex;flex-direction:column;gap:6px}.sel.sup{color:#b3261e;font-weight:700}.rech{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #d9dbe2;border-radius:14px;margin:6px 0 14px;box-sizing:border-box}.dossiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.dos{background:#fff;border:1px solid #e7e8ee;border-radius:18px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 2px #0000000a}.dos{padding:0;overflow:hidden;gap:0}.dos .couv{display:block;aspect-ratio:4/5;background:#eef0f5;width:100%}.dos .couv img{width:100%;height:100%;object-fit:cover;display:block}.dos b,.dos .px,.dos small{padding:0 14px}.dos b{padding-top:12px}.dos .px{font-weight:800;color:#273D9A;font-size:15px;padding-top:3px}.dos small{padding-bottom:14px;padding-top:3px}.dos b{font-size:14.5px;line-height:1.25}.dos small{color:#6b7280;font-size:12.5px}.fich{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px}.fi{background:#fff;border:1px solid #e7e8ee;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}.fi img,.fi video{width:100%;aspect-ratio:4/5;object-fit:cover;background:#eef0f5}.fi span{font-size:12.5px;font-weight:700;padding:8px 10px 0}.fi small{font-size:11.5px;color:#6b7280;padding:0 10px 9px}.fi{padding:0;text-align:left;font:inherit;cursor:zoom-in}.lb{display:none}.lb.on{display:flex;position:fixed;inset:0;z-index:60;background:rgba(10,14,35,.92);flex-direction:column}.lbh{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 10px;color:#fff;font-weight:700;font-size:14px}.lbh span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbh .btn{padding:9px 14px;font-size:14px;text-decoration:none;border-radius:12px;background:var(--lime);color:#14171f;font-weight:800}.lbh .btn.gris{background:rgba(255,255,255,.18);color:#fff}.lbc{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px calc(14px + env(safe-area-inset-bottom))}.lbc img,.lbc video{max-width:100%;max-height:100%;min-width:0;object-fit:contain;border-radius:12px}.lbn{flex:none;width:40px;height:56px;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;font-size:28px}.moisb{cursor:pointer;user-select:none}.moisb i{font-style:normal;font-size:12px;color:var(--gris)}.mmenu{background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:12px;margin:0 0 12px;box-shadow:0 10px 30px #0000001a;max-width:420px}.man{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.man b{font-size:16px}.man button{width:34px;height:34px;border-radius:50%;background:var(--fond);font-size:18px}.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mg button{padding:11px 0;border-radius:12px;background:var(--fond);font-weight:650;font-size:14px;color:var(--ink)}.mg button.on{background:var(--navy);color:#fff}.mg button.auj{box-shadow:inset 0 0 0 2px var(--lime)}.dossiers{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}@media(max-width:520px){.dossiers{grid-template-columns:repeat(2,1fr)!important;gap:10px}.fich{grid-template-columns:repeat(2,1fr)!important}.dos b{font-size:13.5px}.dos .px{font-size:13.5px}}.couv{position:relative}.ddate{position:absolute;top:7px;left:7px;z-index:2;background:#fff;border-radius:10px;padding:3px 7px;text-align:center;line-height:1.05;box-shadow:0 2px 8px #0003}.ddate small{display:block;font-size:9px;font-weight:700;color:#6b7280;text-transform:uppercase}.ddate b{display:block;font-size:15px;padding:0!important;color:#14171f}@media(max-width:520px){.dossiers{grid-template-columns:repeat(4,1fr)!important;gap:6px!important}.dos{border-radius:12px}.dos b{font-size:10.5px!important;padding:6px 6px 0!important;line-height:1.2}.dos .px{font-size:10px!important;padding:2px 6px 0!important}.dos small{font-size:9.5px!important;padding:2px 6px 8px!important}.ddate{top:4px;left:4px;padding:2px 4px;border-radius:7px}.ddate small{font-size:7px}.ddate b{font-size:11px!important}.fich{grid-template-columns:repeat(3,1fr)!important}}.filtres.fw{flex-wrap:wrap;overflow:visible}.dos .ddate small{padding:0!important;margin:0!important;line-height:1.1!important}.dos .ddate b{padding:0!important;margin:0!important;line-height:1.1!important}.rech{margin:0 0 8px!important}.filtres.fw{margin:0 0 18px}.cadre{background:transparent!important;border-radius:0!important;box-shadow:none}.cadre img,.cadre video{border-radius:0!important}.panneau{padding:8px 10px calc(18px + env(safe-area-inset-bottom))!important}</style><style>.st.aval{background:#f59e0b;color:#fff}.pastille{margin-left:6px;background:#f59e0b;color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:1px 7px;line-height:1.5}body.sur-photos .barre{display:none!important}#photos-vue{max-width:620px;margin:0 auto;padding:6px 4px 20px}</style>
 <div class="conf" id="conf"><div><p></p><div class="actions"><button class="btn" id="oui">Oui, valider</button><button class="btn gris" id="non">Annuler</button></div></div></div>
 <script>
 var J=['dim','lun','mar','mer','jeu','ven','sam'],M=['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'];
@@ -512,6 +661,33 @@ function cp(p,x){var o={},k;for(k in p)o[k]=p[k];for(k in x||{})o[k]=x[k];return
 function memo(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(x){return null}}
 // légende d'un conseil (même modèle que le moteur, commun.js legendeConseil)
 function legC(c){return String(c.titre||'').replace(/<[^>]+>/g,'').replace(/\*/g,'')+'\n\n'+(c.texte||'')+'\n\n👉 '+(c.astuce||'')+'\n\nUne question sur votre projet ? Appelez-nous au 01 49 30 81 30 ou demandez votre estimation offerte (lien en bio).\n\n#immobilier #sudestimmobilier #valdemarne #conseilimmo #vendremaison'}
+// ---------- composants communs (Espace agence S4, 2026-12-17) ----------
+// À utiliser par TOUS les modules (tâches, agenda, location...) pour que l'outil reste homogène.
+// Chaque fonction rend du HTML (texte échappé par e()) ; la navigation passe par data-ongl="<onglet>" (gérée dans 10-calendrier.js).
+var UI={
+ // bouton : v = '' (bleu nuit) | 'gris' | 'rouge' | 'lime' | 'vert' ; o.ongl ouvre un onglet ; o.id, o.attr (texte déjà sûr)
+ bouton:function(t,o){o=o||{};return '<button class="btn'+(o.v?' '+o.v:'')+(o.petit?' petit':'')+'"'+(o.id?' id="'+e(o.id)+'"':'')+(o.ongl?' data-ongl="'+e(o.ongl)+'"':'')+(o.attr?' '+o.attr:'')+'>'+e(t)+'</button>'},
+ // pastille de statut dans une liste : c = 'ok' | 'att' | 'bad' | 'info' | 'neutre'
+ statut:function(t,c){return '<span class="statut s-'+(c||'neutre')+'">'+e(t)+'</span>'},
+ // filtres : L = [[clé, libellé, nombre facultatif]], actif = clé, attr = nom de l'attribut data- lu par le module
+ filtres:function(L,actif,attr){return '<div class="filtres fw">'+L.map(function(f){return '<button class="filtre'+(f[0]===actif?' on':'')+'" data-'+attr+'="'+e(f[0])+'">'+e(f[1])+(f[2]!=null?'<i>'+e(f[2])+'</i>':'')+'</button>'}).join('')+'</div>'},
+ // bloc titré (carte blanche) ; o.lien = [libellé, onglet] en haut à droite
+ bloc:function(titre,corps,o){o=o||{};return '<section class="bloc'+(o.cl?' '+o.cl:'')+'"><div class="bloc-t"><h3>'+e(titre)+'</h3>'+(o.lien?'<button class="lien" data-ongl="'+e(o.lien[1])+'">'+e(o.lien[0])+' →</button>':'')+'</div>'+corps+'</section>'},
+ // ligne de liste : o.titre, o.sous, o.droite (HTML sûr, ex. UI.statut), o.ongl (cliquable), o.niv = 'bad' | 'att' | 'info' | 'ok' (trait de couleur)
+ ligne:function(o){var b=o.ongl?'button':'div';return '<'+b+' class="item'+(o.niv?' n-'+o.niv:'')+'"'+(o.ongl?' data-ongl="'+e(o.ongl)+'"':'')+'>'+(o.date?'<span class="l-date"><small>'+e(o.date.j)+'</small><b>'+e(o.date.n)+'</b></span>':'')+'<span class="l-txt"><b>'+e(o.titre)+'</b>'+(o.sous?'<small>'+e(o.sous)+'</small>':'')+'</span>'+(o.droite||'')+(o.ongl?'<i class="l-fl">›</i>':'')+'</'+b+'>'},
+ liste:function(lignes,vide){return lignes.length?'<div class="liste">'+lignes.join('')+'</div>':'<p class="l-vide">'+e(vide||'Rien pour l’instant.')+'</p>'},
+ // indicateur chiffré cliquable : o.ongl, o.att (surligné)
+ indic:function(lib,val,o){o=o||{};var b=o.ongl?'button':'div';return '<'+b+' class="indic'+(o.att?' att':'')+'"'+(o.ongl?' data-ongl="'+e(o.ongl)+'"':'')+'><small>'+e(lib)+'</small><b>'+e(val)+'</b>'+(o.sous?'<em>'+e(o.sous)+'</em>':'')+'</'+b+'>'},
+ // confirmation (remplace confirm() du navigateur) : renvoie une promesse true/false.
+ // o.oui (libellé), o.danger (bouton rouge, pour l'irréversible), o.detail (2e ligne)
+ confirmer:function(texte,o){o=o||{};var c=$('conf'),oui=$('oui'),non=$('non');
+  c.querySelector('p').innerHTML=e(texte)+(o.detail?'<small>'+e(o.detail)+'</small>':'');
+  oui.textContent=o.oui||'Oui, valider';oui.className='btn'+(o.danger?' rouge':'');non.textContent=o.non||'Annuler';
+  c.className='conf on';setTimeout(function(){non.focus()},30);
+  return new Promise(function(res){function fin(v){c.className='conf';oui.onclick=non.onclick=c.onclick=null;document.removeEventListener('keydown',esc);res(v)}
+   function esc(ev){if(ev.key==='Escape')fin(false)}
+   oui.onclick=function(){fin(true)};non.onclick=function(){fin(false)};c.onclick=function(ev){if(ev.target===c)fin(false)};document.addEventListener('keydown',esc)})}
+};
 // ---------- affichage instantané : le planning tel qu'il sera une fois les choix envoyés appliqués ----------
 function calc(){var sv=serveur,av=[],re=[],pa=[];
  D.posts.forEach(function(p){if(sv['d-'+p.id]||(choix['d-'+p.id]&&!aValiderP(p)))return;if(p.statut!=='prévu'&&p.statut!=='en retard'){pa.push(p);return}
@@ -558,8 +734,8 @@ function carte(p,prochain){
 // trou dans le planning : 4 jours ou plus sans post entre deux posts prévus
 function trous(av){var h=[],avant=D.aujourdhui;av.forEach(function(p,i){var ec=Math.round((Date.parse(p.date)-Date.parse(avant))/864e5);
   if(ec>=4){var a=jd(plus(avant,1)),b=jd(plus(p.date,-1));h.push({i:i,t:(a.m===b.m?a.n:a.n+' '+a.m)+' au '+b.n+' '+b.m,n:ec-1})}avant=p.date});return h}
-var ONG='accueil';try{ONG=(location.hash||'').slice(1)||'accueil'}catch(x){}if(['accueil','planning','valider','inspis','photos','historique','banque','stats','etat','mode','dossiers'].indexOf(ONG)<0)ONG='accueil';
-var TITRES={accueil:'Accueil',etat:'État du système',dossiers:'Dossiers',mode:'Mode d’emploi',planning:'Planning',valider:'À valider',inspis:'Inspis',photos:'Photos',historique:'Historique',banque:'Banque de posts',stats:'Statistiques'};
+var ONG='accueil';try{ONG=(location.hash||'').slice(1)||'accueil'}catch(x){}if(['accueil','planning','valider','inspis','photos','historique','banque','stats','etat','mode','dossiers','taches','activite'].indexOf(ONG)<0)ONG='accueil';
+var TITRES={accueil:'Accueil',taches:'Tâches',activite:'Activité',etat:'État du système',dossiers:'Visuels des biens',mode:'Mode d’emploi',planning:'Planning',valider:'À valider',inspis:'Inspis',photos:'Photos',historique:'Historique',banque:'Banque de posts',stats:'Statistiques'};
 var VUE=memo('seiVue2')||'cal',MOIS=null;
 function onglets(){var tb=document.querySelector('.tab[data-tab="stats"]');if(tb)tb.style.display=(D.stats&&D.stats.actif)||ONG==='stats'?'':'none';[].forEach.call(document.querySelectorAll('.tab'),function(b){b.classList.toggle('on',b.getAttribute('data-tab')===ONG)});document.querySelector('header h1').textContent=TITRES[ONG];
  if(ONG==='banque')$('n').innerHTML='<b>'+banqueVis().length+'</b> posts';else if(ONG==='stats')$('n').innerHTML=D.stats&&D.stats.abonnes!=null?'<b>'+D.stats.abonnes+'</b> abonnés':'Stats';
@@ -576,7 +752,7 @@ function rendre(){
  var ph=$('photos-vue');if(ph){ph.hidden=ONG!=='photos';$('main').style.display=ONG==='photos'?'none':'';document.body.classList.toggle('sur-photos',ONG==='photos')}
  var nv=aVenir().filter(aValiderP).length,bg=$('nbval');if(bg){bg.textContent=nv;bg.hidden=!nv}
  if(ONG==='photos'){$('n').textContent='Envoyer un bien';if(window.seiPhotos)window.seiPhotos.init(D.clePhotos,D.api);if(!$('envois-zone')){var z=document.createElement('div');z.id='envois-zone';$('photos-vue').appendChild(z)}majEnvois();return}
-if(ONG==='dossiers')return rendreDossiers();if(ONG==='mode')return rendreMode();if(ONG==='inspis')return rendreInspis();if(ONG==='accueil')return rendreAccueil();if(ONG==='etat')return rendreEtat();
+if(ONG==='taches'){if(TA.t&&Date.now()-TA.le>10000)chargerTaches(true);return rendreTaches()}if(ONG==='activite'){if(AC.l&&Date.now()-AC.le>10000)chargerActivite(true);return rendreActivite()}if(ONG==='dossiers')return rendreDossiers();if(ONG==='mode')return rendreMode();if(ONG==='inspis')return rendreInspis();if(ONG==='accueil')return rendreAccueil();if(ONG==='etat')return rendreEtat();
  if(ONG==='valider')return rendreValider();if(ONG==='historique')return rendreHistorique();
  if(ONG==='banque')return rendreBanque();if(ONG==='stats')return rendreStats();
  var av=V.av,pa=V.pa,re=V.re;
@@ -621,18 +797,42 @@ function statutEnvoi(x){var s=(D.envois||[]).filter(function(y){return y.id===x.
 function envoisHTML(){var L=envoisLoc();if(!L.length)return '<div class="vide">Aucun envoi depuis ce téléphone pour l’instant.</div>';
  return L.map(function(x){var st=statutEnvoi(x);return '<div class="env"><b>'+e(x.hors?[x.type,x.ville].filter(Boolean).join(' '):('Réf. '+x.ref))+'</b> · '+x.nb+' photo'+(x.nb>1?'s':'')+'<span class="env-'+st.c+'">'+e(st.t)+'</span></div>'}).join('')}
 function majEnvois(){var z=$('envois-zone');if(z)z.innerHTML='<h3>Mes envois récents</h3>'+envoisHTML();var a=$('envois-acc');if(a)a.innerHTML=envoisHTML()}
-function rendreAccueil(){var av=aVenir(),nv=av.filter(aValiderP).length,al=D.alertes||[];
- $('n').textContent='Vue d’ensemble';
- var h='';al.forEach(function(a){h+='<div class="alerte al-'+e(a.niveau)+'">'+e(a.texte)+'</div>'});
- var pr=av.filter(function(p){return !aValiderP(p)&&cur(p).ok})[0];
- h+='<div class="acc"><div class="tuile"><small>Prochain post</small><b>'+(pr?fmtJ(pr.date)+(pr.heure?' · '+e(pr.heure):''):'Aucun')+'</b></div>';
- h+='<div class="tuile'+(nv?' att':'')+'" data-ongl="valider"><small>À valider</small><b>'+nv+'</b>'+(nv?'<em>Ouvrir →</em>':'')+'</div>';
- h+='<div class="tuile"><small>Publiés</small><b>'+D.resume.publies+'</b></div>';
- h+='<div class="tuile" data-ongl="photos"><small>Envoyer un bien</small><b>Photos →</b></div></div>';
+// les alertes « info » (ex. publication éteinte) restent dans le bloc Instagram, pas dans le centre d'actions
+// tableau de bord (S4) : centre d'actions, aujourd'hui et 7 jours, Instagram, activité récente. Aucun chiffre inventé :
+// les modules pas encore construits (tâches, visites, demandes) ne sont pas simulés ici.
+function actionsAccueil(av,nv){var L=[],S=D.systeme||{},al=D.alertes||[],N={urgent:'bad',attention:'att',info:'info',ok:'ok'};
+ al.forEach(function(a){if(a.niveau==='urgent'||a.niveau==='attention')L.push({niv:N[a.niveau]||'info',titre:a.texte,ongl:'etat'})});
+ if(nv){var pv=av.filter(aValiderP)[0],dj=pv?Math.round((Date.parse(pv.date)-Date.parse(D.aujourdhui))/864e5):99;
+  L.push({niv:dj<5?'att':'info',titre:nv+' post'+(nv>1?'s':'')+' à valider',sous:pv?'Le plus proche part le '+fmtJ(pv.date)+(dj<5?' : sans validation, il ne partira pas':''):'',ongl:'valider'})}
+ var bl=(S.bloques||[]).length;if(bl)L.push({niv:'att',titre:bl+' annonce'+(bl>1?'s':'')+' en pause',sous:'Infos manquantes dans Hektor',ongl:'etat'});
+ (S.jetons||[]).forEach(function(j){if(j.reste!=null&&j.reste<=30)L.push({niv:j.reste<=7?'bad':'att',titre:j.nom+' expire dans '+j.reste+' jour'+(j.reste>1?'s':''),ongl:'etat'})});
+ if(S.planningJusqua){var jr=Math.round((Date.parse(S.planningJusqua)-Date.parse(D.aujourdhui))/864e5);if(jr<10)L.push({niv:jr<3?'bad':'att',titre:'Planning prêt seulement jusqu’au '+fmtJ(S.planningJusqua),ongl:'planning'})}
+ envoisLoc().forEach(function(x){var st=statutEnvoi(x);if(st.c==='bad')L.push({niv:'bad',titre:'Envoi de photos bloqué',sous:st.t,ongl:'photos'})});
+ var o={bad:0,att:1,info:2,ok:3};return L.sort(function(x,y){return o[x.niv]-o[y.niv]})}
+function stPost(p){var a=aValiderP(p),c=cur(p),s=p.statut;
+ if(a)return UI.statut('À valider','att');if(!c.ok)return UI.statut('Retiré','neutre');
+ return UI.statut(LIB[s]||s,s==='publié'?'ok':s==='non publié'||s==='en retard'?'bad':s==='prévu'?'info':'neutre')}
+function lignePost(p,ongl){var x=jd(p.date);return UI.ligne({date:{j:x.j,n:x.n},titre:p.titre,sous:[p.genre==='bien'?'Bien':'Conseil, inspi, taux',FMT[p.format]||p.format,p.heure].filter(Boolean).join(' · '),droite:stPost(p),ongl:ongl})}
+function rendreAccueil(){var av=aVenir(),nv=av.filter(aValiderP).length,S=D.systeme||{};
+ $('n').textContent='Tableau de bord';
+ var auj=new Date(D.aujourdhui+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+ var h='<p class="db-date">'+e(auj.charAt(0).toUpperCase()+auj.slice(1))+'</p>';
+ h+='<div class="db-rapide">'+UI.bouton('Envoyer les photos d’un bien',{ongl:'photos',petit:true})+UI.bouton('Ajouter une inspi',{ongl:'inspis',v:'gris',petit:true})+UI.bouton('Ouvrir le planning',{ongl:'planning',v:'gris',petit:true})+'</div>';
  var j7=new Date(Date.parse(D.aujourdhui+'T12:00:00Z')-7*864e5).toISOString().slice(0,10),a7=new Date(Date.parse(D.aujourdhui+'T12:00:00Z')+7*864e5).toISOString().slice(0,10);
- var sortis=V.pa.filter(function(p){return p.date>=j7}).length,prevus=av.filter(function(p){return p.date<=a7&&(aValiderP(p)||cur(p).ok)}).length,biens7=V.pa.filter(function(p){return p.date>=j7&&p.genre==='bien'}).length;
- h+='<h3>Cette semaine</h3><div class="acc"><div class="tuile"><small>Posts sortis (7 j)</small><b>'+sortis+'</b></div><div class="tuile"><small>dont biens</small><b>'+biens7+'</b></div><div class="tuile"><small>Prévus (7 prochains jours)</small><b>'+prevus+'</b></div></div>';
- h+='<h3>Mes derniers envois</h3><div id="envois-acc"></div>'+maj();
+ var ac=actionsAccueil(av,nv);
+ var g=UI.bloc('Centre d’actions',UI.liste(ac.map(UI.ligne),'Rien à traiter : tout est à jour.'));
+ var semaine=av.filter(function(p){return p.date<=a7}).concat(V.pa.filter(function(p){return p.date===D.aujourdhui})).sort(function(x,y){return x.date<y.date?-1:x.date>y.date?1:0});
+ g+=UI.bloc('Les 7 prochains jours',UI.liste(semaine.slice(0,6).map(function(p){return lignePost(p,aValiderP(p)?'valider':'planning')}),'Aucun post prévu sur les 7 prochains jours.')+'<p class="l-vide">Visites, tâches et relances s’afficheront ici avec le module Organisation.</p>',{lien:['Planning','planning']});
+ var pr=av.filter(function(p){return !aValiderP(p)&&cur(p).ok})[0],on=pubEtat();
+ var sortis=V.pa.filter(function(p){return p.date>=j7}).length,biens7=V.pa.filter(function(p){return p.date>=j7&&p.genre==='bien'}).length,prevus=av.filter(function(p){return p.date<=a7&&(aValiderP(p)||cur(p).ok)}).length;
+ var d='<div class="indics">'+UI.indic('Prochain post',pr?fmtJ(pr.date):'Aucun',{ongl:'planning',sous:pr&&pr.heure?'à '+pr.heure:''})+UI.indic('À valider',String(nv),{ongl:'valider',att:nv>0,sous:nv?'Ouvrir →':''})+
+  UI.indic('Sortis (7 jours)',String(sortis),{ongl:'historique',sous:biens7?'dont '+biens7+' bien'+(biens7>1?'s':''):''})+UI.indic('Prévus (7 jours)',String(prevus),{ongl:'planning'})+'</div>'+
+  UI.liste([UI.ligne({titre:'Publication '+(on?'allumée':'éteinte'),sous:on?'Les posts validés partent à leur date':'Rien ne part sur le compte',droite:UI.statut(on?'En service':'Test',on?'ok':'neutre'),ongl:'etat'})]);
+ var r=UI.bloc('Instagram',d,{lien:['Publiés '+D.resume.publies,'historique']});
+ var rec=V.pa.slice().sort(function(x,y){return x.date<y.date?1:x.date>y.date?-1:0}).slice(0,4);
+ r+=UI.bloc('Activité récente',UI.liste(rec.map(function(p){return lignePost(p,'historique')}),'Aucun post passé pour l’instant.'),{lien:['Historique','historique']});
+ r+=UI.bloc('Mes derniers envois de photos','<div id="envois-acc"></div>');
+ h+='<div class="db"><div>'+g+'</div><div>'+r+'</div></div>'+maj();
  $('main').innerHTML=h;majEnvois()}
 function blocEquipe(op,mail){api({action:'equipe',op:op||'liste',mail:mail||''}).then(function(j){
  if(ONG!=='etat')return;var z=$('equipe');if(!z){z=document.createElement('div');z.id='equipe';$('main').appendChild(z)}
@@ -642,7 +842,7 @@ function blocEquipe(op,mail){api({action:'equipe',op:op||'liste',mail:mail||''})
  z.innerHTML=h;
  $('deco').onclick=function(){api({action:'deconnexion'}).then(function(){oublier();location.reload()})};
  if(j.membres){$('eq-ajouter').onclick=function(){blocEquipe('ajouter',$('eq-mail').value)};
-  z.querySelectorAll('[data-retirer]').forEach(function(b){b.onclick=function(){if(confirm('Retirer l’accès de '+b.dataset.retirer+' ?'))blocEquipe('retirer',b.dataset.retirer)}})}
+  z.querySelectorAll('[data-retirer]').forEach(function(b){b.onclick=function(){UI.confirmer('Retirer l’accès de '+b.dataset.retirer+' ?',{oui:'Retirer l’accès',danger:true}).then(function(ok){if(ok)blocEquipe('retirer',b.dataset.retirer)})}})}
 }).catch(function(x){var z=$('equipe');if(z)z.insertAdjacentHTML('beforeend','<p>'+e(x.message)+'</p>')})}
 function rendreEtat(){var S=D.systeme||{},al=D.alertes||[];$('n').textContent='Santé de l’automatisation';
  var ic=function(d){return '<svg viewBox="0 0 24 24">'+d+'</svg>'};
@@ -664,9 +864,9 @@ function rendreEtat(){var S=D.systeme||{},al=D.alertes||[];$('n').textContent='S
  h+='<h3>Accès à renouveler</h3><div class="mode etat2">'+(S.jetons||[]).map(function(j){var c=j.reste==null?'info':j.reste<=7?'bad':j.reste<=30?'att':'ok';return '<div class="mc st-'+c+'"><i class="pt"></i><small>'+e(j.nom)+'</small><b class="gros">'+(j.expire?fmtJ(j.expire):'Pas de date')+'</b><p>'+(j.reste!=null?'Dans '+j.reste+' jours. ':'')+e(j.aide||'')+'</p></div>'}).join('')+'</div>'+maj();
  $('main').innerHTML=h;if(D.connexion)blocEquipe();
  var pb=$('pubbtn');if(pb)pb.onclick=function(){var v=!pubEtat();
-  if(!confirm(v?'Allumer la publication ?\n\nLes posts validés partiront EN VRAI sur Instagram à leur date.':'Éteindre la publication ?\n\nPlus rien ne partira sur Instagram.'))return;
+  UI.confirmer(v?'Allumer la publication ?':'Éteindre la publication ?',{detail:v?'Les posts validés partiront EN VRAI sur Instagram à leur date.':'Plus rien ne partira sur Instagram.',oui:v?'Allumer':'Éteindre',danger:v}).then(function(ok){if(!ok)return;
   pb.disabled=true;pb.textContent='Envoi…';
-  api({action:'planningDecider',cle:CLE,decisions:{'pub-interrupteur':{ok:v}}}).then(function(j){serveur['pub-interrupteur']={ok:v,le:j.le||new Date().toISOString()};garder();rendre();if(j.lance)synchro(Date.now())}).catch(function(x){pb.disabled=false;pb.textContent=v?'Allumer':'Éteindre';alert('Refusé : '+x.message)})}}
+  api({action:'planningDecider',cle:CLE,decisions:{'pub-interrupteur':{ok:v}}}).then(function(j){serveur['pub-interrupteur']={ok:v,le:j.le||new Date().toISOString()};garder();rendre();if(j.lance)synchro(Date.now())}).catch(function(x){pb.disabled=false;pb.textContent=v?'Allumer':'Éteindre';alert('Refusé : '+x.message)})})}}
 function pubEtat(){var s=serveur['pub-interrupteur'];return s?s.ok===true:!!(D.systeme||{}).interrupteur}
 // ---------- onglet Inspis : envoi d’un post à refaire + suivi des posts créés par ce biais ----------
 var INSPI_IMG='';
@@ -755,6 +955,144 @@ function rendreHistorique(){var pa=V.pa,re=V.re;
  if(HF!=='retires')h+='<h3>Déjà passé<span>'+pa.length+'</span></h3><div class="grille">'+(pa.length?pa.map(function(p){return carte(p,false)}).join(''):'<div class="vide">Rien n’est encore sorti</div>')+'</div>'+maj();
  $('main').innerHTML=h;var td=$('toutD');if(td){var nn=re.filter(function(p){return choix['d-'+p.id]}).length;td.indeterminate=nn>0&&nn<re.length;td.onchange=function(){var v=this.checked;re.forEach(function(p){if(v)choix['d-'+p.id]={ok:true};else delete choix['d-'+p.id]});rendre()}}
  barre();if(ouvert)ouvrir(ouvert,true)}
+// ---------- Tâches + Activité (Espace agence S6, 2026-12-17) ----------
+// Données = serveur seulement (tachesLire, tacheEnregistrer, tacheSupprimer, activiteLire). Toute l'équipe voit et modifie ; seul le créateur ou un admin supprime.
+var TA={t:null,eq:[],moi:null,fictif:false,f:'mes',ouv:null,err:'',info:'',occupe:false,annul:null,le:0};
+var AC={l:null,err:'',fictif:false,f:'tous',le:0};
+var PRIO={basse:'Basse',normale:'Normale',haute:'Haute'},STAT={a_faire:'À faire',en_cours:'En cours',terminee:'Terminée'},REC={'':'Ne se répète pas',quotidienne:'Chaque jour',hebdomadaire:'Chaque semaine',mensuelle:'Chaque mois'};
+function nomMembre(m){if(!m)return 'Personne';var n=String(m).split('@')[0].replace(/[._-]+/g,' ');return n.charAt(0).toUpperCase()+n.slice(1)}
+function nouvelId(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+ return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16)})}
+function erreurServeur(x){var m=(x&&x.message)||'erreur';if(m==='connexion requise'){oublier();location.reload();return ''}return m}
+function jourCourt(s){if(!s)return '';var x=jd(s);return x.j+' '+x.n+' '+x.m}
+function tacheParId(id){return (TA.t||[]).filter(function(t){return t.id===id})[0]}
+function peutSupprimer(t){return TA.moi&&(TA.moi.role==='admin'||TA.moi.email===t.creePar)}
+function enRetard(t){return t.statut!=='terminee'&&t.echeance&&D&&t.echeance<D.aujourdhui}
+function triTaches(a,b){var fa=a.statut==='terminee',fb=b.statut==='terminee';if(fa!==fb)return fa?1:-1;
+ if(fa)return (b.majLe||'').localeCompare(a.majLe||'');
+ var ea=a.echeance||'9999',eb=b.echeance||'9999';if(ea!==eb)return ea<eb?-1:1;
+ var po={haute:0,normale:1,basse:2};return (po[a.priorite]||1)-(po[b.priorite]||1)}
+function bandeauEssai(f){return f?'<div class="alerte essai">Données d’essai : ces informations sont inventées pour tester l’outil. Rien de réel n’est enregistré ici.</div>':''}
+
+function chargerTaches(silencieux){
+ return api({action:'tachesLire'}).then(function(j){TA.t=j.taches||[];TA.eq=j.equipe||[];TA.moi=j.moi||null;TA.fictif=!!j.fictif;TA.err='';TA.le=Date.now()})
+  .catch(function(x){var m=erreurServeur(x);if(!silencieux||!TA.t)TA.err=m||'Chargement impossible'})
+  .then(function(){if(ONG==='taches'&&!TA.ouv)rendreTaches()})}
+
+function rendreTaches(){
+ if(!TA.t&&!TA.err){$('n').textContent='…';$('main').innerHTML='<p class="vide">Chargement des tâches…</p>';chargerTaches();return}
+ if(!TA.t){$('n').textContent='';$('main').innerHTML='<div class="alerte">Tâches indisponibles : '+e(TA.err)+'</div><p>'+UI.bouton('Réessayer',{id:'ta-retry'})+'</p>';
+  $('ta-retry').onclick=function(){TA.err='';rendreTaches()};return}
+ var moi=TA.moi?TA.moi.email:'',toutes=TA.t,ouvertes=toutes.filter(function(t){return t.statut!=='terminee'}),
+  mes=ouvertes.filter(function(t){return t.responsable===moi}),ret=ouvertes.filter(enRetard),fin=toutes.filter(function(t){return t.statut==='terminee'});
+ var L={mes:mes,toutes:ouvertes,retard:ret,finies:fin}[TA.f]||mes;
+ $('n').innerHTML='<b>'+ouvertes.length+'</b> à faire';
+ var h=bandeauEssai(TA.fictif);
+ if(TA.info)h+='<div class="alerte info">'+e(TA.info)+'</div>';
+ if(TA.err)h+='<div class="alerte">'+e(TA.err)+'</div>';
+ if(TA.annul)h+='<div class="alerte info">Tâche supprimée. '+UI.bouton('Annuler la suppression',{petit:1,v:'gris',attr:'data-ta="retablir"'})+'</div>';
+ h+='<p class="aide">Les tâches de l’équipe. Tout le monde peut les voir et les modifier ; seul le créateur ou un administrateur peut en supprimer une.</p>';
+ h+='<div class="ta-haut">'+UI.filtres([['mes','Mes tâches',mes.length],['toutes','Toutes',ouvertes.length],['retard','En retard',ret.length],['finies','Terminées',fin.length]],TA.f,'taf')
+  +'<span class="ta-act">'+UI.bouton('Actualiser',{petit:1,v:'gris',attr:'data-ta="maj"'})+' '+UI.bouton('+ Nouvelle tâche',{petit:1,attr:'data-ta="nouveau"'})+'</span></div>';
+ if(TA.ouv)h+=formTache(TA.ouv==='nouveau'?null:tacheParId(TA.ouv));
+ var vide={mes:'Rien pour toi : tout est fait.',toutes:'Aucune tâche en cours.',retard:'Aucune tâche en retard.',finies:'Aucune tâche terminée pour l’instant.'}[TA.f];
+ h+=UI.liste(L.slice().sort(triTaches).map(ligneTache),vide)+maj();
+ $('main').innerHTML=h}
+
+function ligneTache(t){
+ var fait=t.statut==='terminee',ret=enRetard(t),sous=[];
+ if(t.responsable)sous.push(nomMembre(t.responsable));if(t.echeance)sous.push((ret?'En retard · ':'')+jourCourt(t.echeance));if(t.recurrence)sous.push(REC[t.recurrence]);if(t.lien)sous.push(t.lien.replace(':',' '));
+ var d=[];if(t.priorite==='haute')d.push(UI.statut('Haute','bad'));if(t.statut==='en_cours')d.push(UI.statut('En cours','info'));
+ return '<div class="item ta-it'+(fait?' fait':'')+(ret?' n-bad':t.priorite==='haute'&&!fait?' n-att':'')+'">'
+  +'<button class="ta-case" data-ta="'+(fait?'rouvrir':'fait')+'" data-id="'+e(t.id)+'" aria-label="'+(fait?'Rouvrir':'Marquer comme terminée')+'">'+(fait?'✓':'')+'</button>'
+  +'<button class="l-txt ta-tx" data-ta="ouvrir" data-id="'+e(t.id)+'"><b>'+e(t.titre)+'</b><small>'+e(sous.join(' · '))+'</small></button>'+d.join('')+'</div>'}
+
+function formTache(t){
+ var n=!t,v=t||{statut:'a_faire',priorite:'normale',responsable:TA.moi?TA.moi.email:'',recurrence:'',echeance:'',description:'',lien:'',titre:''};
+ function sel(id,opts,val){return '<select id="'+id+'">'+opts.map(function(o){return '<option value="'+e(o[0])+'"'+(o[0]===val?' selected':'')+'>'+e(o[1])+'</option>'}).join('')+'</select>'}
+ var eq=TA.eq.slice();if(v.responsable&&eq.indexOf(v.responsable)<0)eq.push(v.responsable);
+ var h='<section class="bloc ta-form"><div class="bloc-t"><h3>'+(n?'Nouvelle tâche':'Modifier la tâche')+'</h3></div>'
+  +'<label class="ta-l">Titre<input id="tf-titre" type="text" maxlength="150" value="'+e(v.titre)+'" placeholder="Ex. : appeler le propriétaire de la rue Jean Jaurès"></label>'
+  +'<label class="ta-l">Détails<textarea id="tf-desc" maxlength="2000">'+e(v.description)+'</textarea></label>'
+  +'<div class="ta-grille"><label class="ta-l">Responsable'+sel('tf-resp',[['','Personne']].concat(eq.map(function(m){return [m,nomMembre(m)]})),v.responsable)+'</label>'
+  +'<label class="ta-l">Échéance<input id="tf-ech" type="date" value="'+e(v.echeance)+'"></label>'
+  +'<label class="ta-l">Priorité'+sel('tf-prio',Object.keys(PRIO).map(function(k){return [k,PRIO[k]]}),v.priorite)+'</label>'
+  +'<label class="ta-l">Statut'+sel('tf-stat',Object.keys(STAT).map(function(k){return [k,STAT[k]]}),v.statut)+'</label>'
+  +'<label class="ta-l">Répétition'+sel('tf-rec',Object.keys(REC).map(function(k){return [k,REC[k]]}),v.recurrence)+'</label>'
+  +'<label class="ta-l">Lien (bien:réf ou dossier:nom)<input id="tf-lien" type="text" maxlength="70" value="'+e(v.lien)+'" placeholder="bien:12345"></label></div>'
+  +(n?'':'<p class="ta-meta">Créée par '+e(nomMembre(v.creePar))+' · dernière modification par '+e(nomMembre(v.majPar))+(v.majLe?' le '+e(new Date(v.majLe).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):'')+'</p>')
+  +'<p class="ta-err" id="tf-err"></p><div class="ta-bt">'+UI.bouton(n?'Créer la tâche':'Enregistrer',{id:'tf-ok',attr:'data-ta="enreg"'})+UI.bouton('Annuler',{v:'gris',attr:'data-ta="fermer"'})
+  +(!n&&peutSupprimer(v)?'<span class="ta-sp"></span>'+UI.bouton('Supprimer',{v:'rouge',attr:'data-ta="suppr" data-id="'+e(v.id)+'"'}):'')+'</div></section>';
+ return h}
+
+var TF_CHAMPS=[['titre','tf-titre'],['description','tf-desc'],['responsable','tf-resp'],['echeance','tf-ech'],['priorite','tf-prio'],['statut','tf-stat'],['recurrence','tf-rec'],['lien','tf-lien']];
+function envoyerTache(corps,ok){if(TA.occupe)return Promise.resolve();TA.occupe=true;TA.err='';
+ return api(corps).then(function(j){TA.occupe=false;return ok(j)}).catch(function(x){TA.occupe=false;throw x})}
+function majLocale(t){var i=(TA.t||[]).map(function(x){return x.id}).indexOf(t.id);if(i<0)TA.t.push(t);else TA.t[i]=t}
+function texteConflit(c){return nomMembre(c.par)+' avait modifié cette tâche entre-temps ; ta version a été enregistrée par-dessus.'}
+function enregistrerForm(){
+ var id=TA.ouv==='nouveau'?nouvelId():TA.ouv,cur=tacheParId(id),q={id:id},err=$('tf-err');
+ TF_CHAMPS.forEach(function(c){var v=$(c[1]).value;if(!cur||v!==(cur[c[0]]||''))q[c[0]]=v});
+ if(!$('tf-titre').value.trim()){err.textContent='Donne un titre à la tâche.';return}
+ if($('tf-rec').value&&!$('tf-ech').value){err.textContent='Une tâche répétée a besoin d’une échéance.';return}
+ var b=$('tf-ok');b.disabled=true;b.textContent='Enregistrement…';
+ envoyerTache(cur?{action:'tacheEnregistrer',tache:q,vu:cur.majLe}:{action:'tacheEnregistrer',tache:q,nouveau:true},function(j){
+  majLocale(j.tache);if(j.suivante)majLocale(j.suivante);TA.ouv=null;TA.info=j.conflit?texteConflit(j.conflit):j.suivante?'Terminée. La prochaine est créée pour le '+jourCourt(j.suivante.echeance)+'.':'';rendreTaches()})
+  .catch(function(x){var m=erreurServeur(x);b.disabled=false;b.textContent=cur?'Enregistrer':'Créer la tâche';err.textContent=m||''})}
+function changerStatut(id,statut){var t=tacheParId(id);if(!t)return;
+ envoyerTache({action:'tacheEnregistrer',tache:{id:id,statut:statut},vu:t.majLe},function(j){majLocale(j.tache);if(j.suivante)majLocale(j.suivante);
+  TA.info=j.conflit?texteConflit(j.conflit):j.suivante?'Terminée. La prochaine est créée pour le '+jourCourt(j.suivante.echeance)+'.':'';TA.annul=null;rendreTaches()})
+  .catch(function(x){TA.err=erreurServeur(x);rendreTaches()})}
+function supprimerTache(id){var t=tacheParId(id);if(!t)return;
+ UI.confirmer('Supprimer « '+t.titre+' » ?',{oui:'Supprimer',danger:true,detail:'Tu pourras annuler tout de suite après, et un administrateur pendant 30 jours.'}).then(function(ok){if(!ok)return;
+  envoyerTache({action:'tacheSupprimer',id:id},function(){TA.t=TA.t.filter(function(x){return x.id!==id});TA.ouv=null;TA.annul=id;TA.info='';rendreTaches()})
+   .catch(function(x){TA.err=erreurServeur(x);rendreTaches()})})}
+function retablirTache(){var id=TA.annul;if(!id)return;
+ envoyerTache({action:'tacheSupprimer',id:id,annuler:true},function(j){majLocale(j.tache);TA.annul=null;TA.info='Tâche rétablie.';rendreTaches()}).catch(function(x){TA.err=erreurServeur(x);rendreTaches()})}
+
+document.addEventListener('click',function(ev){
+ var f=ev.target.closest&&ev.target.closest('[data-taf]');if(f){TA.f=f.getAttribute('data-taf');TA.info='';rendreTaches();return}
+ var a=ev.target.closest&&ev.target.closest('[data-ta]');if(!a||ONG!=='taches')return;
+ var k=a.getAttribute('data-ta'),id=a.getAttribute('data-id');
+ if(k==='nouveau'){TA.ouv='nouveau';TA.info='';rendreTaches();var x=$('tf-titre');if(x)x.focus();return}
+ if(k==='ouvrir'){TA.ouv=id;TA.info='';rendreTaches();var z=$('tf-titre');if(z)z.scrollIntoView({block:'center'});return}
+ if(k==='fermer'){TA.ouv=null;rendreTaches();return}
+ if(k==='enreg')return enregistrerForm();
+ if(k==='fait')return changerStatut(id,'terminee');
+ if(k==='rouvrir')return changerStatut(id,'a_faire');
+ if(k==='suppr')return supprimerTache(id);
+ if(k==='retablir')return retablirTache();
+ if(k==='maj'){TA.info='';chargerTaches().then(function(){if(TA.ouv)rendreTaches()});return}
+ if(k==='lienAct'){ONG='taches';rendre()}
+});
+// 2e appareil : la liste se remet à jour toute seule toutes les 30 s tant qu'aucun formulaire n'est ouvert
+setInterval(function(){if(ONG==='taches'&&!TA.ouv&&!TA.occupe&&!document.hidden)chargerTaches(true)},30000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&ONG==='taches'&&!TA.ouv)chargerTaches(true)});
+
+// ---------- Activité : journal écrit par le serveur ----------
+function chargerActivite(silencieux){
+ return api({action:'activiteLire',nb:150}).then(function(j){AC.l=j.activite||[];AC.fictif=!!j.fictif;AC.err='';AC.le=Date.now()})
+  .catch(function(x){var m=erreurServeur(x);if(!silencieux||!AC.l)AC.err=m||'Chargement impossible'})
+  .then(function(){if(ONG==='activite')rendreActivite()})}
+function rendreActivite(){
+ if(!AC.l&&!AC.err){$('n').textContent='…';$('main').innerHTML='<p class="vide">Chargement de l’activité…</p>';chargerActivite();return}
+ if(!AC.l){$('n').textContent='';$('main').innerHTML='<div class="alerte">Activité indisponible : '+e(AC.err)+'</div><p>'+UI.bouton('Réessayer',{id:'ac-retry'})+'</p>';$('ac-retry').onclick=function(){AC.err='';rendreActivite()};return}
+ var moi=TA.moi?TA.moi.email:'',L=AC.l.filter(function(a){return AC.f==='moi'?a.qui===moi:AC.f==='taches'?/^tache:/.test(a.lien||''):true});
+ $('n').innerHTML='<b>'+AC.l.length+'</b> actions';
+ var h=bandeauEssai(AC.fictif)+'<p class="aide">Qui a fait quoi dans l’outil, des plus récentes aux plus anciennes. Le journal est écrit par le serveur : personne ne peut le modifier.</p>'
+  +'<div class="ta-haut">'+UI.filtres([['tous','Tout',AC.l.length],['taches','Tâches',AC.l.filter(function(a){return /^tache:/.test(a.lien||'')}).length],['moi','Mes actions',AC.l.filter(function(a){return a.qui===moi}).length]],AC.f,'acf')
+  +'<span class="ta-act">'+UI.bouton('Actualiser',{petit:1,v:'gris',attr:'data-ac="maj"'})+'</span></div>';
+ var jour='',lignes=[];
+ L.forEach(function(a){var d=String(a.le||'').slice(0,10);if(d!==jour){if(lignes.length)h+=UI.bloc(jourLong(jour),UI.liste(lignes));lignes=[];jour=d}
+  var heure=a.le?new Date(a.le).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'';
+  lignes.push(UI.ligne({titre:a.quoi,sous:nomMembre(a.qui)+' · '+heure,ongl:/^tache:/.test(a.lien||'')?'taches':''}))});
+ if(lignes.length)h+=UI.bloc(jourLong(jour),UI.liste(lignes));
+ if(!L.length)h+=UI.liste([],'Aucune action pour ce filtre.');
+ $('main').innerHTML=h+maj()}
+function jourLong(d){if(!d)return '';var x=new Date(d+'T12:00:00');return x.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
+document.addEventListener('click',function(ev){if(ONG!=='activite')return;
+ var f=ev.target.closest&&ev.target.closest('[data-acf]');if(f){AC.f=f.getAttribute('data-acf');rendreActivite();return}
+ var a=ev.target.closest&&ev.target.closest('[data-ac]');if(a){chargerActivite()}});
 // ---------- vue calendrier du mois (2026-12-10) : jours vides, rythme bien / générique ----------
 var MENUC=false,MENUAN='';
 function menuMois(y){var N=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],an=MENUAN||String(y),h='<div class="mmenu"><div class="man"><button data-an="-1" aria-label="Année précédente">‹</button><b>'+an+'</b><button data-an="1" aria-label="Année suivante">›</button></div><div class="mg">';
@@ -806,9 +1144,8 @@ $('valider').onclick=function(){var ids=Object.keys(choix),t=[];if(!ids.length)r
  var pl=bi.filter(function(id){return choix[id].date}).length,md=bi.filter(function(id){return choix[id].conseil}).length,ec=bi.filter(function(id){return choix[id].ecarter===true}).length,lc=bi.filter(function(id){return choix[id].legendeConseil!=null}).length;
  if(ret)t.push(ret+' retiré'+(ret>1?'s':''));if(rem)t.push(rem+' remis');if(dep)t.push(dep+' décalé'+(dep>1?'s':''));if(leg)t.push(leg+' légende'+(leg>1?'s':''));if(pl)t.push(pl+' conseil'+(pl>1?'s':'')+' placé'+(pl>1?'s':''));if(md)t.push(md+' texte'+(md>1?'s':'')+' modifié'+(md>1?'s':''));if(lc)t.push(lc+' légende'+(lc>1?'s':'')+' de conseil');if(ec)t.push(ec+' conseil'+(ec>1?'s':'')+' écarté'+(ec>1?'s':''));if(ni.length)t.push(ni.length+' nouveau'+(ni.length>1?'x':'')+' conseil'+(ni.length>1?'s':''));
  var sd=ids.filter(function(id){return /^d-/.test(id)}).length;if(sd)t.push(sd+' post'+(sd>1?'s':'')+' SUPPRIMÉ'+(sd>1?'S':'')+' définitivement, sans retour');var va=ids.filter(function(id){return /^v-/.test(id)}).length;if(va)t.push(va+' post'+(va>1?'s':'')+' validé'+(va>1?'s':''));
- $('conf').querySelector('p').textContent='Valider ces changements'+(t.length?' ('+t.join(', ')+')':'')+' ?';$('conf').className='conf on'};
-$('non').onclick=function(){$('conf').className='conf'};
-$('oui').onclick=function(){$('conf').className='conf';var v=$('valider'),r={};
+ UI.confirmer('Valider ces changements'+(t.length?' ('+t.join(', ')+')':'')+' ?',{danger:sd>0}).then(function(ok){if(ok)envoyerChoix()})};
+function envoyerChoix(){var v=$('valider'),r={};
  // un choix sur un post déjà en synchro complète le choix précédent (le script Google garde un seul choix par post)
  Object.keys(choix).forEach(function(id){r[id]=cp(serveur[id]&&serveur[id].ok!==false?serveur[id]:{},choix[id]);delete r[id].le});
  if(Object.keys(r).some(function(id){return r[id].date&&r[id].date<=D.aujourdhui})){barre('Une date choisie est passée : corrigez-la avant de valider.','ko');return}
