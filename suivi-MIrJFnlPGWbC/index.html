@@ -423,6 +423,7 @@ button.indic{cursor:pointer}button.indic:hover{background:#eef0f6}
 .lo-h small{display:block;font-size:12.5px;color:var(--gris)}.lo-h p{margin:2px 0 0;font-size:14.5px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
 .lo-h summary{cursor:pointer;font-size:14.5px;font-weight:700;color:var(--navy);margin-top:2px}.lo-h details p{background:#f6f7fa;border-radius:14px;padding:10px 14px;margin-top:6px}
 .bloc.lo-sim{background:#fbfbfd;border:1.5px dashed #b9bfd0;box-shadow:none}.lo-bts{display:flex;flex-wrap:wrap;gap:8px}.lo-sim .btn{background:#fff;border:1px solid #d7dae3;text-align:left}
+.lo-page{margin:10px 0 14px}.lo-page a{display:inline-block;text-decoration:none;background:var(--navy)!important;color:#fff}
 .lo-occupe #main{opacity:.6;pointer-events:none}
 </style></head><body>
 <div class="top"><button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button><span class="mq"><img src="logo.png" alt="Sud Est Immobilier"></span><div class="pf"><span>Sud Est Immobilier</span><span class="av">SEI</span></div></div>
@@ -1051,7 +1052,7 @@ document.addEventListener('click',function(ev){var l=ev.target.closest&&ev.targe
 // Les dates des échanges et des étapes suivent l'horloge de la demande (maintenant), qu'on peut avancer pour jouer la suite.
 var LO={l:null,eq:[],moi:null,fictif:true,r:null,closes:0,f:'traiter',bien:'',sel:null,d:null,ech:null,form:null,pre:null,err:'',info:'',occupe:false,touche:false,le:0};
 var LOS={a_contacter:['À contacter','att'],dossier:['Dossier attendu','info'],a_verifier:['Dossier à vérifier','att'],valide:['Créneaux à proposer','att'],creneau:['Choix du créneau','info'],visite:['Visite prévue','info'],confirmee:['Visite confirmée','ok'],a_rappeler:['Candidat à appeler','bad'],faite:['Visite faite','att'],retenue:['Retenu','ok'],refusee:['Refusé','neutre'],sans_suite:['Sans suite','neutre'],absent:['Absent à la visite','neutre']};
-var LOQ={relance:'Relance automatique',classement:'Classement sans suite',perime:'Fin des créneaux proposés',rappel:'Rappel de la visite',sansReponse:'Alerte si pas de réponse'};
+var LOQ={envoi:'Envoi automatique du dossier',relance:'Relance automatique',classement:'Classement sans suite',perime:'Fin des créneaux proposés',rappel:'Rappel de la visite',sansReponse:'Alerte si pas de réponse'};
 var LOSRC={leboncoin:'Leboncoin',bienici:'Bien’ici',seloger:'SeLoger',site:'Site de l’agence',telephone:'Téléphone',autre:'Autre'};
 var LOCLOS=['retenue','refusee','sans_suite','absent'];
 function loNom(o){return [o.prenom,o.nom].filter(Boolean).join(' ')||o.email||o.tel||'Candidat sans nom'}
@@ -1128,6 +1129,7 @@ function loActe(acte,t,v){return UI.bouton(t,{v:v||'',petit:1,attr:'data-lo="act
 function blocAFaire(o,admin){var t='',b='',pr=o.prochaine?'<p class="ta-meta">'+e(LOQ[o.prochaine.quoi])+' : '+e(loQuand(o.prochaine.le))+'</p>':'',st=o.statut;
  if(loPassee(o)||(st==='a_rappeler'&&o.rdv&&o.rdv.passe)){t='La visite était prévue '+loCreneau(o.rdv.debut)+'. Le candidat est venu ?';b=loActe('faite','Visite faite')+loActe('absent','Absent','gris')}
  else if(st==='a_contacter'){t=o.tel?'Pas de mail, et pas d’accord pour les SMS. Appelle-le, puis ajoute son mail (ou coche l’accord SMS) : la chaîne démarre toute seule.':'Aucun contact exploitable. Cherche-le dans Hektor ou dans le message du portail, puis ajoute-le ici.';b=UI.bouton('Ajouter un contact',{petit:1,attr:'data-lo="modifier"'})+loActe('sansSuite','Classer sans suite','gris')}
+ else if(st==='dossier'&&!o.manque.length){t='Rien à faire : toutes les pièces sont déposées, le candidat n’a pas encore touché « Envoyer ». Sans geste de sa part, le dossier part tout seul.';b=loActe('sansSuite','Classer sans suite','gris')}
  else if(st==='dossier'){t='Rien à faire : le candidat a reçu la liste des pièces'+(o.relanceLe?' et une relance':'')+'. Dès que le dossier est complet, il passe dans « À traiter ».';b=loActe('sansSuite','Classer sans suite','gris')}
  else if(st==='a_verifier'){t=(o.dossierFacile?'Le candidat a envoyé son lien DossierFacile.':'Toutes les pièces obligatoires sont là.')+' À contrôler : revenus d’au moins 3 fois le loyer'+(o.loyer?' ('+Math.round(3*parseFloat(o.loyer.replace(',','.'))).toLocaleString('fr-FR')+' €)':'')+(o.garant&&o.garant!=='visale'?', 4 fois pour le garant':'')+'.';
   b=admin?loActe('valider','Valider le dossier')+loActe('refuser','Refuser','rouge'):'<p class="ta-meta">Décision réservée à un administrateur.</p>'}
@@ -1159,14 +1161,15 @@ function blocEchanges(){var E=LO.ech||[],T={envoye:'Envoyé au candidat',recu:'C
   return '<li class="h-'+e(x.sens)+'"><small>'+e(loQuand(x.le))+' · '+e(t)+'</small>'+(x.sens==='envoye'?'<details><summary>'+e(x.objet||x.texte.slice(0,70)+(x.texte.length>70?'…':''))+'</summary><p>'+e(x.texte)+'</p></details>':'<p>'+e(x.texte)+'</p>')+'</li>'}).join('')+'</ol>')}
 
 // ---- panneau de simulation : on joue le candidat et le temps qui passe ----
-function blocSimulation(o){if(loClose(o))return '';
+function blocSimulation(o){var page=o.jeton?'<p class="lo-page"><a class="btn petit" href="../dossier-location/#'+e(o.jeton)+'" target="_blank" rel="noopener noreferrer">Ouvrir la page du candidat</a></p>':'';
+ if(loClose(o))return page?'<section class="bloc lo-sim"><div class="bloc-t"><h3>Simulation</h3></div>'+page+'</section>':'';
  function b(t,quoi,x){return '<button class="btn gris petit" data-lo="jouer" data-quoi="'+quoi+'"'+(x?' data-v="'+e(x)+'"':'')+'>'+e(t)+'</button>'}
  var c='',st=o.statut;
- if(st==='dossier')c=o.manque.map(function(k){return b('Dépose : '+loPiece(k).n.toLowerCase(),'piece',k)}).join('')+b('Dépose tout','complet')+b('Envoie son DossierFacile','dossierFacile')+b('Dépose un RIB (interdit)','piece','rib');
+ if(st==='dossier')c=o.manque.map(function(k){return b('Dépose : '+loPiece(k).n.toLowerCase(),'piece',k)}).join('')+b(o.manque.length?'Dépose tout':'Touche « Envoyer »','complet')+b('Envoie son DossierFacile','dossierFacile')+b('Dépose un RIB (interdit)','piece','rib');
  if(st==='creneau')c=o.creneaux.map(function(x){return b('Choisit '+loCreneau(x),'creneau',x)}).join('');
  if(st==='visite'||st==='a_rappeler')c=b('Répond OUI','oui');
  var saut=o.prochaine?'Aller à : '+LOQ[o.prochaine.quoi].toLowerCase():o.rdv&&!o.rdv.passe&&st!=='faite'?'Aller à l’heure de la visite':'';
- return '<section class="bloc lo-sim"><div class="bloc-t"><h3>Simulation</h3></div><p class="ta-meta">'+(+o.decalage?'Horloge avancée : pour cette demande, on est le ':'Pour cette demande, on est le ')+e(loQuand(o.maintenant))+'.</p>'
+ return '<section class="bloc lo-sim"><div class="bloc-t"><h3>Simulation</h3></div><p class="ta-meta">'+(+o.decalage?'Horloge avancée : pour cette demande, on est le ':'Pour cette demande, on est le ')+e(loQuand(o.maintenant))+'.</p>'+page
   +(c?'<h4 class="fb-h">Jouer le candidat</h4><div class="lo-bts">'+c+'</div>':'')
   +'<h4 class="fb-h">Faire passer le temps</h4><div class="lo-bts">'+(saut?b(saut,'temps'):'')+b('+ 24 h','temps','24')+'</div></section>'}
 
