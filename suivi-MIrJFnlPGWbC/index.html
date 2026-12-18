@@ -762,10 +762,62 @@ body #photos-vue .coche input{accent-color:var(--v-accent)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01ms!important}}
 body.sobre .bloc,body.sobre .comp,body.sobre .kpi,body.sobre .mc,body.sobre .pubsw,body.sobre .tuile,body.sobre .bloc-insp,body.sobre .attendu,body.sobre .env,body.sobre .dos,body.sobre .fi,body.sobre .bien,body.sobre .cj:not(.hors){background:#223231!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 body.sobre .tabs{background:#1c2b2b!important}
+
+/* ---------- retouches de Gabriel (2026-12-18) : barres masquées, couleur sur l'essentiel, menu par sections ---------- */
+/* le défilement reste, seules les barres sont cachées */
+*{scrollbar-width:none!important}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+:root{--c-org:#8fc2ff;--c-immo:#ffb86b;--c-com:#e2a4ff;--c-dev:#5fe3bd;--c-adm:#b7c5c2;--c-fort:#ffc857;--c-urgent:#ff8a70;--c-ok:#7fe0a0}
+
+/* recherche agrandie */
+.tb-rech{min-width:340px;min-height:49px;padding:12px 16px 12px 20px;font-size:14.5px;border:1px solid rgba(242,250,247,.3)}
+.tb-rech svg{width:20px;height:20px;color:var(--v-accent)}
+.tb-rech kbd{margin-left:auto}
+@media(min-width:900px){.tb{height:63px}}
+
+/* menu : une couleur par section, sections séparées par un trait */
+[data-sec="org"]{--c:var(--c-org)}[data-sec="immo"]{--c:var(--c-immo)}[data-sec="com"]{--c:var(--c-com)}[data-sec="dev"]{--c:var(--c-dev)}[data-sec="adm"]{--c:var(--c-adm)}
+.tabs .grp{color:var(--c)!important;font-size:10.5px!important;font-weight:700!important;border-top:1px solid rgba(236,245,239,.17);margin:8px 6px 3px!important;padding:11px 7px 3px!important}
+.tabs .tab svg{color:var(--c,var(--v-accent))}
+.tabs .tab.on{background:rgba(236,245,239,.15);background:color-mix(in srgb,var(--c,#dce9b8) 20%,transparent);border-color:color-mix(in srgb,var(--c,#dce9b8) 45%,transparent)}
+.tabs .tab.on svg{color:var(--c,var(--v-accent))}
+.tabs .tab.bientot .pt{background:var(--c)}
+.tabs .pastille,.v-dock i{background:var(--c-urgent)!important;color:#2a0d06!important;font-weight:700!important;min-width:23px;text-align:center}
+@media(min-width:900px){.tabs .tab{min-height:33px;padding-top:5px;padding-bottom:5px}.tabs .v-sys{margin-top:auto;margin-bottom:2px;padding-top:8px}.tabs{padding-top:15px!important}.tabs .tab,.tabs .grp{flex:none}.lg{padding-bottom:8px!important}}
+@media(min-width:900px) and (max-height:1000px){.tabs .profil{display:none!important}}
+
+/* états : pleins quand ils demandent une action */
+.statut.s-att{background:var(--c-fort);color:#2b1d02}
+.statut.s-bad{background:var(--c-urgent);color:#2a0d06}
+.statut.s-ok{background:rgba(127,224,160,.2);color:#a9f0bf}
+.statut.s-info{background:rgba(143,194,255,.2);color:#bbdbff}
+.item:has(.s-att) .l-date{background:rgba(255,200,87,.2)!important;border-color:var(--c-fort)}
+.item:has(.s-info) .l-date{background:rgba(143,194,255,.17)!important;border-color:rgba(143,194,255,.55)}
+.item:has(.s-ok) .l-date{background:rgba(127,224,160,.17)!important;border-color:rgba(127,224,160,.55)}
+.item.n-att::before{background:var(--c-fort)}.item.n-bad::before{background:var(--c-urgent)}.item.n-att::before,.item.n-bad::before{width:5px}
+.bloc:has(.item.n-att){border-color:rgba(255,200,87,.6);background:linear-gradient(135deg,rgba(255,200,87,.17),rgba(255,200,87,.03) 60%),var(--v-surface)}
+.bloc:has(.item.n-bad){border-color:rgba(255,138,112,.65);background:linear-gradient(135deg,rgba(255,138,112,.2),rgba(255,138,112,.03) 60%),var(--v-surface)}
+
+/* indicateurs : un chiffre, une couleur */
+.indic b{color:var(--c-org)}.indic:nth-child(3) b{color:var(--c-ok)}.indic:nth-child(4) b{color:var(--c-com)}
+.indic.att{background:rgba(255,200,87,.18)!important;border-color:var(--c-fort)}.indic.att b,.indic.att em{color:var(--c-fort)!important}
+.tuile.att{outline:2px solid var(--c-fort)}
+.kpi b{color:var(--c-org)}.kpi:nth-child(2n) b{color:var(--c-com)}.kpi:nth-child(3n) b{color:var(--c-ok)}
+
+/* mode d'emploi : logos en couleur */
+.mc:nth-child(6n+1){--c:var(--c-org)}.mc:nth-child(6n+2){--c:var(--c-ok)}.mc:nth-child(6n+3){--c:var(--c-immo)}.mc:nth-child(6n+4){--c:var(--c-com)}.mc:nth-child(6n+5){--c:var(--c-urgent)}.mc:nth-child(6n){--c:var(--c-dev)}
+.mode .mc .mi{background:var(--c)}.mode .mc .mi svg{stroke:#16211f;stroke-width:1.9}
+.mode .mc small{color:var(--c);font-weight:700}
+.mode.rythme .mc.bleu{background:color-mix(in srgb,var(--c) 14%,rgba(22,31,34,.81));border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+.mode.etat2 .st-ok{--c:var(--c-ok)}.mode.etat2 .st-att{--c:var(--c-fort)}.mode.etat2 .st-bad{--c:var(--c-urgent)}.mode.etat2 .st-info{--c:var(--c-org)}
+
+/* agenda : aujourd'hui ressort */
+.bloc.ag-auj{border:2px solid var(--v-accent);background:linear-gradient(135deg,rgba(220,233,184,.2),rgba(220,233,184,.04) 55%),var(--v-surface)}
+.bloc.ag-auj h3{color:var(--v-accent)!important}
 </style></head><body>
 <div class="wallpaper" aria-hidden="true"></div>
 <div class="top"><button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button><span class="mq"><img src="logo.png" alt="Sud Est Immobilier"></span><div class="pf"><span>Sud Est Immobilier</span><span class="av">SEI</span></div><button class="tb-btn" data-v="rech" aria-label="Rechercher un module"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button></div>
-<div class="zone"><div class="tb"><div class="tb-crumb"><span>SEI</span><i>/</i><b id="v-crumb">Accueil</b></div><div class="tb-act"><button class="tb-rech" data-v="rech"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Rechercher <kbd>Ctrl K</kbd></button><button class="tb-btn" data-v="sobre" aria-pressed="false" aria-label="Mode sobre (sans image de fond)" title="Mode sobre"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M3.5 15l4.5-4 4 3.5 3-2.5 5 4"/></svg></button><span class="tb-sep"></span><button class="tb-btn" data-v="etat" aria-label="Centre des automatisations" title="Centre des automatisations"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M6 18l1.6-1.6M16.4 7.6L18 6"/></svg></button></div></div><header><h1>Planning</h1><span class="hsync" id="hsync"></span><span class="n" id="n">…</span></header>
+<div class="zone"><div class="tb"><div class="tb-crumb"><span>SEI</span><i>/</i><b id="v-crumb">Accueil</b></div><div class="tb-act"><button class="tb-rech" data-v="rech"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Rechercher <kbd>Ctrl K</kbd></button><span class="tb-sep"></span><button class="tb-btn" data-v="etat" aria-label="Centre des automatisations" title="Centre des automatisations"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M6 18l1.6-1.6M16.4 7.6L18 6"/></svg></button></div></div><header><h1>Planning</h1><span class="hsync" id="hsync"></span><span class="n" id="n">…</span></header>
 <main id="main"><p class="vide">Chargement…</p></main>
 <section id="photos-vue" hidden>
 <style>
@@ -978,27 +1030,27 @@ window.seiPhotos={init:function(cle,api){CLE=cle||"";API=api||"";if(!CLE||!API)m
 <nav class="tabs" id="tabs">
  <div class="lg"><span class="mq"><img src="logo.png" alt="Sud Est Immobilier"></span><div class="lg-t"><strong>Sud Est Immobilier</strong><small>Espace agence</small></div></div>
  <button class="tab" data-tab="accueil"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/></svg>Accueil</button>
- <div class="grp">Organisation</div>
- <button class="tab" data-tab="taches"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.3 12.4l2.6 2.6 4.9-5.4"/></svg>Tâches</button>
- <button class="tab" data-tab="agenda"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h3"/></svg>Agenda</button>
- <div class="grp">Activité immobilière</div>
- <button class="tab" data-tab="location"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.2"/><path d="M11 12l8.5-8.5M16 7l2.8 2.8"/></svg><span class="lc">Demandes de location</span><span class="lp">Location</span></button>
- <button class="tab" data-tab="biens"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-6h5v6"/></svg>Fiches des biens</button>
- <div class="grp">Développement</div>
- <span class="tab bientot" aria-disabled="true"><i class="pt"></i>Boîtage et visibilité<em>Bientôt</em></span>
- <div class="grp">Communication · Instagram</div>
- <button class="tab" data-tab="planning"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Planning</button>
- <button class="tab" data-tab="valider"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.6 2.6 4.9-5.4"/></svg><span class="lc">À valider</span><span class="lp">À valider</span><span class="pastille" id="nbval" hidden></span></button>
- <button class="tab" data-tab="inspis"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.8 5.4-.7z"/></svg>Inspis</button>
- <button class="tab" data-tab="photos"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.3-2h6l1.3 2h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg>Photos</button>
- <button class="tab" data-tab="dossiers"><svg viewBox="0 0 24 24"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>Visuels des biens</button>
- <button class="tab" data-tab="historique"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="lc">Historique</span><span class="lp">Passé</span></button>
- <button class="tab" data-tab="banque"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span class="lc">Banque de posts</span><span class="lp">Posts</span></button>
- <button class="tab" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg>Stats</button>
- <div class="grp">Administration</div>
- <button class="tab" data-tab="activite"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Activité</button>
- <button class="tab" data-tab="etat"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><span class="lc">Automatisations</span><span class="lp">Système</span></button>
- <button class="tab" data-tab="mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1.1.9-1.1 1.7M12 16.8v.1"/></svg><span class="lc">Mode d’emploi</span><span class="lp">Aide</span></button>
+ <div class="grp" data-sec="org">Organisation</div>
+ <button data-sec="org" class="tab" data-tab="taches"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.3 12.4l2.6 2.6 4.9-5.4"/></svg>Tâches</button>
+ <button data-sec="org" class="tab" data-tab="agenda"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h3"/></svg>Agenda</button>
+ <div class="grp" data-sec="immo">Activité immobilière</div>
+ <button data-sec="immo" class="tab" data-tab="location"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.2"/><path d="M11 12l8.5-8.5M16 7l2.8 2.8"/></svg><span class="lc">Demandes de location</span><span class="lp">Location</span></button>
+ <button data-sec="immo" class="tab" data-tab="biens"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-6h5v6"/></svg>Fiches des biens</button>
+ <div class="grp" data-sec="com">Communication · Instagram</div>
+ <button data-sec="com" class="tab" data-tab="planning"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Planning</button>
+ <button data-sec="com" class="tab" data-tab="valider"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.6 2.6 4.9-5.4"/></svg><span class="lc">À valider</span><span class="lp">À valider</span><span class="pastille" id="nbval" hidden></span></button>
+ <button data-sec="com" class="tab" data-tab="inspis"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.8 5.4-.7z"/></svg>Inspis</button>
+ <button data-sec="com" class="tab" data-tab="photos"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.3-2h6l1.3 2h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg>Photos</button>
+ <button data-sec="com" class="tab" data-tab="dossiers"><svg viewBox="0 0 24 24"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>Visuels des biens</button>
+ <button data-sec="com" class="tab" data-tab="historique"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="lc">Historique</span><span class="lp">Passé</span></button>
+ <button data-sec="com" class="tab" data-tab="banque"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span class="lc">Banque de posts</span><span class="lp">Posts</span></button>
+ <button data-sec="com" class="tab" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg>Stats</button>
+ <div class="grp" data-sec="dev">Développement</div>
+ <span data-sec="dev" class="tab bientot" aria-disabled="true"><i class="pt"></i>Boîtage et visibilité<em>Bientôt</em></span>
+ <div class="grp" data-sec="adm">Administration</div>
+ <button data-sec="adm" class="tab" data-tab="activite"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Activité</button>
+ <button data-sec="adm" class="tab" data-tab="etat"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><span class="lc">Automatisations</span><span class="lp">Système</span></button>
+ <button data-sec="adm" class="tab" data-tab="mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1.1.9-1.1 1.7M12 16.8v.1"/></svg><span class="lc">Mode d’emploi</span><span class="lp">Aide</span></button>
 <div class="v-sys" id="v-sys" hidden><i></i><div><b></b><small></small></div></div><div class="profil"><span class="av">SEI</span><div><b>Sud Est Immobilier</b><small>Villiers-sur-Marne</small></div></div></nav>
 <nav class="v-dock" id="v-dock" aria-label="Navigation principale"></nav>
 <div class="v-pal-fond" id="v-pal"><div class="v-pal" role="dialog" aria-modal="true" aria-label="Rechercher un module"><input id="v-pal-q" type="search" placeholder="Rechercher un module : planning, location, tâches…" autocomplete="off"><ul id="v-pal-l"></ul></div></div>
@@ -1764,7 +1816,6 @@ document.addEventListener('click',function(ev){if(ONG!=='activite')return;
 var AG={e:null,eq:[],moi:null,fictif:false,sem:null,f:'tous',ouv:null,pre:null,err:'',info:'',occupe:false,annul:null,le:0,sync:null};
 var TYP={visite:'Visite',estimation:'Estimation',rdv:'Rendez-vous',echeance:'Échéance'},TYC={visite:'info',estimation:'att',rdv:'neutre',echeance:'bad'};
 var SEV={prevu:'Prévu',confirme:'Confirmé',realise:'Réalisé',annule:'Annulé',non_honore:'Non honoré'},SEC={prevu:'neutre',confirme:'ok',realise:'ok',annule:'neutre',non_honore:'bad'};
-function lundi(d){var x=new Date(d+'T12:00:00Z'),w=(x.getUTCDay()+6)%7;return plus(d,-w)}
 function heureEvt(o){return o.debut.length>10?o.debut.slice(11,16).replace(':',' h '):'Journée'}
 function evtParId(id){return (AG.e||[]).filter(function(x){return x.id===id})[0]}
 function chargerAgenda(silencieux){
@@ -1776,7 +1827,7 @@ function envoyerAg(corps,ok){if(AG.occupe)return Promise.resolve();AG.occupe=tru
  return api(corps).then(function(j){AG.occupe=false;return ok(j)}).catch(function(x){AG.occupe=false;throw x})}
 
 function rendreAgenda(){
- if(!AG.sem)AG.sem=lundi(D.aujourdhui);
+ if(!AG.sem)AG.sem=D.aujourdhui;
  if(!AG.e&&!AG.err){$('n').textContent='…';$('main').innerHTML='<p class="vide">Chargement de l’agenda…</p>';chargerAgenda();return}
  if(!AG.e){$('n').textContent='';$('main').innerHTML='<div class="alerte">Agenda indisponible : '+e(AG.err)+'</div><p>'+UI.bouton('Réessayer',{id:'ag-retry'})+'</p>';$('ag-retry').onclick=function(){AG.err='';rendreAgenda()};return}
  var moi=AG.moi?AG.moi.email:'',fin=plus(AG.sem,6),a=D.aujourdhui;
@@ -1835,7 +1886,7 @@ function enregistrerEvt(){
  var b=$('ev-ok');b.disabled=true;b.textContent='Enregistrement…';
  envoyerAg(cur?{action:'evenementEnregistrer',evenement:q,vu:cur.majLe}:{action:'evenementEnregistrer',evenement:q,nouveau:true},function(j){
   evtMajLocale(j.evenement);AG.ouv=null;AG.pre=null;AG.info=j.conflit?texteConflit(j.conflit).replace('cette tâche','ce rendez-vous'):'';
-  var dj=j.evenement.debut.slice(0,10);AG.sem=lundi(dj);rendreAgenda()})
+  var dj=j.evenement.debut.slice(0,10);if(dj<AG.sem||dj>plus(AG.sem,6))AG.sem=dj;rendreAgenda()})
   .catch(function(x){var m=erreurServeur(x);b.disabled=false;b.textContent=cur?'Enregistrer':'Créer';err.textContent=m||''})}
 function supprimerEvt(id){var o=evtParId(id);if(!o)return;
  UI.confirmer('Supprimer « '+o.titre+' » ?',{oui:'Supprimer',danger:true,detail:'Tu pourras annuler tout de suite après, et un administrateur pendant 30 jours.'}).then(function(ok){if(!ok)return;
@@ -1860,7 +1911,7 @@ document.addEventListener('click',function(ev){
  var k=a.getAttribute('data-ag'),id=a.getAttribute('data-id');
  if(k==='prec'){AG.sem=plus(AG.sem,-7);rendreAgenda();return}
  if(k==='suiv'){AG.sem=plus(AG.sem,7);rendreAgenda();return}
- if(k==='auj'){AG.sem=lundi(D.aujourdhui);rendreAgenda();return}
+ if(k==='auj'){AG.sem=D.aujourdhui;rendreAgenda();return}
  if(k==='nouveau'){AG.ouv='nouveau';AG.info='';rendreAgenda();var t=$('ev-titre');if(t)t.focus();return}
  if(k==='ouvrir'){AG.ouv=id;AG.info='';rendreAgenda();var z=$('ev-titre');if(z)z.scrollIntoView({block:'center'});return}
  if(k==='fermer'){AG.ouv=null;AG.pre=null;rendreAgenda();return}
@@ -2141,7 +2192,7 @@ function charger(silencieux){return lireDonnees().then(function(d){
 charger();
 setInterval(function(){if(!ouvert&&!ouvertB&&!ouvertN&&!nb()&&!envoi)charger(true)},120000);
 // ---------- Direction artistique V2 (2026-12-18) : habillage seulement, aucune donnée ni logique métier ----------
-// Fil d'Ariane, onglet courant sur <body data-ong>, mode sobre (préférence locale seiSobre), dock du téléphone,
+// Fil d'Ariane, onglet courant sur <body data-ong>, dock du téléphone,
 // recherche de modules (Ctrl K). Toute navigation passe par un clic sur le vrai bouton .tab : même chemin que le menu.
 (function(){
  function q(s,r){return (r||document).querySelector(s)}
@@ -2164,10 +2215,6 @@ setInterval(function(){if(!ouvert&&!ouvertB&&!ouvertN&&!nb()&&!envoi)charger(tru
   dock.innerHTML=L.map(function(x){var b=tab(x[0]),s=b?b.querySelector('svg'):null;return '<button data-d="'+x[0]+'">'+(s?s.outerHTML:'')+x[1]+'</button>'}).join('')
    +'<button data-d="menu" aria-label="Tous les modules"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>';
   dock.addEventListener('click',function(ev){var b=ev.target.closest('[data-d]');if(!b)return;var d=b.getAttribute('data-d');if(d==='menu')menu(true);else aller(d)})}
- // 4. mode sobre (sans image de fond), mémorisé sur l'appareil
- function sobre(v){document.body.classList.toggle('sobre',v);try{localStorage.setItem('seiSobre',v?'1':'0')}catch(x){}
-  [].forEach.call(document.querySelectorAll('[data-v="sobre"]'),function(b){b.setAttribute('aria-pressed',v?'true':'false')})}
- var s0=false;try{s0=localStorage.getItem('seiSobre')==='1'}catch(x){}sobre(s0);
  // 5. recherche de modules
  var pal=$('v-pal'),pq=$('v-pal-q'),pl=$('v-pal-l'),sel=0,res=[];
  function modules(){var g='';return [].map.call(document.querySelectorAll('#tabs > *'),function(el){if(el.classList.contains('grp')){g=el.textContent;return null}
@@ -2185,7 +2232,7 @@ setInterval(function(){if(!ouvert&&!ouvertB&&!ouvertN&&!nb()&&!envoi)charger(tru
   pal.addEventListener('click',function(ev){if(ev.target===pal)fermerPal()})}
  document.addEventListener('keydown',function(ev){if((ev.ctrlKey||ev.metaKey)&&(ev.key==='k'||ev.key==='K')){ev.preventDefault();if(pal.classList.contains('on'))fermerPal();else ouvrirPal()}});
  document.addEventListener('click',function(ev){var b=ev.target.closest('[data-v]');if(!b)return;var v=b.getAttribute('data-v');
-  if(v==='rech')ouvrirPal();else if(v==='sobre')sobre(!document.body.classList.contains('sobre'));else if(v==='etat')aller('etat')});
+  if(v==='rech')ouvrirPal();else if(v==='etat')aller('etat')});
  // le titre change à chaque rendu (onglets()) : c'est notre signal, sans toucher au code existant
  var h1=q('header h1');if(h1&&window.MutationObserver)new MutationObserver(suivre).observe(h1,{childList:true,characterData:true,subtree:true});
  var nv=$('nbval');if(nv&&window.MutationObserver)new MutationObserver(suivre).observe(nv,{childList:true,attributes:true,characterData:true,subtree:true});
