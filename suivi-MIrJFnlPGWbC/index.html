@@ -426,6 +426,9 @@ button.indic{cursor:pointer}button.indic:hover{background:#eef0f6}
 .lo-page{margin:10px 0 14px}.lo-page a{display:inline-block;text-decoration:none;background:var(--navy)!important;color:#fff}
 .lo-occupe #main{opacity:.6;pointer-events:none}
 
+.indics.i3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.indics.i3 .indic{padding-left:10px;padding-right:10px}
+
 /* ============================================================================
    Direction artistique V2 (2026-12-18) : verre fumé, fond architectural, Inter, mode sombre.
    Référence visuelle : maquette V2 (Alternance/.claude/sei-kit-v2/). Chargé EN DERNIER : ce fichier
@@ -1328,21 +1331,46 @@ function actionsAccueil(av,nv){var L=[],S=D.systeme||{},al=D.alertes||[],N={urge
  (S.jetons||[]).forEach(function(j){if(j.reste!=null&&j.reste<=30)L.push({niv:j.reste<=7?'bad':'att',titre:j.nom+' expire dans '+j.reste+' jour'+(j.reste>1?'s':''),ongl:'etat'})});
  if(S.planningJusqua){var jr=Math.round((Date.parse(S.planningJusqua)-Date.parse(D.aujourdhui))/864e5);if(jr<10)L.push({niv:jr<3?'bad':'att',titre:'Planning prêt seulement jusqu’au '+fmtJ(S.planningJusqua),ongl:'planning'})}
  envoisLoc().forEach(function(x){var st=statutEnvoi(x);if(st.c==='bad')L.push({niv:'bad',titre:'Envoi de photos bloqué',sous:st.t,ongl:'photos'})});
+ if(LO.l){var dt=LO.l.filter(loATraiter),ur=dt.filter(function(o){return o.statut==='a_rappeler'||loPassee(o)}).length;
+  if(dt.length)L.push({niv:ur?'bad':'att',titre:dt.length+' demande'+(dt.length>1?'s':'')+' de location à traiter',sous:ur?ur+' à rappeler ou à conclure après la visite':'Dossiers, créneaux ou appels en attente',ongl:'location'})}
+ if(TA.t){var tr=TA.t.filter(enRetard);if(tr.length)L.push({niv:'att',titre:tr.length+' tâche'+(tr.length>1?'s':'')+' en retard',sous:tr[0].titre,ongl:'taches'})}
+ if(AG.e){var hv=aujVisites().length;if(hv)L.push({niv:'info',titre:hv+' visite'+(hv>1?'s':'')+' ou rendez-vous aujourd’hui',sous:aujVisites()[0].titre,ongl:'agenda'})}
  var o={bad:0,att:1,info:2,ok:3};return L.sort(function(x,y){return o[x.niv]-o[y.niv]})}
 function stPost(p){var a=aValiderP(p),c=cur(p),s=p.statut;
  if(a)return UI.statut('À valider','att');if(!c.ok)return UI.statut('Retiré','neutre');
  return UI.statut(LIB[s]||s,s==='publié'?'ok':s==='non publié'||s==='en retard'?'bad':s==='prévu'?'info':'neutre')}
 function lignePost(p,ongl){var x=jd(p.date);return UI.ligne({date:{j:x.j,n:x.n},titre:p.titre,sous:[p.genre==='bien'?'Bien':'Conseil, inspi, taux',FMT[p.format]||p.format,p.heure].filter(Boolean).join(' · '),droite:stPost(p),ongl:ongl})}
-function rendreAccueil(){var av=aVenir(),nv=av.filter(aValiderP).length,S=D.systeme||{};
+function evtsEntre(d1,d2){return (AG.e||[]).filter(function(o){var d=o.debut.slice(0,10);return d>=d1&&d<=d2&&o.statut!=='annule'}).sort(function(a,b){return a.debut<b.debut?-1:a.debut>b.debut?1:0})}
+function aujVisites(){return evtsEntre(D.aujourdhui,D.aujourdhui)}
+function mesTaches(){var m=TA.moi&&TA.moi.email;return (TA.t||[]).filter(function(t){return t.statut!=='terminee'&&(!m||t.responsable===m||enRetard(t))}).sort(triTaches)}
+function accChargerTout(){if(!LO.l&&!LO.err)chargerLocation(true);if(!TA.t&&!TA.err)chargerTaches(true);if(!AG.e&&!AG.err)chargerAgenda(true)}
+function blocDemandesAcc(){
+ if(!LO.l)return UI.bloc('Demandes de location',LO.err?'<p class="l-vide">Module pas encore disponible.</p>':'<p class="l-vide">Chargement…</p>');
+ var T=LO.l.filter(function(o){return !loClose(o)}),dt=T.filter(loATraiter).sort(function(a,b){function r(o){return o.statut==='a_rappeler'||loPassee(o)?0:1}return r(a)-r(b)||(a.recuLe<b.recuLe?1:-1)}),
+  att=T.filter(function(o){return o.statut==='dossier'}).length,vis=T.filter(function(o){return (o.statut==='visite'||o.statut==='confirmee')&&!loPassee(o)}).length;
+ var h='<div class="indics i3">'+UI.indic('À traiter',String(dt.length),{ongl:'location',att:dt.length>0})+UI.indic('Dossiers attendus',String(att),{ongl:'location'})+UI.indic('Visites prévues',String(vis),{ongl:'location'})+'</div>'
+  +UI.liste(dt.slice(0,4).map(function(o){var s=loStatut(o);return UI.ligne({titre:loNom(o),sous:[o.bienTitre,loSuite(o)].filter(Boolean).join(' · '),droite:UI.statut(s[0],s[1]),ongl:'location'})}),'Aucune demande à traiter.');
+ return UI.bloc('Demandes de location'+(LO.fictif?' (essai)':''),h,{lien:['Toutes','location']})}
+function blocVisitesAcc(){
+ var a7=new Date(Date.parse(D.aujourdhui+'T12:00:00Z')+7*864e5).toISOString().slice(0,10);
+ if(!AG.e)return UI.bloc('Visites et rendez-vous',AG.err?'<p class="l-vide">Agenda pas encore disponible.</p>':'<p class="l-vide">Chargement…</p>');
+ var E=evtsEntre(D.aujourdhui,a7).filter(function(o){return o.statut!=='realise'});
+ return UI.bloc('Visites et rendez-vous (7 jours)',UI.liste(E.slice(0,6).map(function(o){var x=jd(o.debut.slice(0,10));return UI.ligne({date:{j:x.j,n:x.n},titre:o.titre,sous:[heureEvt(o),o.qui?nomMembre(o.qui):'',o.lieu].filter(Boolean).join(' · '),droite:UI.statut(TYP[o.type]||o.type,TYC[o.type]),ongl:'agenda'})}),'Rien de prévu sur les 7 prochains jours.'),{lien:['Agenda','agenda']})}
+function blocTachesAcc(){
+ if(!TA.t)return UI.bloc('Mes tâches',TA.err?'<p class="l-vide">Tâches pas encore disponibles.</p>':'<p class="l-vide">Chargement…</p>');
+ var M=mesTaches();
+ return UI.bloc('Mes tâches'+(TA.fictif?' (essai)':''),UI.liste(M.slice(0,5).map(function(t){return UI.ligne({titre:t.titre,sous:[t.echeance?'Pour le '+jourCourt(t.echeance):'',nomMembre(t.responsable)].filter(Boolean).join(' · '),droite:UI.statut(enRetard(t)?'En retard':(STAT[t.statut]||t.statut),enRetard(t)?'bad':'neutre'),ongl:'taches'})}),'Aucune tâche à faire.'),{lien:['Toutes','taches']})}
+function rendreAccueil(){accChargerTout();var av=aVenir(),nv=av.filter(aValiderP).length,S=D.systeme||{};
  $('n').textContent='Tableau de bord';
  var auj=new Date(D.aujourdhui+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
  var h='<p class="db-date">'+e(auj.charAt(0).toUpperCase()+auj.slice(1))+'</p>';
  h+='<div class="db-rapide">'+UI.bouton('Envoyer les photos d’un bien',{ongl:'photos',petit:true})+UI.bouton('Ajouter une inspi',{ongl:'inspis',v:'gris',petit:true})+UI.bouton('Ouvrir le planning',{ongl:'planning',v:'gris',petit:true})+'</div>';
  var j7=new Date(Date.parse(D.aujourdhui+'T12:00:00Z')-7*864e5).toISOString().slice(0,10),a7=new Date(Date.parse(D.aujourdhui+'T12:00:00Z')+7*864e5).toISOString().slice(0,10);
  var ac=actionsAccueil(av,nv);
- var g=UI.bloc('Centre d’actions',UI.liste(ac.map(UI.ligne),'Rien à traiter : tout est à jour.'));
+ var g=UI.bloc('Centre d’actions',UI.liste(ac.map(UI.ligne),'Rien à traiter : tout est à jour.'))+'<!--fin-actions-->';
  var semaine=av.filter(function(p){return p.date<=a7}).concat(V.pa.filter(function(p){return p.date===D.aujourdhui})).sort(function(x,y){return x.date<y.date?-1:x.date>y.date?1:0});
- g+=UI.bloc('Les 7 prochains jours',UI.liste(semaine.slice(0,6).map(function(p){return lignePost(p,aValiderP(p)?'valider':'planning')}),'Aucun post prévu sur les 7 prochains jours.')+'<p class="l-vide">Visites, tâches et relances s’afficheront ici avec le module Organisation.</p>',{lien:['Planning','planning']});
+ g+=UI.bloc('Les 7 prochains jours',UI.liste(semaine.slice(0,6).map(function(p){return lignePost(p,aValiderP(p)?'valider':'planning')}),'Aucun post prévu sur les 7 prochains jours.'),{lien:['Planning','planning']});
+ g=g.split('<!--fin-actions-->')[0]+'<!--fin-actions-->'+blocDemandesAcc()+blocVisitesAcc()+blocTachesAcc()+g.split('<!--fin-actions-->').slice(1).join('');
  var pr=av.filter(function(p){return !aValiderP(p)&&cur(p).ok})[0],on=pubEtat();
  var sortis=V.pa.filter(function(p){return p.date>=j7}).length,biens7=V.pa.filter(function(p){return p.date>=j7&&p.genre==='bien'}).length,prevus=av.filter(function(p){return p.date<=a7&&(aValiderP(p)||cur(p).ok)}).length;
  var d='<div class="indics">'+UI.indic('Prochain post',pr?fmtJ(pr.date):'Aucun',{ongl:'planning',sous:pr&&pr.heure?'à '+pr.heure:''})+UI.indic('À valider',String(nv),{ongl:'valider',att:nv>0,sous:nv?'Ouvrir →':''})+
@@ -1388,6 +1416,8 @@ function rendreEtat(){var S=D.systeme||{},al=D.alertes||[];$('n').textContent=''
   pb.disabled=true;lab.textContent='Envoi…';
   api({action:'planningDecider',cle:CLE,decisions:{'pub-interrupteur':{ok:v}}}).then(function(j){serveur['pub-interrupteur']={ok:v,le:j.le||new Date().toISOString()};garder();rendre();if(j.lance)synchro(Date.now())}).catch(function(x){pb.disabled=false;lab.textContent=v?'Allumer':'Éteindre';alert('Refusé : '+x.message)})})}}
 function pubEtat(){var s=serveur['pub-interrupteur'];return s?s.ok===true:!!(D.systeme||{}).interrupteur}
+
+setInterval(function(){if(ONG==="accueil"&&!document.hidden){if(LO.l)chargerLocation(true);if(TA.t)chargerTaches(true);if(AG.e)chargerAgenda(true)}},60000);
 // ---------- Centre des automatisations (Espace agence S7, 2026-12-17) ----------
 // Évolution de « État du système » : à quoi sert chaque automatisme, quand il passe, et son état tel que la page peut le déduire des données (pas d'appel à GitHub).
 function procJour(n){var a=D.aujourdhui.split('-').map(Number),y=a[0],m=a[1];if(a[2]>n){m++;if(m>12){m=1;y++}}return y+'-'+String(m).padStart(2,'0')+'-'+String(n).padStart(2,'0')}
@@ -1409,6 +1439,12 @@ function listeAutomatisations(){
   {g:'Instagram',n:'Analyse des inspis',q:'Chaque matin',r:'Analyse les liens et fichiers d’inspiration déposés.',s:['info','Automatique'],ongl:'inspis'},
   {g:'Instagram',n:'Vérification Meta',q:'À la demande',r:'Contrôle la connexion à Instagram sans rien publier.',s:['neutre','Manuel']},
   {g:'Instagram',n:'Passage express',q:'À la demande',r:'Met cette page à jour tout de suite, sans attendre le lendemain.',s:['neutre','Manuel']},
+  {g:'Location',n:'Envoi du dossier',q:'2 h après la dernière pièce',r:'Quand le candidat a déposé toutes ses pièces, le dossier part à l’équipe sans attendre.',s:LO.fictif?['info','En essai']:['ok','Automatique'],ongl:'location'},
+  {g:'Location',n:'Relance du candidat',q:'À 24 h, une seule fois',r:'Relance par mail et SMS (avec consentement) le candidat qui n’a pas déposé son dossier.',s:LO.fictif?['info','En essai · aucun envoi']:['ok','Automatique'],ongl:'location'},
+  {g:'Location',n:'Classement sans suite',q:'À 72 h',r:'Classe la demande sans suite si le candidat n’a pas répondu.',s:LO.fictif?['info','En essai']:['ok','Automatique'],ongl:'location'},
+  {g:'Location',n:'Rappel et confirmation',q:'La veille de la visite',r:'Demande au candidat de confirmer par SMS et mail ; alerte l’équipe sans réponse (6 h après le rappel).',s:LO.fictif?['info','En essai']:['ok','Automatique'],ongl:'location'},
+  {g:'Location',n:'Effacement des pièces',q:'Absent ou créneau libéré',r:'Les pièces du candidat sont effacées et la demande est close.',s:LO.fictif?['info','En essai']:['ok','Automatique'],ongl:'location'},
+  {g:'Espace agence',n:'Calendrier de l’iPhone',q:'En continu',r:'L’agenda peut s’abonner au calendrier de l’iPhone (lecture seule, sans mot de passe).',s:['att','À vérifier sur iPhone'],ongl:'agenda'},
   {g:'Espace agence',n:'Tâches répétées',q:'Quand une tâche répétée est terminée',r:'Crée tout de suite la tâche suivante (jour, semaine ou mois).',s:['ok','Automatique'],ongl:'taches'},
   {g:'Espace agence',n:'Corbeille des tâches',q:'Pendant 30 jours',r:'Une tâche supprimée peut être rétablie par un administrateur pendant 30 jours.',s:['ok','Automatique']},
   {g:'Espace agence',n:'Sauvegarde du classeur',q:'Chaque dimanche',r:'Copie le classeur des tâches ; les 8 dernières copies sont gardées.',s:['info','Prochaine : '+fmtJ(prochainDimanche())]},
@@ -1515,7 +1551,7 @@ function rendreBiens(){
  var s=$('bfq');if(s)s.oninput=function(){BF.q=this.value;var p=this.selectionStart;rendreBiens();var n=$('bfq');n.focus();n.setSelectionRange(p,p)}}
 
 function ficheBien(b){var i=b.i,id=b.id,lien=refLien(id,i),posts=postsDuBien(id),tl=(TA.t||[]).filter(function(t){return t.lien===lien});
- if(!TA.t&&!TA.err)chargerTaches(true);if(!AG.e&&!AG.err)chargerAgenda(true);
+ if(!TA.t&&!TA.err)chargerTaches(true);if(!AG.e&&!AG.err)chargerAgenda(true);if(!LO.l&&!LO.err)chargerLocation(true);
  $('n').textContent=(b.loc?'À louer':'À vendre')+(i.ref?' · réf. '+i.ref:'');
  var h='<button class="btn gris petit" data-bf="retour">‹ Tous les biens</button>'
   +'<section class="bloc fbien"><div class="fb-t"><div class="fb-ph">'+(i.photo?'<img src="'+e(i.photo)+'" alt="" onerror="this.remove()">':'')+'</div><div><h2>'+e(b.nom)+'</h2><p class="fb-p">'+e(prixBien(i))+'</p>'
@@ -1531,6 +1567,9 @@ function ficheBien(b){var i=b.i,id=b.id,lien=refLien(id,i),posts=postsDuBien(id)
    return UI.ligne({titre:p.libelle||p.titre,sous:jourCourt(p.date)+(p.genre==='bien'?'':''),droite:UI.statut(LIB[s]||s,c),ongl:aValiderP(p)?'valider':(s==='publié'||s==='simulation'?'historique':'planning')})}),'Aucun post pour ce bien.'),{lien:['Visuels','dossiers']});
  var ev=(AG.e||[]).filter(function(o){return o.lien===lien&&o.statut!=='annule'}).sort(function(p,q){return p.debut<q.debut?-1:1});
  h+=UI.bloc('Rendez-vous et visites',(AG.e?UI.liste(ev.map(function(o){return UI.ligne({titre:o.titre,sous:jourCourt(o.debut.slice(0,10))+' · '+heureEvt(o),droite:UI.statut(TYP[o.type]||o.type,TYC[o.type]),ongl:'agenda'})}),'Aucun rendez-vous pour ce bien.'):'<p class="l-vide">Chargement…</p>')+'<p>'+UI.bouton('+ Rendez-vous pour ce bien',{petit:1,attr:'data-bf="rdv" data-id="'+e(id)+'"'})+'</p>');
+ if(b.loc){var dl=(LO.l||[]).filter(function(o){return o.bien===lien}).sort(function(a,c){return (loClose(a)?1:0)-(loClose(c)?1:0)||(a.recuLe<c.recuLe?1:-1)}),nt=dl.filter(loATraiter).length;
+  h+=UI.bloc('Demandes de location'+(LO.fictif?' (essai)':''),(LO.l?'<div class="indics i3">'+UI.indic('Demandes',String(dl.length),{ongl:'location'})+UI.indic('À traiter',String(nt),{ongl:'location',att:nt>0})+UI.indic('Visites prévues',String(dl.filter(function(o){return (o.statut==='visite'||o.statut==='confirmee')&&!loPassee(o)}).length),{ongl:'location'})+'</div>'
+   +UI.liste(dl.slice(0,6).map(function(o){var s=loStatut(o);return UI.ligne({titre:loNom(o),sous:loSuite(o),droite:UI.statut(s[0],s[1]),ongl:'location'})}),'Aucune demande liée à ce bien.'):'<p class="l-vide">'+(LO.err?'Module pas encore disponible.':'Chargement…')+'</p>'),{lien:['Toutes','location']})}
  h+=UI.bloc('Tâches liées',(TA.t?UI.liste(tl.map(function(t){return UI.ligne({titre:t.titre,sous:[nomMembre(t.responsable),t.echeance?jourCourt(t.echeance):''].filter(Boolean).join(' · '),droite:UI.statut(STAT[t.statut]||t.statut,t.statut==='terminee'?'ok':enRetard(t)?'bad':'neutre'),ongl:'taches'})}),'Aucune tâche pour ce bien.'):'<p class="l-vide">Chargement…</p>')
   +'<p>'+UI.bouton('+ Tâche pour ce bien',{petit:1,attr:'data-bf="tache" data-id="'+e(id)+'"'})+'</p>');
  $('main').innerHTML=h+maj();window.scrollTo(0,0)}
@@ -1566,7 +1605,7 @@ function loErreur(x){var m=erreurServeur(x);return m==='secret incorrect'?'ce mo
 function chargerLocation(silencieux){
  return api({action:'demandesLire'}).then(function(j){loRecu(j)})
   .catch(function(x){var m=loErreur(x);if(!silencieux||!LO.l)LO.err=m||'Chargement impossible'})
-  .then(function(){if(ONG==='location'&&!LO.form&&!LO.sel)rendreLocation()})}
+  .then(function(){if(ONG==='location'&&!LO.form&&!LO.sel)rendreLocation();else if(ONG==='accueil')rendreAccueil();else if(ONG==='biens'&&BF.sel)rendreBiens()})}
 function loRecu(j){LO.l=j.demandes||[];LO.eq=j.equipe||[];LO.moi=j.moi||null;LO.fictif=!!j.fictif;LO.r=j.regles;LO.closes=j.closes||0;LO.err='';LO.le=Date.now()}
 function loUne(j){LO.d=j.demande;LO.ech=j.echanges||[];var i=(LO.l||[]).map(function(x){return x.id}).indexOf(j.demande.id);if(i<0)LO.l.push(j.demande);else LO.l[i]=j.demande}
 function ouvrirDemande(id,silencieux){LO.sel=id;if(!silencieux){LO.d=null;LO.ech=null;LO.info='';LO.err='';rendreLocation();window.scrollTo(0,0)}
@@ -1738,9 +1777,11 @@ function rendreMode(){$('n').textContent='Comment ça marche';
   ['Valider les posts',ic('<circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.6 2.6 4.9-5.4"/>'),'Les posts génériques (conseils, taux, inspis) attendent ta validation dans l’onglet À valider. Sans validation, rien ne part.'],
   ['Envoyer des photos',ic('<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.3-2h6l1.3 2h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.3"/>'),'Onglet Photos : choisis le bien (ou saisis-le hors Hektor), ajoute photos, DPE et vidéo. Le suivi s’affiche dans « Mes envois récents ».'],
   ['Envoyer une inspi',ic('<path d="M12 3.5l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.8 5.4-.7z"/>'),'Onglet Inspis : colle le lien d’un post à refaire. Le post créé arrive dans la liste, à valider.'],
-  ['Si quelque chose bloque',ic('<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>'),'Onglet État du système : alertes, accès qui expirent, annonces en pause (prix ou honoraires manquants). Les alertes partent aussi par mail.'],
+  ['Si quelque chose bloque',ic('<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>'),'Centre des automatisations : alertes, accès qui expirent, annonces en pause (prix ou honoraires manquants). Les alertes partent aussi par mail.'],
+  ['Demandes de location',ic('<path d="M4 11l8-6.5 8 6.5v8.5H4z"/><path d="M9.5 19.5v-5h5v5"/>'),'Chaque demande suit une chaîne : dossier, relance à 24 h, vérification, créneau, rappel la veille. L’Accueil montre celles qui attendent une action de ta part.'],
+  ['Tâches et agenda',ic('<rect x="4" y="4.5" width="16" height="16" rx="3"/><path d="M8 12.2l2.6 2.6L16 9.4"/>'),'Organisation : crée une tâche (même répétée) ou un rendez-vous. Tes tâches et les visites des 7 prochains jours sont sur l’Accueil. Depuis une fiche de bien, « + Tâche » ou « + Rendez-vous » les relie au bien.'],
   ['Retirer ou décaler',ic('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),'Ouvre le post depuis le Planning : « Retirer ce post », ou choisis un autre jour.']];
- var h='<p class="aide">Tout ce qu’il faut savoir en six cartes, puis le rythme du mois.</p><div class="mode">'+C.map(function(c,i){return '<div class="mc"><span class="mi">'+c[1]+'</span><small>'+(i+1)+'</small><b>'+c[0]+'</b><p>'+c[2]+'</p></div>'}).join('')+'</div>';
+ var h='<p class="aide">Tout ce qu’il faut savoir en huit cartes, puis le rythme du mois.</p><div class="mode">'+C.map(function(c,i){return '<div class="mc"><span class="mi">'+c[1]+'</span><small>'+(i+1)+'</small><b>'+c[0]+'</b><p>'+c[2]+'</p></div>'}).join('')+'</div>';
  h+='<h3>Le rythme du mois</h3><div class="mode rythme">'
   +'<div class="mc bleu"><small>Chaque jour · 6 h</small><b>Biens</b><p>Nouvelles annonces : post créé et placé au planning, sans validation.</p></div>'
   +'<div class="mc bleu"><small>Le 1er du mois · 5 h</small><b>Posts génériques</b><p>Tous les posts du mois qui vient arrivent d’un coup : un jour sur deux, dont un reel sur deux. Ils attendent ta validation.</p></div>'
@@ -1784,7 +1825,7 @@ function bandeauEssai(f){return f?'<div class="alerte essai">Données d’essai 
 function chargerTaches(silencieux){
  return api({action:'tachesLire'}).then(function(j){TA.t=j.taches||[];TA.eq=j.equipe||[];TA.moi=j.moi||null;TA.fictif=!!j.fictif;TA.err='';TA.le=Date.now()})
   .catch(function(x){var m=erreurServeur(x);if(!silencieux||!TA.t)TA.err=m||'Chargement impossible'})
-  .then(function(){if(ONG==='taches'&&!TA.ouv)rendreTaches();else if(ONG==='biens'&&BF.sel)rendreBiens()})}
+  .then(function(){if(ONG==='taches'&&!TA.ouv)rendreTaches();else if(ONG==='biens'&&BF.sel)rendreBiens();else if(ONG==='accueil')rendreAccueil()})}
 
 function rendreTaches(){
  if(!TA.t&&!TA.err){$('n').textContent='…';$('main').innerHTML='<p class="vide">Chargement des tâches…</p>';chargerTaches();return}
@@ -1911,7 +1952,7 @@ function evtParId(id){return (AG.e||[]).filter(function(x){return x.id===id})[0]
 function chargerAgenda(silencieux){
  return api({action:'evenementsLire'}).then(function(j){AG.e=j.evenements||[];AG.eq=j.equipe||[];AG.moi=j.moi||null;AG.fictif=!!j.fictif;AG.err='';AG.le=Date.now()})
   .catch(function(x){var m=erreurServeur(x);if(!silencieux||!AG.e)AG.err=m||'Chargement impossible'})
-  .then(function(){if(ONG==='agenda'&&!AG.ouv)rendreAgenda();else if(ONG==='biens'&&BF.sel)rendreBiens()})}
+  .then(function(){if(ONG==='agenda'&&!AG.ouv)rendreAgenda();else if(ONG==='biens'&&BF.sel)rendreBiens();else if(ONG==='accueil')rendreAccueil()})}
 function evtMajLocale(o){var i=(AG.e||[]).map(function(x){return x.id}).indexOf(o.id);if(i<0)AG.e.push(o);else AG.e[i]=o}
 function envoyerAg(corps,ok){if(AG.occupe)return Promise.resolve();AG.occupe=true;AG.err='';
  return api(corps).then(function(j){AG.occupe=false;return ok(j)}).catch(function(x){AG.occupe=false;throw x})}
