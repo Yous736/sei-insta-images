@@ -961,9 +961,24 @@ var DOS=null,DQ='',FICH=[],LB=-1,DT='tous',DM='',DMENU=false,DAN='';
 function menuMoisD(){var N=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],an=DAN||D.aujourdhui.slice(0,4),h='<div class="mmenu"><div class="man"><button data-dan="-1" aria-label="Année précédente">‹</button><b>'+an+'</b><button data-dan="1" aria-label="Année suivante">›</button></div><div class="mg">';
  for(var i=0;i<12;i++){var k=an+'-'+String(i+1).padStart(2,'0');h+='<button data-dmo="'+k+'" class="'+(k===DM?'on':k===D.aujourdhui.slice(0,7)?'auj':'')+'">'+N[i]+'</button>'}
  return h+'</div><button class="btn gris" data-dmo="" style="width:100%;margin-top:8px">Tous les mois</button></div>'}
-function lightbox(i){var l=$('lb');if(!l){l=document.createElement('div');l.id='lb';l.className='lb';document.body.appendChild(l);l.addEventListener('click',function(ev){var a=ev.target.closest('[data-lb]');if(a){var v=a.getAttribute('data-lb');if(v==='x')return lightbox(-1);if(v==='p')return lightbox((LB+FICH.length-1)%FICH.length);if(v==='n')return lightbox((LB+1)%FICH.length);return}if(ev.target===l)lightbox(-1)})}
- LB=i;if(i<0){l.className='lb';l.innerHTML='';return}var f=FICH[i];
- l.className='lb on';l.innerHTML='<div class="lbh"><span>'+e(f.t)+' · '+(i+1)+'/'+FICH.length+'</span><a class="btn" href="'+e(f.u)+'" download="'+e(f.n)+'" target="_blank" rel="noopener">Télécharger</a><button class="btn gris" data-lb="x" aria-label="Fermer">✕</button></div><div class="lbc">'+(FICH.length>1?'<button class="lbn" data-lb="p" aria-label="Précédent">‹</button>':'')+(f.v?'<video src="'+e(f.u)+'" controls autoplay playsinline></video>':'<img src="'+e(f.u)+'" alt="">')+(FICH.length>1?'<button class="lbn" data-lb="n" aria-label="Suivant">›</button>':'')+'</div>'}
+function lightbox(i){var l=$('lb');if(!l){l=document.createElement('div');l.id='lb';l.className='lb';document.body.appendChild(l);l.addEventListener('click',function(ev){var a=ev.target.closest('[data-lb]');if(a){var v=a.getAttribute('data-lb');if(v==='x')return lightbox(-1);if(v==='dl')return telecharger(a);if(v==='p')return lightbox((LB+FICH.length-1)%FICH.length);if(v==='n')return lightbox((LB+1)%FICH.length);return}if(ev.target===l)lightbox(-1)})}
+ if(i<0){if(LB>=0&&history.state&&history.state.lb){history.back();return}LB=-1;l.className='lb';l.innerHTML='';return}
+ if(LB<0)history.pushState({lb:1},'');LB=i;var f=FICH[i];dlPrecharge(f);dlPrecharge(FICH[(i+1)%FICH.length]);
+ l.className='lb on';l.innerHTML='<div class="lbh"><span>'+e(f.t)+' · '+(i+1)+'/'+FICH.length+'</span><button class="btn" data-lb="dl">Télécharger</button><button class="btn gris" data-lb="x" aria-label="Fermer">✕</button></div><div class="lbc">'+(FICH.length>1?'<button class="lbn" data-lb="p" aria-label="Précédent">‹</button>':'')+(f.v?'<video src="'+e(f.u)+'" controls autoplay playsinline></video>':'<img src="'+e(f.u)+'" alt="">')+(FICH.length>1?'<button class="lbn" data-lb="n" aria-label="Suivant">›</button>':'')+'</div>'}
+
+// ---- Télécharger : enregistre dans Photos (téléphone) ou télécharge (ordinateur), sans ouvrir de page ----
+var BLOBS={};
+function dlPrecharge(f){if(!f||BLOBS[f.u])return;BLOBS[f.u]=fetch(f.u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return new File([b],f.n,{type:b.type||(f.v?'video/mp4':'image/jpeg')})});BLOBS[f.u].catch(function(){delete BLOBS[f.u]})}
+function infoDl(t){var m=$('lbinfo');if(!m){m=document.createElement('div');m.id='lbinfo';m.style.cssText='position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#14171f;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;z-index:70;max-width:86vw;text-align:center';document.body.appendChild(m)}m.textContent=t;m.style.display='block';clearTimeout(m.t);m.t=setTimeout(function(){m.style.display='none'},3500)}
+function telecharger(btn){var f=FICH[LB];if(!f||btn.disabled)return;var lab=btn.textContent;btn.disabled=true;
+ dlPrecharge(f);
+ BLOBS[f.u].then(function(file){
+  if(navigator.canShare&&navigator.canShare({files:[file]}))
+   return navigator.share({files:[file]}).catch(function(x){if(!x||x.name!=='AbortError')throw x}); // téléphone : feuille de partage, « Enregistrer l'image » met la photo dans Photos
+  var u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=f.n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000)}) // ordinateur et Android
+ .catch(function(){infoDl('Téléchargement impossible, réessayez.')})
+ .then(function(){btn.disabled=false;btn.textContent=lab})}
+window.addEventListener('popstate',function(){if(LB>=0){LB=-1;var l=$('lb');l.className='lb';l.innerHTML=''}});
 document.addEventListener('keydown',function(ev){if(LB<0)return;if(ev.key==='Escape')lightbox(-1);else if(ev.key==='ArrowLeft')lightbox((LB+FICH.length-1)%FICH.length);else if(ev.key==='ArrowRight')lightbox((LB+1)%FICH.length)});
 function eur(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0€'}
 function dossiersListe(){var G={},ordre=[],BI=D.biensInfo||{};
