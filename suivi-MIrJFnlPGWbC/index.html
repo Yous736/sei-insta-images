@@ -814,6 +814,98 @@ body.sobre .tabs{background:#1c2b2b!important}
 /* agenda : aujourd'hui ressort */
 .bloc.ag-auj{border:2px solid var(--v-accent);background:linear-gradient(135deg,rgba(220,233,184,.2),rgba(220,233,184,.04) 55%),var(--v-surface)}
 .bloc.ag-auj h3{color:var(--v-accent)!important}
+
+/* ============================================================================
+   Retouches du 2026-12-18 (retours de Gabriel sur téléphone et PC), chargé après theme-v2.css.
+   Croix lisible, titres sans point, textes d'aide retirés, dock en verre liquide, chargement des images,
+   interrupteur Instagram mis en avant, Centre des automatisations compact, sélection multiple du planning.
+   ============================================================================ */
+
+/* titres : plus de point final */
+header h1::after{content:none!important}
+
+/* textes d'aide sous les titres : retirés (l'interface parle d'elle-même) */
+#main > p.aide,#main > .aide,#photos-vue .intro,#photos-vue p.aide{display:none!important}
+
+/* croix de fermeture : rond sombre opaque, lisible sur une photo blanche, reste visible en faisant défiler */
+.panneau .fermer{position:sticky;top:2px;display:flex;align-items:center;justify-content:center;margin:0 0 -46px auto;width:42px;height:42px;border-radius:50%;
+ background:rgba(12,18,20,.82)!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.85)!important;box-shadow:0 3px 14px rgba(0,0,0,.45);font-size:18px;font-weight:700;z-index:5;
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.panneau .fermer:hover{background:rgba(12,18,20,.95)!important}
+.lbh .btn.gris[data-lb="x"]{background:rgba(12,18,20,.85)!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.85);min-width:42px;min-height:42px;font-weight:700}
+
+/* images : un rond de chargement tant que la photo n'est pas arrivée (la case ne se vide plus) */
+.cadre:has(img),.bien-ph:has(img),.fb-ph:has(img),.fi:has(img),.couv:has(img),.vis:has(img),.lbc:has(img){
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='15' fill='none' stroke='%23ffffff' stroke-opacity='.18' stroke-width='3.5'/%3E%3Cpath d='M20 5a15 15 0 0 1 15 15' fill='none' stroke='%23dce9b8' stroke-width='3.5' stroke-linecap='round'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 20 20' to='360 20 20' dur='.8s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E")!important;
+ background-repeat:no-repeat!important;background-position:center!important;background-size:34px 34px!important}
+.cadre:has(img){min-height:220px}
+
+/* ---------- dock du téléphone : verre liquide + bulle qui suit le doigt ---------- */
+@media(max-width:899px){
+ .v-dock{background:rgba(30,46,46,.42)!important;-webkit-backdrop-filter:blur(22px) saturate(190%) brightness(1.08)!important;backdrop-filter:blur(22px) saturate(190%) brightness(1.08)!important;
+  border:1px solid rgba(255,255,255,.2)!important;border-radius:30px!important;padding:6px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),0 10px 34px rgba(4,12,14,.42)!important;
+  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow:visible}
+ .v-dock button{z-index:1;background:none!important;border-radius:24px!important;transition:color .2s ease,transform .25s cubic-bezier(.34,1.56,.64,1)!important}
+ .v-dock button.on{background:none!important;color:#f7fbef!important}
+ .v-dock button.sur{transform:scale(1.12);color:#fff!important}
+ .v-ind{position:absolute;left:0;top:6px;bottom:6px;width:20%;border-radius:24px;pointer-events:none;z-index:0;opacity:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.1));
+  border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -2px 6px rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.18);
+  -webkit-backdrop-filter:blur(3px) saturate(160%);backdrop-filter:blur(3px) saturate(160%);
+  transition:transform .42s cubic-bezier(.34,1.45,.55,1),width .3s ease,opacity .2s ease,scale .3s cubic-bezier(.34,1.56,.64,1),top .3s ease,bottom .3s ease}
+ .v-dock.tient .v-ind{transition:width .2s ease,opacity .15s ease,scale .3s cubic-bezier(.34,1.56,.64,1),top .25s ease,bottom .25s ease;scale:1.18;top:-6px;bottom:-6px;
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05));border-color:rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.6),inset 0 -3px 10px rgba(255,255,255,.12),0 10px 28px rgba(0,0,0,.3);
+  -webkit-backdrop-filter:blur(1px) saturate(220%) brightness(1.15);backdrop-filter:blur(1px) saturate(220%) brightness(1.15)}
+}
+
+/* ---------- Centre des automatisations : l'interrupteur Instagram d'abord, le reste en tuiles ---------- */
+.ig-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:6px 0 14px;padding:20px 22px;border-radius:24px;
+ background:rgba(22,31,34,.86);border:1px solid var(--v-border);-webkit-backdrop-filter:var(--v-blur);backdrop-filter:var(--v-blur);box-shadow:var(--v-shadow)}
+.ig-hero.on{background:linear-gradient(135deg,rgba(40,96,62,.9),rgba(26,62,44,.9));border-color:rgba(166,217,168,.55)}
+.ig-t{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 260px}
+.ig-ic{flex:none;width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f9ce34,#ee2a7b 55%,#6228d7)}
+.ig-ic svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.8}
+.ig-t small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--v-muted);font-weight:600}
+.ig-t b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:2px 0}
+.ig-t p{margin:0;font-size:13.5px;color:var(--v-muted)}
+.ig-hero.on .ig-t p,.ig-hero.on .ig-t small{color:#d7eedb}
+.ig-sw{flex:none;display:flex;align-items:center;gap:12px;padding:8px 22px 8px 8px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);font-size:17px;font-weight:700;color:#fff;cursor:pointer;min-height:64px}
+.ig-sw i{position:relative;width:84px;height:48px;border-radius:99px;background:rgba(255,255,255,.22);transition:background .25s ease}
+.ig-sw i::after{content:"";position:absolute;top:4px;left:4px;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.ig-sw.on i{background:#34c759}.ig-sw.on i::after{transform:translateX(36px)}
+.ig-sw:disabled{opacity:.6}
+@media(max-width:600px){.ig-hero{padding:18px}.ig-sw{width:100%;justify-content:center}.ig-t b{font-size:26px}}
+.etat-ligne{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 14px;border-radius:14px;font-weight:600;font-size:14px;background:rgba(22,31,34,.7);border:1px solid var(--v-line)}
+.etat-ligne i{width:10px;height:10px;border-radius:50%;background:#7fd19a;flex:none}.etat-ligne.orange i{background:#f2c46d}.etat-ligne.rouge i{background:#ff8a80}
+.au-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:6px 0 16px}
+.au{display:flex;flex-direction:column;gap:3px;text-align:left;padding:11px 13px;border-radius:16px;background:rgba(22,31,34,.78);border:1px solid var(--v-line);color:var(--v-ink);font:inherit;min-width:0}
+button.au{cursor:pointer}button.au:hover{background:rgba(44,55,57,.85)}
+.au b{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:7px;overflow-wrap:anywhere}
+.au b i{width:8px;height:8px;border-radius:50%;flex:none;background:#9aa3a0}
+.au.s-ok b i{background:#7fd19a}.au.s-att b i{background:#f2c46d}.au.s-bad b i{background:#ff8a80}.au.s-info b i{background:#9bbbe0}
+.au span{font-size:13px;color:var(--v-ink);font-weight:500}.au small{font-size:11.5px;color:var(--v-muted)}
+.au.s-bad{border-color:rgba(255,138,128,.5)}.au.s-att{border-color:rgba(242,196,109,.45)}
+
+/* ---------- planning : sélection multiple ---------- */
+.vues .selb{margin-left:auto}
+.vues .selb.on{background:var(--v-accent)!important;color:#213024!important}
+body.mode-sel .cj.p,body.mode-sel .vis{cursor:pointer}
+body.mode-sel .cj.p::before,body.mode-sel .post .vis::before{content:"";position:absolute;top:4px;right:4px;width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.35);z-index:4;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+body.mode-sel .cj.p.choisi::before,body.mode-sel .post.choisi .vis::before{background:#34c759 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;border-color:#34c759}
+body.mode-sel .cj.p.choisi,body.mode-sel .post.choisi .vis{outline:3px solid #34c759;outline-offset:-3px}
+body.mode-sel .cj.p.bloque,body.mode-sel .post.bloque{opacity:.45}
+body.mode-sel .post .sel{display:none}
+.selbar{position:fixed;z-index:12;left:10px;right:10px;margin:0 auto;width:max-content;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;flex-wrap:nowrap;justify-content:center;
+ padding:10px 12px;border-radius:22px;background:rgba(23,37,38,.94);border:1px solid var(--v-border);box-shadow:0 12px 34px rgba(0,0,0,.45);-webkit-backdrop-filter:var(--v-blur);backdrop-filter:var(--v-blur);max-width:calc(100vw - 20px)}
+.selbar p{margin:0 4px;font-weight:600;font-size:14px;white-space:nowrap}
+.selbar .btn{padding:10px 12px;white-space:nowrap;font-size:14px;border-radius:14px}
+@media(max-width:899px){.selbar{bottom:calc(92px + env(safe-area-inset-bottom))}}
+
+/* audit 2026-12-18 : cases Valider / Supprimer de l'onglet À valider, sur petit téléphone (360 px) elles dépassaient */
+.dbl{flex-wrap:wrap;gap:4px 8px;min-width:0}.dbl .sel{min-width:0;padding:0 2px}
+@media(max-width:379px){.dbl .sel{font-size:12px;gap:5px}}
 </style></head><body>
 <div class="wallpaper" aria-hidden="true"></div>
 <div class="top"><button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button><span class="mq"><img src="logo.png" alt="Sud Est Immobilier"></span><div class="pf"><span>Sud Est Immobilier</span><span class="av">SEI</span></div><button class="tb-btn" data-v="rech" aria-label="Rechercher un module"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button></div>
@@ -1047,6 +1139,7 @@ window.seiPhotos={init:function(cle,api){CLE=cle||"";API=api||"";if(!CLE||!API)m
  <button data-sec="com" class="tab" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg>Stats</button>
  <div class="grp" data-sec="dev">Développement</div>
  <span data-sec="dev" class="tab bientot" aria-disabled="true"><i class="pt"></i>Boîtage et visibilité<em>Bientôt</em></span>
+ <span data-sec="dev" class="tab bientot" aria-disabled="true"><i class="pt"></i>Relation clients<em>Bientôt</em></span>
  <div class="grp" data-sec="adm">Administration</div>
  <button data-sec="adm" class="tab" data-tab="activite"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Activité</button>
  <button data-sec="adm" class="tab" data-tab="etat"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><span class="lc">Automatisations</span><span class="lp">Système</span></button>
@@ -1187,7 +1280,7 @@ if(ONG==='agenda'){if(AG.e&&Date.now()-AG.le>10000)chargerAgenda(true);return re
  $('n').innerHTML='<b>'+nOk+'</b> prévus · <b>'+D.resume.publies+'</b> publiés';
  var h=D.publicationActive?'':'<div class="alerte">Publication Instagram pas encore activée : rien ne part pour l’instant.</div>';
  h+='<p class="aide">'+(D.approbation?'Les posts génériques ne partent que s’ils sont validés (onglet À valider) ; les posts de bien partent tout seuls. ':'Chaque post part tout seul à sa date. ')+'Décochez « Publier ce post » pour le retirer. Touchez un visuel pour le voir en entier, modifier la légende ou changer la date. Puis « Valider la sélection » : c’est affiché tout de suite.</p>';
- h+='<div class="vues"><button data-vue="cal" class="'+(VUE==='cal'?'on':'')+'">Calendrier</button><button data-vue="grille" class="'+(VUE==='grille'?'on':'')+'">Grille</button></div>';
+ h+='<div class="vues"><button data-vue="cal" class="'+(VUE==='cal'?'on':'')+'">Calendrier</button><button data-vue="grille" class="'+(VUE==='grille'?'on':'')+'">Grille</button><button data-selm="1" class="selb'+(SELM?' on':'')+'">'+(SELM?'Terminer':'Sélectionner')+'</button></div>';
  var nb2=0,ng=0;av.forEach(function(p){if(p.genre==='bien')nb2++;else ng++});
  h+='<div class="leg2"><span><i></i>Bien · '+nb2+'</span><span><i class="gen"></i>Conseil, inspi, taux · '+ng+'</span><span>Rythme visé : 2 biens puis 1 générique</span></div>';
  if(VUE==='cal')h+=calendrier();
@@ -1271,29 +1364,29 @@ function blocEquipe(op,mail){api({action:'equipe',op:op||'liste',mail:mail||''})
  if(j.membres){$('eq-ajouter').onclick=function(){blocEquipe('ajouter',$('eq-mail').value)};
   z.querySelectorAll('[data-retirer]').forEach(function(b){b.onclick=function(){UI.confirmer('Retirer l’accès de '+b.dataset.retirer+' ?',{oui:'Retirer l’accès',danger:true}).then(function(ok){if(ok)blocEquipe('retirer',b.dataset.retirer)})}})}
 }).catch(function(x){var z=$('equipe');if(z)z.insertAdjacentHTML('beforeend','<p>'+e(x.message)+'</p>')})}
-function rendreEtat(){var S=D.systeme||{},al=D.alertes||[];$('n').textContent='Santé et automatisations';
- var ic=function(d){return '<svg viewBox="0 0 24 24">'+d+'</svg>'};
- var h='';al.forEach(function(a){h+='<div class="alerte al-'+e(a.niveau)+'">'+e(a.texte)+'</div>'});
+function rendreEtat(){var S=D.systeme||{},al=D.alertes||[];$('n').textContent='';
  var urg=al.some(function(a){return a.niveau==='urgent'}),att=al.some(function(a){return a.niveau==='attention'});
- h+='<div class="glob '+(urg?'rouge':att?'orange':'vert')+'"><b>'+(urg?'Action urgente requise':att?'À surveiller':'Tout fonctionne')+'</b><span>'+(urg?'Voir les alertes ci-dessus.':att?'Rien ne bloque, mais un point demande ton attention.':'Aucune alerte en cours.')+'</span></div>';
- var on=pubEtat(),sync=!!serveur['pub-interrupteur'];
- h+='<div class="pubsw'+(on?' on':'')+'"><div><b>Publication Instagram : '+(on?'allumée':'éteinte')+'</b><p>'+(S.verrou===false?'Verrou du dépôt fermé (variable PUBLIER à 0) : le bouton n’a aucun effet tant qu’il n’est pas ouvert.':sync?'Changement envoyé, synchro avec le cloud en cours.':on?'Les posts validés partent en vrai sur Instagram à leur date.':'Rien ne part sur le compte. Réservé aux administrateurs.')+'</p></div><button class="btn '+(on?'gris':'vert')+'" id="pubbtn">'+(on?'Éteindre':'Allumer')+'</button></div>';
- var jr=S.planningJusqua?Math.round((new Date(S.planningJusqua)-new Date(D.aujourdhui))/864e5):null;
- var nb=(S.bloques&&S.bloques.length)||0;
- var K=[
-  ['Publication Instagram',ic('<path d="M4 12l16-7-6 15-3-6z"/>'),on?'Allumée':(S.repetition?'En répétition':'Éteinte'),on?'ok':'info',on?'Les posts partent à leur date':'Rien n’est publié sur le compte'],
-  ['Validation',ic('<circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.6 2.6 4.9-5.4"/>'),S.approbation?'Activée':'Désactivée',S.approbation?'ok':'info','Posts génériques validés par toi'],
-  ['Planning prêt jusqu’au',ic('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),S.planningJusqua?fmtJ(S.planningJusqua):'—',jr==null||jr<3?'bad':jr<10?'att':'ok',jr==null?'Aucun post prévu':'Dans '+jr+' jour'+(jr>1?'s':'')],
-  ['Envoi de photos',ic('<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.3-2h6l1.3 2h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.3"/>'),S.photosDisponibles?'Disponible':'Indisponible',S.photosDisponibles?'ok':'bad','Onglet Photos'],
-  ['Annonces en pause',ic('<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/>'),String(nb),nb?'att':'ok',nb?'Infos manquantes dans l’annonce':'Toutes les annonces sont complètes'],
-  ['Dernière mise à jour',ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),new Date(D.maj).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),'info',new Date(D.maj).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})]];
- h+='<div class="mode etat2">'+K.map(function(k){return '<div class="mc st-'+k[3]+'"><span class="mi">'+k[1]+'</span><i class="pt"></i><small>'+k[0]+'</small><b class="gros">'+e(k[2])+'</b><p>'+e(k[4])+'</p></div>'}).join('')+'</div>';
- h+='<h3>Accès à renouveler</h3><div class="mode etat2">'+(S.jetons||[]).map(function(j){var c=j.reste==null?'info':j.reste<=7?'bad':j.reste<=30?'att':'ok';return '<div class="mc st-'+c+'"><i class="pt"></i><small>'+e(j.nom)+'</small><b class="gros">'+(j.expire?fmtJ(j.expire):'Pas de date')+'</b><p>'+(j.reste!=null?'Dans '+j.reste+' jours. ':'')+e(j.aide||'')+'</p></div>'}).join('')+'</div>'+maj();
- h+=blocAutomatisations();$('main').innerHTML=h;if(D.connexion)blocEquipe();
- var pb=$('pubbtn');if(pb)pb.onclick=function(){var v=!pubEtat();
+ var on=pubEtat(),sync=!!serveur['pub-interrupteur'],ferme=S.verrou===false;
+ // 1. l'interrupteur Instagram, en grand, tout en haut
+ var h='<section class="ig-hero'+(on?' on':'')+'"><div class="ig-t"><span class="ig-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9"/></svg></span><div><small>Publication Instagram</small><b>'+(on?'Allumée':'Éteinte')+'</b><p>'+(ferme?'Verrou du dépôt fermé (PUBLIER à 0) : le bouton est sans effet.':sync?'Synchro avec le cloud en cours…':on?'Les posts validés partent à leur date.':'Rien ne part sur le compte.')+'</p></div></div>'
+  +'<button class="ig-sw'+(on?' on':'')+'" id="pubbtn" role="switch" aria-checked="'+on+'"><i></i><span>'+(on?'Éteindre':'Allumer')+'</span></button></section>';
+ // 2. santé générale en une ligne, puis les alertes
+ h+='<div class="etat-ligne '+(urg?'rouge':att?'orange':'vert')+'"><i></i>'+(urg?'Action urgente requise':att?'Un point à surveiller':'Tout fonctionne')+'</div>';
+ al.forEach(function(a){h+='<div class="alerte al-'+e(a.niveau)+'">'+e(a.texte)+'</div>'});
+ // 3. l'essentiel en tuiles courtes
+ var jr=S.planningJusqua?Math.round((new Date(S.planningJusqua)-new Date(D.aujourdhui))/864e5):null,nb=(S.bloques&&S.bloques.length)||0;
+ var tu=function(t,v,s,c,o){return '<'+(o?'button data-ongl="'+o+'"':'div')+' class="au s-'+c+'"><b><i></i>'+e(t)+'</b><span>'+e(v)+'</span>'+(s?'<small>'+e(s)+'</small>':'')+'</'+(o?'button':'div')+'>'};
+ h+='<h3>En bref</h3><div class="au-g">'
+  +tu('Validation',S.approbation?'Activée':'Désactivée','',S.approbation?'ok':'info','valider')
+  +tu('Envoi de photos',S.photosDisponibles?'Disponible':'Indisponible','',S.photosDisponibles?'ok':'bad','photos')
+  +tu('Dernière mise à jour',new Date(D.maj).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),new Date(D.maj).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}),'info')+'</div>';
+ h+=blocAutomatisations();
+ var J=S.jetons||[];if(J.length)h+='<h3>Accès à renouveler</h3><div class="au-g">'+J.map(function(j){var c=j.reste==null?'info':j.reste<=7?'bad':j.reste<=30?'att':'ok';return tu(j.nom,j.expire?fmtJ(j.expire):'Pas de date',j.reste!=null?'Dans '+j.reste+' jours':'',c)}).join('')+'</div>';
+ $('main').innerHTML=h+maj();if(D.connexion)blocEquipe();
+ var pb=$('pubbtn');if(pb)pb.onclick=function(){var v=!pubEtat(),lab=pb.querySelector('span');
   UI.confirmer(v?'Allumer la publication ?':'Éteindre la publication ?',{detail:v?'Les posts validés partiront EN VRAI sur Instagram à leur date.':'Plus rien ne partira sur Instagram.',oui:v?'Allumer':'Éteindre',danger:v}).then(function(ok){if(!ok)return;
-  pb.disabled=true;pb.textContent='Envoi…';
-  api({action:'planningDecider',cle:CLE,decisions:{'pub-interrupteur':{ok:v}}}).then(function(j){serveur['pub-interrupteur']={ok:v,le:j.le||new Date().toISOString()};garder();rendre();if(j.lance)synchro(Date.now())}).catch(function(x){pb.disabled=false;pb.textContent=v?'Allumer':'Éteindre';alert('Refusé : '+x.message)})})}}
+  pb.disabled=true;lab.textContent='Envoi…';
+  api({action:'planningDecider',cle:CLE,decisions:{'pub-interrupteur':{ok:v}}}).then(function(j){serveur['pub-interrupteur']={ok:v,le:j.le||new Date().toISOString()};garder();rendre();if(j.lance)synchro(Date.now())}).catch(function(x){pb.disabled=false;lab.textContent=v?'Allumer':'Éteindre';alert('Refusé : '+x.message)})})}}
 function pubEtat(){var s=serveur['pub-interrupteur'];return s?s.ok===true:!!(D.systeme||{}).interrupteur}
 // ---------- Centre des automatisations (Espace agence S7, 2026-12-17) ----------
 // Évolution de « État du système » : à quoi sert chaque automatisme, quand il passe, et son état tel que la page peut le déduire des données (pas d'appel à GitHub).
@@ -1320,11 +1413,8 @@ function listeAutomatisations(){
   {g:'Espace agence',n:'Corbeille des tâches',q:'Pendant 30 jours',r:'Une tâche supprimée peut être rétablie par un administrateur pendant 30 jours.',s:['ok','Automatique']},
   {g:'Espace agence',n:'Sauvegarde du classeur',q:'Chaque dimanche',r:'Copie le classeur des tâches ; les 8 dernières copies sont gardées.',s:['info','Prochaine : '+fmtJ(prochainDimanche())]},
   {g:'Espace agence',n:'Journal d’activité',q:'À chaque action',r:'Le serveur note qui a fait quoi ; personne ne peut le modifier.',s:['ok','Automatique'],ongl:'activite'}]}
-function blocAutomatisations(){var L=listeAutomatisations(),g={},o=[];L.forEach(function(a){if(!g[a.g]){g[a.g]=[];o.push(a.g)}g[a.g].push(a)});
- var pb=L.filter(function(a){return a.s[0]==='bad'}).length,at=L.filter(function(a){return a.s[0]==='att'}).length;
- return '<h3>Automatisations<span>'+L.length+'</span></h3><p class="aide">Ce qui tourne tout seul, et quand. L’état est déduit des données de la page ; le détail des passages est dans GitHub (Actions).</p>'
-  +(pb||at?'<div class="alerte">'+(pb?pb+' automatisation'+(pb>1?'s':'')+' à vérifier. ':'')+(at?at+' à surveiller.':'')+'</div>':'')
-  +o.map(function(k){return UI.bloc(k,UI.liste(g[k].map(function(a){return UI.ligne({titre:a.n,sous:a.q+' · '+a.r,droite:UI.statut(a.s[1],a.s[0]),ongl:a.ongl,niv:a.s[0]==='bad'?'bad':a.s[0]==='att'?'att':''})})))}).join('')}
+function blocAutomatisations(){var L=listeAutomatisations().filter(function(a){return a.n!=='Publication'}),g={},o=[];L.forEach(function(a){if(!g[a.g]){g[a.g]=[];o.push(a.g)}g[a.g].push(a)});
+ return o.map(function(k){return '<h3>'+e(k)+'</h3><div class="au-g">'+g[k].map(function(a){var b=a.ongl&&a.ongl!=='etat';return '<'+(b?'button data-ongl="'+e(a.ongl)+'"':'div')+' class="au s-'+a.s[0]+'" title="'+e(a.r)+'"><b><i></i>'+e(a.n)+'</b><span>'+e(a.s[1])+'</span><small>'+e(a.q)+'</small></'+(b?'button':'div')+'>'}).join('')+'</div>'}).join('')}
 // ---------- onglet Inspis : envoi d’un post à refaire + suivi des posts créés par ce biais ----------
 var INSPI_IMG='';
 function inspisLoc(){var v=memo('seiInspis');return Array.isArray(v)?v:[]}
@@ -2202,19 +2292,36 @@ setInterval(function(){if(!ouvert&&!ouvertB&&!ouvertN&&!nb()&&!envoi)charger(tru
  // 1. onglet courant : suit le titre de l'en-tête, posé par onglets() à chaque rendu
  function suivre(){var o=typeof ONG==='string'?ONG:'accueil';document.body.setAttribute('data-ong',o);
   var c=$('v-crumb'),b=tab(o);if(c)c.textContent=(typeof TITRES==='object'&&TITRES[o])||o;
-  [].forEach.call(document.querySelectorAll('#v-dock [data-d]'),function(x){var on=x.getAttribute('data-d')===o||(x.getAttribute('data-d')==='menu'&&!DOCK[o]);x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+  var act=null;[].forEach.call(document.querySelectorAll('#v-dock [data-d]'),function(x){var on=x.getAttribute('data-d')===o;if(on)act=x;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+  if(window.seiDockPlacer)window.seiDockPlacer(act);
   var n=$('nbval'),d=q('#v-dock [data-d="valider"] i');if(d){d.hidden=!n||n.hidden||!n.textContent;d.textContent=n?n.textContent:''}
   sys()}
  // 2. état de la publication dans la barre latérale (lu, jamais modifié)
  function sys(){var z=$('v-sys');if(!z||typeof D==='undefined'||!D)return;var on=false;try{on=pubEtat()}catch(x){return}
   z.hidden=false;z.className='v-sys'+(on?' on':'');z.querySelector('b').textContent=on?'Publication allumée':'Publication éteinte';z.querySelector('small').textContent=on?'Les posts validés partent':'Rien ne part sur le compte'}
- // 3. dock flottant du téléphone : 4 raccourcis + « Menu » (tous les modules, dans le tiroir existant)
- var DOCK={accueil:1,taches:1,location:1,planning:1};
+ // 3. dock flottant du téléphone, en verre liquide : 5 raccourcis (le menu complet s'ouvre par les 3 traits ou en glissant depuis le bord gauche).
+ // Doigt posé : une bulle apparaît et suit le doigt ; on relâche sur un raccourci pour y aller (comme sur iPhone).
  var dock=$('v-dock');
- if(dock){var L=[['accueil','Accueil'],['taches','Tâches'],['location','Location'],['planning','Planning']];
-  dock.innerHTML=L.map(function(x){var b=tab(x[0]),s=b?b.querySelector('svg'):null;return '<button data-d="'+x[0]+'">'+(s?s.outerHTML:'')+x[1]+'</button>'}).join('')
-   +'<button data-d="menu" aria-label="Tous les modules"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>';
-  dock.addEventListener('click',function(ev){var b=ev.target.closest('[data-d]');if(!b)return;var d=b.getAttribute('data-d');if(d==='menu')menu(true);else aller(d)})}
+ if(dock){var L=[['accueil','Accueil'],['taches','Tâches'],['location','Location'],['planning','Planning'],['photos','Photos']];
+  dock.innerHTML=L.map(function(x){var b=tab(x[0]),s=b?b.querySelector('svg'):null;return '<button data-d="'+x[0]+'">'+(s?s.outerHTML:'')+x[1]+'</button>'}).join('')+'<span class="v-ind" aria-hidden="true"></span>';
+  var ind=dock.querySelector('.v-ind'),tient=false,actif=null,sur=null,ignorerClic=false;
+  function boutons(){return [].slice.call(dock.querySelectorAll('[data-d]'))}
+  function sous(x){return boutons().filter(function(b){var r=b.getBoundingClientRect();return x>=r.left-2&&x<=r.right+2})[0]||null}
+  function placer(b,x){var bs=boutons();if(!bs.length)return;var w=bs[0].offsetWidth,l;
+   if(x!=null){var r=dock.getBoundingClientRect();l=Math.max(2,Math.min(r.width-w-2,x-r.left-w/2))}else if(b){l=b.offsetLeft}else{ind.style.opacity='0';return}
+   ind.style.width=w+'px';ind.style.transform='translateX('+l+'px)';ind.style.opacity='1'}
+  window.seiDockPlacer=function(b){actif=b;if(!tient)placer(b)};
+  function marquer(b){if(b===sur)return;if(sur)sur.classList.remove('sur');sur=b;if(b)b.classList.add('sur')}
+  dock.addEventListener('pointerdown',function(ev){if(ev.button>0)return;tient=true;dock.classList.add('tient');try{dock.setPointerCapture(ev.pointerId)}catch(x){}placer(null,ev.clientX);marquer(sous(ev.clientX))});
+  dock.addEventListener('pointermove',function(ev){if(!tient)return;placer(null,ev.clientX);marquer(sous(ev.clientX))});
+  function finir(ev,aller2){if(!tient)return;tient=false;dock.classList.remove('tient');var b=aller2?sous(ev.clientX):null;marquer(null);
+   if(b){ignorerClic=true;setTimeout(function(){ignorerClic=false},400);actif=b;placer(b);aller(b.getAttribute('data-d'))}else placer(actif)}
+  dock.addEventListener('pointerup',function(ev){finir(ev,true)});
+  dock.addEventListener('pointercancel',function(ev){finir(ev,false)});
+  dock.addEventListener('contextmenu',function(ev){ev.preventDefault()});
+  // clavier (et lecteurs d'écran) : le clic classique reste possible
+  dock.addEventListener('click',function(ev){if(ignorerClic)return;var b=ev.target.closest('[data-d]');if(b)aller(b.getAttribute('data-d'))});
+  window.addEventListener('resize',function(){placer(actif)})}
  // 5. recherche de modules
  var pal=$('v-pal'),pq=$('v-pal-q'),pl=$('v-pal-l'),sel=0,res=[];
  function modules(){var g='';return [].map.call(document.querySelectorAll('#tabs > *'),function(el){if(el.classList.contains('grp')){g=el.textContent;return null}
@@ -2238,5 +2345,42 @@ setInterval(function(){if(!ouvert&&!ouvertB&&!ouvertN&&!nb()&&!envoi)charger(tru
  var nv=$('nbval');if(nv&&window.MutationObserver)new MutationObserver(suivre).observe(nv,{childList:true,attributes:true,characterData:true,subtree:true});
  suivre();setInterval(sys,5000);
 })();
+// ---------- Retouches du 2026-12-18 : gestes du téléphone + sélection multiple du planning ----------
+// 1. Glisser le doigt depuis le bord gauche ouvre le menu (vers la gauche le referme), en plus des 3 traits.
+(function(){var x0=null,y0=0,ouvert0=false;
+ function libre(){return window.matchMedia('(max-width:899px)').matches&&!document.querySelector('.fiche.on,.lb.on,.conf.on,.v-pal-fond.on')}
+ document.addEventListener('touchstart',function(ev){x0=null;if(ev.touches.length!==1||!libre())return;var t=ev.touches[0];ouvert0=$('tabs').classList.contains('ouvert');
+  if(ouvert0||t.clientX<=28){x0=t.clientX;y0=t.clientY}},{passive:true});
+ document.addEventListener('touchend',function(ev){if(x0===null)return;var t=ev.changedTouches[0],dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);x0=null;
+  if(!ouvert0&&dx>45&&dy<dx*.8)menu(true);else if(ouvert0&&dx<-45&&dy<-dx*.8)menu(false)},{passive:true});
+})();
+
+// 2. Planning : « Sélectionner », on touche plusieurs posts (sans ouvrir leur fiche), puis « Retirer » en une fois.
+var SELM=false,SELS={};
+function selQuitter(){SELM=false;SELS={};rendre()}
+function selApres(){var on=SELM&&ONG==='planning';document.body.classList.toggle('mode-sel',on);
+ var bar=$('selbar');if(!on){if(bar)bar.remove();return}
+ [].forEach.call(document.querySelectorAll('#main .cj.p[data-id],#main .post .vis[data-id]'),function(el){var id=el.getAttribute('data-id'),p=trouver(id),box=el.classList.contains('vis')?el.parentNode:el;
+  box.classList.toggle('choisi',!!SELS[id]);box.classList.toggle('bloque',!p||!modifiable(p))});
+ var ids=Object.keys(SELS),ret=ids.filter(function(id){var p=trouver(id);return p&&!cur(p).ok}).length,act=ids.length-ret;
+ if(!bar){bar=document.createElement('div');bar.id='selbar';bar.className='selbar';document.body.appendChild(bar);
+  bar.addEventListener('click',function(ev){var b=ev.target.closest('[data-sela]');if(!b)return;var a=b.getAttribute('data-sela');
+   if(a==='fin')return selQuitter();
+   if(a==='tout'){V.av.forEach(function(p){if(modifiable(p))SELS[p.id]=1});return selApres()}
+   var mettre=a==='remettre';Object.keys(SELS).forEach(function(id){var p=trouver(id);if(!p||!modifiable(p))return;var c=cur(p);
+    if(mettre?!c.ok:c.ok){delete choix['d-'+p.id];poser(p,{ok:mettre,date:c.date,heure:c.heure,mode:c.mode,motif:c.motif})}});
+   SELM=false;SELS={};rendre();if(nb())$('valider').onclick()})}
+ bar.innerHTML='<p>'+(ids.length?ids.length+' sélectionné'+(ids.length>1?'s':''):'Touchez les posts')+'</p>'
+  +(ids.length?'':'<button class="btn gris" data-sela="tout">Tout</button>')
+  +(act?'<button class="btn rouge" data-sela="retirer">Retirer ('+act+')</button>':'')
+  +(ret?'<button class="btn lime" data-sela="remettre">Remettre ('+ret+')</button>':'')
+  +'<button class="btn gris" data-sela="fin">Annuler</button>'}
+// clic sur un post en mode sélection : on coche, sans ouvrir la fiche (capture : passe avant le clic habituel)
+$('main').addEventListener('click',function(ev){var b=ev.target.closest('[data-selm]');if(b){ev.stopPropagation();SELM=!SELM;SELS={};if(SELM&&ouvert)fermer();rendre();return}
+ if(!SELM||ONG!=='planning')return;var c=ev.target.closest('.vis[data-id],.cj.p[data-id]');if(!c)return;ev.stopPropagation();ev.preventDefault();
+ var id=c.getAttribute('data-id'),p=trouver(id);if(!p||!modifiable(p))return;if(SELS[id])delete SELS[id];else SELS[id]=1;selApres()},true);
+document.addEventListener('keydown',function(ev){if(SELM&&ev.key==='Escape')selQuitter()});
+// après chaque rendu de la page : on remet l'état de la sélection
+(function(){var r0=rendre;rendre=function(){var x=r0.apply(this,arguments);try{selApres()}catch(err){}return x}})();
 </script>
 </body></html>
