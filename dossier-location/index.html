@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1gg1T243ocSdk4PnkGgjI7hNLtvjIcvBo3SmceEUWbc='; style-src 'unsafe-inline'; img-src 'self' https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7St80nzqkDyyMiBUXPNJELiHKRHLllTrU3sbrzFylyI='; style-src 'unsafe-inline'; img-src 'self' https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#F5F5F7">
 <title>Votre dossier de location · Sud Est Immobilier</title>
 <style>
@@ -78,7 +78,7 @@ h1{font-size:27px;line-height:1.18;margin:0 0 8px;letter-spacing:-.02em;outline:
 // Le jeton est dans l'adresse après « # » : il n'est jamais transmis à l'hébergeur. Toutes les règles viennent du serveur (google-validation.gs, « page du candidat »).
 // ESSAI : le fichier choisi n'est ni lu ni envoyé, seule l'information « telle pièce est déposée » part.
 var API="https://script.google.com/macros/s/AKfycbwWCMQ6iUEDvBLqEJLtGmm555fb7KdMO2YPhvt8lCFTBTU2N-dKckGHecOWYcHOkg/exec",J=(location.hash||'').slice(1),$=function(i){return document.getElementById(i)};
-var S=null,photo='',FILE=[],occupe=false,err='',noms={},mal={},lien='',choix='',garant=false,cible='',envoi='',vrai='';
+var S=null,photo='',FILE=[],occupe=false,err='',noms={},mal={},lien='',choix='',garant=false,cible='',envoi='',vrai='',versionAction=0;
 var JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 var FACILE=/^https:\/\/([a-z0-9-]+\.)*dossierfacile(\.logement\.gouv)?\.fr\/[\w\/?=&.-]{1,200}$/;
 function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
@@ -95,7 +95,7 @@ function appel(quoi,valeur){
 function recevoir(x){var avant=S&&S.etape;S=x;if((x.creneaux||[]).indexOf(choix)<0)choix='';if(x.photo)photo=x.photo;if(x.garant)garant=true;
  if(avant&&avant!==x.etape){err='';choix='';rendre();scrollTo(0,0);$('titre').focus({preventScroll:true})}}
 function lire(){return appel().then(function(x){vrai=JSON.stringify(x);recevoir(x)})}
-function faire(quoi,valeur){err='';FILE.push([quoi,valeur]);rendre();suivante()}
+function faire(quoi,valeur){err='';versionAction++;FILE.push([quoi,valeur]);rendre();suivante()}
 function suivante(){if(occupe)return;var q=FILE.shift();if(!q){rendre();return}
  occupe=true;
  appel(q[0],q[1]).then(function(x){vrai=JSON.stringify(x);if(!FILE.length)recevoir(x)})
@@ -182,7 +182,7 @@ document.addEventListener('input',function(ev){if(ev.target.id==='lien'){lien=ev
 document.addEventListener('change',function(ev){if(ev.target.id==='lien')$('lien-mal').hidden=!lien.trim()||facile()});
 document.addEventListener('error',function(ev){if(ev.target.id==='photo'){photo='';ev.target.remove()}},true); // photo d'annonce retirée : la page s'en passe
 // retour sur la page (message reçu entre-temps) : on relit, sauf action en cours
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&S&&!occupe&&!FILE.length)appel().then(function(x){if(!occupe&&!FILE.length&&document.activeElement.id!=='lien'){recevoir(x);rendre()}}).catch(function(){})});
+document.addEventListener('visibilitychange',function(){var version=versionAction;if(!document.hidden&&S&&!occupe&&!FILE.length)appel().then(function(x){if(version===versionAction&&!occupe&&!FILE.length&&document.activeElement.id!=='lien'){recevoir(x);rendre()}}).catch(function(){})});
 window.addEventListener('hashchange',function(){location.reload()});
 function ouvrir(){lire().then(rendre).catch(function(x){var inconnu=!J||/lien invalide/.test(x&&x.message);
  $('app').innerHTML=inconnu?'<h1 id="titre" tabindex="-1">Ce lien n’est plus valable</h1><p class="sous">Vérifiez que vous avez bien ouvert le lien complet de notre message. Sinon, appelez-nous : nous vous aidons tout de suite.</p>'
