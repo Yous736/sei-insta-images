@@ -850,18 +850,19 @@ header h1::after{content:none!important}
   border:1px solid rgba(255,255,255,.2)!important;border-radius:30px!important;padding:6px!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),0 10px 34px rgba(4,12,14,.42)!important;
   touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow:visible}
- .v-dock button{z-index:1;background:none!important;border-radius:24px!important;transition:color .2s ease,transform .25s cubic-bezier(.34,1.56,.64,1)!important}
+ .v-dock button{z-index:1;background:none!important;border-radius:24px!important;color:#e9f1ec;transition:color .2s ease!important}
  .v-dock button.on{background:none!important;color:#f7fbef!important}
- .v-dock button.sur{transform:scale(1.12);color:#fff!important}
- .v-ind{position:absolute;left:0;top:6px;bottom:6px;width:20%;border-radius:24px;pointer-events:none;z-index:0;opacity:0;
-  background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.1));
-  border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -2px 6px rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.18);
-  -webkit-backdrop-filter:blur(3px) saturate(160%);backdrop-filter:blur(3px) saturate(160%);
-  transition:transform .42s cubic-bezier(.34,1.45,.55,1),width .3s ease,opacity .2s ease,scale .3s cubic-bezier(.34,1.56,.64,1),top .3s ease,bottom .3s ease}
- .v-dock.tient .v-ind{transition:width .2s ease,opacity .15s ease,scale .3s cubic-bezier(.34,1.56,.64,1),top .25s ease,bottom .25s ease;scale:1.18;top:-6px;bottom:-6px;
-  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05));border-color:rgba(255,255,255,.55);
-  box-shadow:inset 0 1px 2px rgba(255,255,255,.6),inset 0 -3px 10px rgba(255,255,255,.12),0 10px 28px rgba(0,0,0,.3);
-  -webkit-backdrop-filter:blur(1px) saturate(220%) brightness(1.15);backdrop-filter:blur(1px) saturate(220%) brightness(1.15)}
+ .v-ind{position:absolute;left:0;top:0;z-index:2;overflow:hidden;isolation:isolate;pointer-events:none;opacity:0;border-radius:999px;--p:0;
+  background:rgb(calc(8 + var(--p)*26) calc(20 + var(--p)*30) calc(20 + var(--p)*30) / calc(.5 + var(--p)*.5));
+  box-shadow:inset 0 0 0 1px rgb(255 255 255 / calc(var(--p)*.24)),inset 0 7px 9px -6px rgb(0 0 0 / calc(var(--p)*.75)),inset 0 -7px 9px -6px rgb(0 0 0 / calc(var(--p)*.75)),0 8px 22px rgb(0 0 0 / calc(var(--p)*.38));
+  -webkit-mask-image:-webkit-radial-gradient(#fff,#000)}
+ .v-loupe{position:absolute;left:0;top:0;color:#fff}
+ .v-cp{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 2px;font-size:10.5px;font-weight:600;white-space:nowrap;line-height:normal}
+ .v-cp svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ /* liseré irisé du verre, visible seulement en mouvement */
+ .v-iris{position:absolute;inset:0;border-radius:inherit;padding:3px;opacity:var(--p);filter:blur(.6px);mix-blend-mode:screen;
+  background:conic-gradient(from 200deg,transparent 0 8%,#ff7a59 13%,#ffe27a 17%,#7dffc4 20%,#6fb8ff 24%,transparent 31% 56%,#6fb8ff 63%,#b58cff 67%,#ff7a59 71%,#ffe27a 74%,transparent 81%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 }
 
 /* ---------- Centre des automatisations : l'interrupteur Instagram d'abord, le reste en tuiles ---------- */
@@ -2475,26 +2476,50 @@ setInterval(function(){if(!ouvert&&!ouvertB&&!ouvertN&&!nb()&&!envoi)charger(tru
  // 3. dock flottant du téléphone, en verre liquide : 5 raccourcis (le menu complet s'ouvre par les 3 traits ou en glissant depuis le bord gauche).
  // Doigt posé : une bulle apparaît et suit le doigt ; on relâche sur un raccourci pour y aller (comme sur iPhone).
  var dock=$('v-dock');
- if(dock){var L=[['accueil','Accueil'],['taches','Tâches'],['location','Location'],['planning','Planning'],['photos','Photos']];
+ if(dock){(function(){var L=[['accueil','Accueil'],['taches','Tâches'],['location','Location'],['planning','Planning'],['photos','Photos']];
   dock.innerHTML=L.map(function(x){var b=tab(x[0]),s=b?b.querySelector('svg'):null;return '<button data-d="'+x[0]+'">'+(s?s.outerHTML:'')+x[1]+'</button>'}).join('')+'<span class="v-ind" aria-hidden="true"></span>';
-  var ind=dock.querySelector('.v-ind'),tient=false,actif=null,sur=null,ignorerClic=false;
+  // bulle « Liquid Glass » : au repos une pastille sombre ; en mouvement elle grossit, déborde de la barre et agrandit ce qu'elle survole
+  // (copie des raccourcis à l'intérieur : marche aussi sur iPhone, sans filtre SVG)
+  var ind=dock.querySelector('.v-ind'),tient=false,actif=null,ignorerClic=false;
+  ind.innerHTML='<span class="v-loupe"></span><span class="v-iris"></span>';
+  var loupe=ind.firstChild,calme=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var x=null,vx=0,cible=0,p=0,vp=0,raf=0,t0=0;
   function boutons(){return [].slice.call(dock.querySelectorAll('[data-d]'))}
-  function sous(x){return boutons().filter(function(b){var r=b.getBoundingClientRect();return x>=r.left-2&&x<=r.right+2})[0]||null}
-  function placer(b,x){var bs=boutons();if(!bs.length)return;var w=bs[0].offsetWidth,l;
-   if(x!=null){var r=dock.getBoundingClientRect();l=Math.max(2,Math.min(r.width-w-2,x-r.left-w/2))}else if(b){l=b.offsetLeft}else{ind.style.opacity='0';return}
-   ind.style.width=w+'px';ind.style.transform='translateX('+l+'px)';ind.style.opacity='1'}
-  window.seiDockPlacer=function(b){actif=b;if(!tient)placer(b)};
-  function marquer(b){if(b===sur)return;if(sur)sur.classList.remove('sur');sur=b;if(b)b.classList.add('sur')}
-  dock.addEventListener('pointerdown',function(ev){if(ev.button>0)return;tient=true;dock.classList.add('tient');try{dock.setPointerCapture(ev.pointerId)}catch(x){}placer(null,ev.clientX);marquer(sous(ev.clientX))});
-  dock.addEventListener('pointermove',function(ev){if(!tient)return;placer(null,ev.clientX);marquer(sous(ev.clientX))});
-  function finir(ev,aller2){if(!tient)return;tient=false;dock.classList.remove('tient');var b=aller2?sous(ev.clientX):null;marquer(null);
+  function sous(cx){return boutons().filter(function(b){var r=b.getBoundingClientRect();return cx>=r.left-2&&cx<=r.right+2})[0]||null}
+  function centre(b){return b.offsetLeft+b.offsetWidth/2}
+  function copier(){loupe.innerHTML=boutons().map(function(b){return '<span class="v-cp" style="left:'+b.offsetLeft+'px;top:'+b.offsetTop+'px;width:'+b.offsetWidth+'px;height:'+b.offsetHeight+'px">'+b.innerHTML+'</span>'}).join('')}
+  function dessiner(){var bs=boutons(),w=bs[0].offsetWidth,h=bs[0].offsetHeight,q=Math.max(0,p),
+    bw=w*(1+.38*q)+Math.min(22,Math.abs(vx)*.016),bh=h+22*q,l=x-bw/2,t=bs[0].offsetTop+h/2-bh/2,m=1+.17*q;
+   ind.style.width=bw+'px';ind.style.height=bh+'px';ind.style.transform='translate('+l+'px,'+t+'px)';
+   ind.style.setProperty('--p',Math.min(1,q).toFixed(3));
+   loupe.style.width=dock.clientWidth+'px';loupe.style.height=dock.clientHeight+'px';
+   loupe.style.transformOrigin=x+'px '+(t+bh/2)+'px';
+   loupe.style.transform='translate('+(-l)+'px,'+(-t)+'px) scale('+m+')'}
+  function pas(t){var dt=Math.max(0,Math.min(.032,(t-t0)/1000));t0=t;
+   var k=tient?520:300,c=tient?38:27;
+   vx+=(k*(cible-x)-c*vx)*dt;x+=vx*dt;
+   var vise=tient||Math.abs(cible-x)>10?1:0;
+   vp+=(420*(vise-p)-28*vp)*dt;p+=vp*dt;
+   if(!tient&&Math.abs(cible-x)<.3&&Math.abs(vx)<4&&Math.abs(p)<.004&&Math.abs(vp)<.05){x=cible;vx=p=vp=0;dessiner();raf=0;return}
+   dessiner();raf=requestAnimationFrame(pas)}
+  function lancer(){if(!raf){t0=performance.now();raf=requestAnimationFrame(pas)}}
+  function placer(b,direct){if(!b||!b.offsetWidth){if(!b)ind.style.opacity='0';return}
+   copier();ind.style.opacity='1';cible=centre(b);
+   if(x===null||direct||calme){x=cible;vx=p=vp=0;dessiner()}else lancer()}
+  function suivre(cx){var bs=boutons(),r=dock.getBoundingClientRect();
+   cible=Math.max(centre(bs[0]),Math.min(centre(bs[bs.length-1]),cx-r.left-dock.clientLeft));
+   if(x===null)x=cible;ind.style.opacity='1';if(calme){x=cible;dessiner()}else lancer()}
+  window.seiDockPlacer=function(b){var meme=b===actif;actif=b;if(!tient)placer(b,meme&&!raf)};
+  dock.addEventListener('pointerdown',function(ev){if(ev.button>0)return;tient=true;dock.classList.add('tient');try{dock.setPointerCapture(ev.pointerId)}catch(e){}copier();suivre(ev.clientX)});
+  dock.addEventListener('pointermove',function(ev){if(tient)suivre(ev.clientX)});
+  function finir(ev,aller2){if(!tient)return;tient=false;dock.classList.remove('tient');var b=aller2?sous(ev.clientX):null;
    if(b){ignorerClic=true;setTimeout(function(){ignorerClic=false},400);actif=b;placer(b);aller(b.getAttribute('data-d'))}else placer(actif)}
   dock.addEventListener('pointerup',function(ev){finir(ev,true)});
   dock.addEventListener('pointercancel',function(ev){finir(ev,false)});
   dock.addEventListener('contextmenu',function(ev){ev.preventDefault()});
   // clavier (et lecteurs d'écran) : le clic classique reste possible
   dock.addEventListener('click',function(ev){if(ignorerClic)return;var b=ev.target.closest('[data-d]');if(b)aller(b.getAttribute('data-d'))});
-  window.addEventListener('resize',function(){placer(actif)})}
+  window.addEventListener('resize',function(){placer(actif,true)})})()}
  // 5. recherche de modules
  var pal=$('v-pal'),pq=$('v-pal-q'),pl=$('v-pal-l'),sel=0,res=[];
  function modules(){var g='';return [].map.call(document.querySelectorAll('#tabs > *'),function(el){if(el.classList.contains('grp')){g=el.textContent;return null}
