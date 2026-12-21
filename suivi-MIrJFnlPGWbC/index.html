@@ -911,6 +911,15 @@ body.mode-sel .post .sel{display:none}
 /* audit 2026-12-18 : cases Valider / Supprimer de l'onglet À valider, sur petit téléphone (360 px) elles dépassaient */
 .dbl{flex-wrap:wrap;gap:4px 8px;min-width:0}.dbl .sel{min-width:0;padding:0 2px}
 @media(max-width:379px){.dbl .sel{font-size:12px;gap:5px}}
+/* Animation d'ouverture (2026-12-21) : loader, logo, vagues qui recouvrent puis se retirent. */
+#sp{position:fixed;inset:0;z-index:1000;background:#F5F5F7;overflow:hidden}
+#sp>*{position:absolute}
+#sp-l{left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;opacity:0}
+#sp-l svg{width:100%;height:100%;overflow:visible}
+#sp-logo{left:50%;top:50%;width:min(250px,62vw);transform:translate(-50%,-50%);opacity:0}
+#sp-logo img{display:block;width:100%;height:auto}
+#sp-v{inset:0;width:100%;height:100%;pointer-events:none}
+#sp-v g{will-change:transform}
 </style></head><body>
 <div class="wallpaper" aria-hidden="true"></div>
 <div class="top"><button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button><span class="mq"><img src="logo.png" alt="Sud Est Immobilier"></span><div class="pf"><span>Sud Est Immobilier</span><span class="av">SEI</span></div><button class="tb-btn" data-v="rech" aria-label="Rechercher un module"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button></div>
@@ -2580,5 +2589,42 @@ $('main').addEventListener('click',function(ev){var b=ev.target.closest('[data-s
 document.addEventListener('keydown',function(ev){if(SELM&&ev.key==='Escape')selQuitter()});
 // après chaque rendu de la page : on remet l'état de la sélection
 (function(){var r0=rendre;rendre=function(){var x=r0.apply(this,arguments);try{selApres()}catch(err){}return x}})();
+// ---------- animation d'ouverture (2026-12-21) ----------
+// Loader lime, logo, puis des vagues recouvrent l'écran ; elles se retirent dès que l'écran de connexion ou le planning est prêt.
+// Jouée une fois par session d'onglet, jamais avec « réduire les animations », et toujours retirée au bout de 9 s.
+(function(){
+ try{if(sessionStorage.getItem('seiSplash')||matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate)return;sessionStorage.setItem('seiSplash','1')}catch(x){return}
+ var OUT='cubic-bezier(.16,1,.3,1)',IN='cubic-bezier(.7,0,.84,0)',IO='cubic-bezier(.65,0,.35,1)',COV=560,B=2300;
+ var s=document.createElement('div');s.id='sp';s.setAttribute('aria-hidden','true');
+ s.innerHTML='<div id="sp-l"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="#273D9A22" stroke-width="5"/><path id="sp-arc" d="M32 8a24 24 0 0 1 24 24" fill="none" stroke="#D8ED19" stroke-width="5" stroke-linecap="round"/></svg></div>'
+ +'<div id="sp-logo"><img alt="" src="logo.png"></div>'
+ +'<svg id="sp-v" viewBox="0 0 390 844" preserveAspectRatio="none">'
+ +'<g id="sp-w3"><path d="M-40 -900H430V250C340 205 290 300 210 312C130 324 70 238 -40 292Z" fill="#16224F"/></g>'
+ +'<g id="sp-wl"><path d="M-40 292C70 238 130 324 210 312C290 300 340 205 430 250V262C340 218 290 312 210 324C130 336 70 250 -40 304Z" fill="#D8ED19"/></g>'
+ +'<g id="sp-w2"><path d="M-40 -900H430V220C350 280 270 190 190 226C110 262 60 300 -40 236Z" fill="#273D9A"/></g>'
+ +'<g id="sp-w1"><path d="M-40 -900H430V160C330 120 250 230 160 205C90 186 50 140 -40 184Z" fill="#4761D6"/></g></svg>';
+ document.body.appendChild(s);
+ var $=function(i){return document.getElementById(i)};
+ function an(el,kf,o){o.fill=o.fill||'both';return el.animate(kf,o)}
+ var ids=['sp-w1','sp-w2','sp-w3','sp-wl'];
+ ids.forEach(function(i){$(i).style.transform='translateY('+B+'px)'});
+ an($('sp-l'),[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}],{duration:350,delay:300,easing:OUT});
+ an($('sp-arc'),[{transform:'rotate(0)',transformOrigin:'32px 32px'},{transform:'rotate(720deg)',transformOrigin:'32px 32px'}],{duration:1250,delay:300,easing:IO});
+ an($('sp-l'),[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.4)'}],{duration:300,delay:1350,easing:IN,fill:'forwards'});
+ an($('sp-logo'),[{opacity:0,transform:'translate(-50%,-50%) scale(.7) translateY(14px)',filter:'blur(10px)'},{opacity:1,transform:'translate(-50%,-50%) scale(1.04)',filter:'blur(0)',offset:.6},{opacity:1,transform:'translate(-50%,-50%) scale(1)',filter:'blur(0)'}],{duration:900,delay:1400,easing:OUT});
+ var montee=[['sp-w3',2700],['sp-wl',2760],['sp-w2',2830],['sp-w1',2920]],fin=0;
+ montee.forEach(function(v){var a=an($(v[0]),[{transform:'translateY('+B+'px)'},{transform:'translateY('+COV+'px)'}],{duration:950,delay:v[1],easing:IO,fill:'forwards'});if(v[0]==='sp-w1')a.onfinish=couvert});
+ var fait=false,t0=Date.now();
+ function pret(){return !!$('connexion')||(document.querySelector('main')&&!document.querySelector('main .vide'))}
+ function couvert(){
+  s.style.background='transparent';$('sp-logo').style.display='none';
+  (function attendre(){if(pret()||Date.now()-t0>8000)retrait();else setTimeout(attendre,120)})()}
+ function retrait(){
+  if(fait)return;fait=true;
+  [['sp-w1',0],['sp-w2',70],['sp-w3',140],['sp-wl',100]].forEach(function(v,i){
+   var a=an($(v[0]),[{transform:'translateY('+COV+'px)'},{transform:'translateY(-520px)'}],{duration:900,delay:v[1],easing:IO,fill:'forwards'});
+   if(i===2)a.onfinish=function(){s.remove()}})}
+ setTimeout(function(){if(!fait){fait=true;s.remove()}},9500+1200);
+})();
 </script>
 </body></html>
