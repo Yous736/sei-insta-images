@@ -2615,9 +2615,10 @@ document.addEventListener('keydown',function(ev){if(SELM&&ev.key==='Escape')selQ
  var montee=[['sp-w3',2700],['sp-wl',2760],['sp-w2',2830],['sp-w1',2920]],fin=0;
  montee.forEach(function(v){var a=an($(v[0]),[{transform:'translateY('+B+'px)'},{transform:'translateY('+COV+'px)'}],{duration:950,delay:v[1],easing:IO,fill:'forwards'});if(v[0]==='sp-w1')a.onfinish=couvert});
  var fait=false,t0=Date.now();
- function pret(){return !!$('connexion')||(document.querySelector('main')&&!document.querySelector('main .vide'))}
+ // prêt = écran de connexion affiché, ou le « Chargement… » de départ remplacé (les blocs vides normaux de l'Accueil ne comptent pas)
+ function pret(){var m=document.querySelector('main');return !!$('connexion')||(!!m&&!m.querySelector(':scope > p.vide:only-child'))}
  function couvert(){
-  s.style.background='transparent';$('sp-logo').style.display='none';
+  s.style.background='transparent';var lg=$('sp-logo');if(lg)lg.style.display='none';
   (function attendre(){if(pret()||Date.now()-t0>8000)retrait();else setTimeout(attendre,120)})()}
  function retrait(){
   if(fait)return;fait=true;
