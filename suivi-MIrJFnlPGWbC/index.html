@@ -911,6 +911,19 @@ body.mode-sel .post .sel{display:none}
 /* audit 2026-12-18 : cases Valider / Supprimer de l'onglet À valider, sur petit téléphone (360 px) elles dépassaient */
 .dbl{flex-wrap:wrap;gap:4px 8px;min-width:0}.dbl .sel{min-width:0;padding:0 2px}
 @media(max-width:379px){.dbl .sel{font-size:12px;gap:5px}}
+
+/* S13 2026-12-22 : rubriques repliables du menu (19-navigation.js) */
+.tabs .grp[role=button]{display:flex!important;align-items:center;gap:7px;cursor:pointer;user-select:none;-webkit-user-select:none;border-radius:9px;-webkit-tap-highlight-color:transparent}
+.tabs .grp[role=button]:hover{background:rgba(255,255,255,.05)}
+.tabs .grp[role=button]:focus-visible{outline:2px solid var(--c,var(--v-accent));outline-offset:2px}
+.tabs .grp .rub-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabs .grp .rub-ch{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease;opacity:.85}
+.tabs .grp.replie .rub-ch{transform:rotate(-90deg)}
+.tabs .grp .rub-pt{display:none;width:7px;height:7px;border-radius:50%;background:var(--c,var(--v-accent));box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#dce9b8) 25%,transparent);flex:none}
+.tabs .grp.replie.courant .rub-pt{display:block}
+.tabs .grp .rub-nb{background:var(--c-urgent);color:#2a0d06;font-size:10.5px;font-weight:700;border-radius:999px;min-width:20px;padding:1px 6px;text-align:center;letter-spacing:0;flex:none}
+.tabs .tab.replie{display:none!important}
+@media(prefers-reduced-motion:reduce){.tabs .grp .rub-ch{transition:none}}
 /* Animation d'ouverture (2026-12-21) : loader, logo, vagues qui recouvrent puis se retirent. */
 #sp{position:fixed;inset:0;z-index:1000;background:#F5F5F7;overflow:hidden}
 #sp>*{position:absolute}
@@ -1164,7 +1177,7 @@ window.seiPhotos={init:function(cle,api){CLE=cle||"";API=api||"";if(!CLE||!API)m
  <button data-sec="adm" class="tab" data-tab="mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1.1.9-1.1 1.7M12 16.8v.1"/></svg><span class="lc">Mode d’emploi</span><span class="lp">Aide</span></button>
 <div class="v-sys" id="v-sys" hidden><i></i><div><b></b><small></small></div></div><div class="profil"><span class="av">SEI</span><div><b>Sud Est Immobilier</b><small>Villiers-sur-Marne</small></div></div></nav>
 <nav class="v-dock" id="v-dock" aria-label="Navigation principale"></nav>
-<div class="v-pal-fond" id="v-pal"><div class="v-pal" role="dialog" aria-modal="true" aria-label="Rechercher un module"><input id="v-pal-q" type="search" placeholder="Rechercher un module : planning, location, tâches…" autocomplete="off"><ul id="v-pal-l"></ul></div></div>
+<div class="v-pal-fond" id="v-pal"><div class="v-pal" role="dialog" aria-modal="true" aria-label="Rechercher un module"><input id="v-pal-q" type="search" placeholder="Rechercher un module : planning, CRM, candidats, rdv…" autocomplete="off"><ul id="v-pal-l"></ul></div></div>
 <div class="fiche" id="fiche"><div class="panneau" id="panneau"></div></div>
 <div class="conf" id="conf"><div><p></p><div class="actions"><button class="btn" id="oui">Oui, valider</button><button class="btn gris" id="non">Annuler</button></div></div></div>
 <script>
@@ -1383,6 +1396,24 @@ function blocRelancesAcc(){
  if(!CL.c)return UI.bloc('Relations clients',CL.err?'<p class="l-vide">Module pas encore disponible.</p>':'<p class="l-vide">Chargement…</p>');
  var D2=CL.c.filter(clDue).sort(clTri);
  return UI.bloc('Relations clients'+(CL.fictif?' (essai)':''),UI.liste(D2.slice(0,4).map(function(o){var s=CLS[o.statut]||[o.statut,'neutre'];return UI.ligne({titre:clNom(o),sous:[CLP[o.profil],(o.relanceLe<D.aujourdhui?'Relance en retard · ':'Relance ')+jourCourt(o.relanceLe)].join(' · '),droite:UI.statut(s[0],s[1]),ongl:'clients'})}),'Aucune relance due.'),{lien:['Contacts','clients']})}
+// S13 : Pilotage de l'agence, à côté du Centre d'actions. Que des chiffres calculés sur les données vraiment chargées
+// (aucune estimation) ; « (essai) » dès qu'une source est fictive ; « … » tant qu'une source n'est pas encore chargée.
+function blocPilotageAcc(){
+ var a7=new Date(Date.parse(D.aujourdhui+'T12:00:00Z')+7*864e5).toISOString().slice(0,10),j30=new Date(Date.parse(D.aujourdhui+'T12:00:00Z')-30*864e5).toISOString().slice(0,10),
+  attente=function(x,err){return x?null:(err?'—':'…')},T=[];
+ var B=listeBiens(),bl=B.filter(function(b){return b.loc}).length;
+ T.push(UI.indic('Biens en portefeuille',String(B.length),{ongl:'biens',sous:B.length?(B.length-bl)+' en vente · '+bl+' en location':''}));
+ if(LO.l){var lo=LO.l.filter(function(o){return !loClose(o)}),lt=lo.filter(loATraiter).length;T.push(UI.indic('Location en cours',String(lo.length),{ongl:'location',att:lt>0,sous:lt?'dont '+lt+' à traiter':''}))}
+ else T.push(UI.indic('Location en cours',attente(0,LO.err),{ongl:'location'}));
+ if(CL.c){var cd=CL.c.filter(clDue).length;T.push(UI.indic('Contacts à relancer',String(cd),{ongl:'clients',att:cd>0,sous:CL.c.length?'sur '+CL.c.length+' contact'+(CL.c.length>1?'s':''):''}))}
+ else T.push(UI.indic('Contacts à relancer',attente(0,CL.err),{ongl:'clients'}));
+ if(AG.e){var vi=evtsEntre(D.aujourdhui,a7).filter(function(o){return o.type==='visite'&&o.statut!=='realise'}).length;T.push(UI.indic('Visites (7 jours)',String(vi),{ongl:'agenda'}))}
+ else T.push(UI.indic('Visites (7 jours)',attente(0,AG.err),{ongl:'agenda'}));
+ if(TA.t){var to=TA.t.filter(function(t){return t.statut!=='terminee'}),tr=to.filter(enRetard).length;T.push(UI.indic('Tâches ouvertes',String(to.length),{ongl:'taches',att:tr>0,sous:tr?'dont '+tr+' en retard':''}))}
+ else T.push(UI.indic('Tâches ouvertes',attente(0,TA.err),{ongl:'taches'}));
+ T.push(UI.indic('Posts sortis (30 jours)',String(V.pa.filter(function(p){return p.date>=j30}).length),{ongl:'historique'}));
+ var essai=(LO.l&&LO.fictif)||(CL.c&&CL.fictif)||(TA.t&&TA.fictif)||(AG.e&&AG.fictif);
+ return UI.bloc('Pilotage de l’agence'+(essai?' (essai)':''),'<div class="indics pilotage">'+T.join('')+'</div>')}
 function rendreAccueil(){accChargerTout();var av=aVenir(),nv=av.filter(aValiderP).length,S=D.systeme||{};
  $('n').textContent='Tableau de bord';
  var auj=new Date(D.aujourdhui+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
@@ -1399,7 +1430,7 @@ function rendreAccueil(){accChargerTout();var av=aVenir(),nv=av.filter(aValiderP
  var d='<div class="indics">'+UI.indic('Prochain post',pr?fmtJ(pr.date):'Aucun',{ongl:'planning',sous:pr&&pr.heure?'à '+pr.heure:''})+UI.indic('À valider',String(nv),{ongl:'valider',att:nv>0,sous:nv?'Ouvrir →':''})+
   UI.indic('Sortis (7 jours)',String(sortis),{ongl:'historique',sous:biens7?'dont '+biens7+' bien'+(biens7>1?'s':''):''})+UI.indic('Prévus (7 jours)',String(prevus),{ongl:'planning'})+'</div>'+
   UI.liste([UI.ligne({titre:'Publication '+(on?'allumée':'éteinte'),sous:on?'Les posts validés partent à leur date':'Rien ne part sur le compte',droite:UI.statut(on?'En service':'Test',on?'ok':'neutre'),ongl:'etat'})]);
- var r=UI.bloc('Instagram',d,{lien:['Publiés '+D.resume.publies,'historique']});
+ var r=blocPilotageAcc()+UI.bloc('Instagram',d,{lien:['Publiés '+D.resume.publies,'historique']});
  var rec=V.pa.slice().sort(function(x,y){return x.date<y.date?1:x.date>y.date?-1:0}).slice(0,4);
  r+=UI.bloc('Activité récente',UI.liste(rec.map(function(p){return lignePost(p,'historique')}),'Aucun post passé pour l’instant.'),{lien:['Historique','historique']});
  r+=UI.bloc('Mes derniers envois de photos','<div id="envois-acc"></div>');
@@ -1800,6 +1831,7 @@ document.addEventListener('visibilitychange',loRafraichir);
 function rendreMode(){$('n').textContent='Comment ça marche';
  var ic=function(d){return '<svg viewBox="0 0 24 24">'+d+'</svg>'};
  var C=[
+  ['Se repérer',ic('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'),'Accueil : le Centre d’actions dit quoi faire, le Pilotage donne les chiffres de l’agence. Menu : touche le nom d’une rubrique pour la replier. Ctrl K (ou la loupe) trouve un module par son nom ou un mot-clé : « crm », « candidat », « rdv ».'],
   ['Chaque jour, tout seul',ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),'À 6 h, le système relève les annonces du site, crée les posts des biens et les place au planning. Ils partent sans action de ta part.'],
   ['Valider les posts',ic('<circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.6 2.6 4.9-5.4"/>'),'Les posts génériques (conseils, taux, inspis) attendent ta validation dans l’onglet À valider. Sans validation, rien ne part.'],
   ['Envoyer des photos',ic('<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.3-2h6l1.3 2h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.3"/>'),'Onglet Photos : choisis le bien (ou saisis-le hors Hektor), ajoute photos, DPE et vidéo. Le suivi s’affiche dans « Mes envois récents ».'],
@@ -1809,7 +1841,7 @@ function rendreMode(){$('n').textContent='Comment ça marche';
   ['Relation clients',ic('<circle cx="9" cy="8.5" r="3.3"/><path d="M3.5 19.5c.4-3.3 2.6-5.2 5.5-5.2s5.1 1.9 5.5 5.2"/>'),'Les personnes à garder en mémoire (propriétaires, anciens clients). L’Accueil montre les relances dues ; tu relances à la main, puis « J’ai relancé » calcule la suivante. « Stop » est définitif.'],
   ['Tâches et agenda',ic('<rect x="4" y="4.5" width="16" height="16" rx="3"/><path d="M8 12.2l2.6 2.6L16 9.4"/>'),'Organisation : crée une tâche (même répétée) ou un rendez-vous. Tes tâches et les visites des 7 prochains jours sont sur l’Accueil. Depuis une fiche de bien, « + Tâche » ou « + Rendez-vous » les relie au bien.'],
   ['Retirer ou décaler',ic('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),'Ouvre le post depuis le Planning : « Retirer ce post », ou choisis un autre jour.']];
- var h='<p class="aide">Tout ce qu’il faut savoir en neuf cartes, puis le rythme du mois.</p><div class="mode">'+C.map(function(c,i){return '<div class="mc"><span class="mi">'+c[1]+'</span><small>'+(i+1)+'</small><b>'+c[0]+'</b><p>'+c[2]+'</p></div>'}).join('')+'</div>';
+ var h='<p class="aide">Tout ce qu’il faut savoir en dix cartes, puis le rythme du mois.</p><div class="mode">'+C.map(function(c,i){return '<div class="mc"><span class="mi">'+c[1]+'</span><small>'+(i+1)+'</small><b>'+c[0]+'</b><p>'+c[2]+'</p></div>'}).join('')+'</div>';
  h+='<h3>Le rythme du mois</h3><div class="mode rythme">'
   +'<div class="mc bleu"><small>Chaque jour · 6 h</small><b>Biens</b><p>Nouvelles annonces : post créé et placé au planning, sans validation.</p></div>'
   +'<div class="mc bleu"><small>Le 1er du mois · 5 h</small><b>Posts génériques</b><p>Tous les posts du mois qui vient arrivent d’un coup : un jour sur deux, dont un reel sur deux. Ils attendent ta validation.</p></div>'
@@ -2531,11 +2563,21 @@ setInterval(function(){if(!ouvert&&!ouvertB&&!ouvertN&&!nb()&&!envoi)charger(tru
   window.addEventListener('resize',function(){placer(actif,true)})})()}
  // 5. recherche de modules
  var pal=$('v-pal'),pq=$('v-pal-q'),pl=$('v-pal-l'),sel=0,res=[];
- function modules(){var g='';return [].map.call(document.querySelectorAll('#tabs > *'),function(el){if(el.classList.contains('grp')){g=el.textContent;return null}
+ function modules(){var g='';return [].map.call(document.querySelectorAll('#tabs > *'),function(el){if(el.classList.contains('grp')){g=(el.querySelector('.rub-n')||el).textContent.trim();return null}
    if(!el.matches('button.tab[data-tab]')||!visible(el))return null;var lc=el.querySelector('.lc'),nom=(lc?lc.textContent:el.textContent).trim();
    return {o:el.getAttribute('data-tab'),nom:nom,g:g,svg:(el.querySelector('svg')||{}).outerHTML||''}}).filter(Boolean)}
  function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
- function lister(){var t=norm(pq.value.trim());res=modules().filter(function(m){return !t||norm(m.nom+' '+m.g).indexOf(t)>=0});sel=Math.min(sel,Math.max(0,res.length-1));
+ // S13 : mots-clés et autres noms (alias) de chaque module, pour trouver « crm », « candidat », « rdv », « hektor »…
+ var ALIAS={accueil:'tableau de bord pilotage chiffres indicateurs centre d actions',taches:'a faire todo rappels liste',agenda:'calendrier rendez-vous rdv visites estimations echeances',
+  location:'candidats locataires dossiers louer visites garants',biens:'annonces logements portefeuille mandats hektor appartements maisons',
+  planning:'instagram posts calendrier publications reels carrousels',valider:'validation approuver posts en attente',inspis:'inspiration idees modeles',
+  photos:'envoyer images dpe video iphone',dossiers:'visuels images biens',historique:'passe publies anciens posts',banque:'idees posts conseils reserve',
+  stats:'statistiques chiffres audience vues',clients:'crm contacts proprietaires acquereurs relances prospects parrainage fichier clients',
+  activite:'journal connexions acces equipe',etat:'systeme alertes interrupteur publication automatismes jetons',mode:'aide notice tutoriel comment faire'};
+ function score(m,t){if(!t)return 1;var n=norm(m.nom),a=norm(ALIAS[m.o]||''),g=norm(m.g),tout=n+' '+g+' '+a,mots=t.split(/\s+/);
+  if(!mots.every(function(w){return tout.indexOf(w)>=0}))return 0;
+  return n.indexOf(t)===0?4:n.indexOf(t)>=0?3:(' '+a).indexOf(' '+mots[0])>=0?2:1}
+ function lister(){var t=norm(pq.value.trim());res=modules().map(function(m,i){return {m:m,s:score(m,t),i:i}}).filter(function(x){return x.s>0}).sort(function(x,y){return y.s-x.s||x.i-y.i}).map(function(x){return x.m});sel=Math.min(sel,Math.max(0,res.length-1));
   pl.innerHTML=res.length?res.map(function(m,i){return '<li><button data-o="'+e(m.o)+'" class="'+(i===sel?'on':'')+'">'+m.svg+e(m.nom)+'<small>'+e(m.g)+'</small></button></li>'}).join(''):'<p>Aucun module ne correspond.</p>'}
  function ouvrirPal(){pal.classList.add('on');pq.value='';sel=0;lister();setTimeout(function(){pq.focus()},20)}
  function fermerPal(){pal.classList.remove('on')}
@@ -2626,6 +2668,40 @@ document.addEventListener('keydown',function(ev){if(SELM&&ev.key==='Escape')selQ
    var a=an($(v[0]),[{transform:'translateY('+COV+'px)'},{transform:'translateY(-520px)'}],{duration:900,delay:v[1],easing:IO,fill:'forwards'});
    if(i===2)a.onfinish=function(){s.remove()}})}
  setTimeout(function(){if(!fait){fait=true;s.remove()}},9500+1200);
+})();
+// ---------- S13 (2026-12-22) : rubriques repliables du menu ----------
+// Un clic (ou Entrée / Espace) sur le nom d'une rubrique la replie ou la rouvre. Choix gardé sur l'appareil (seiRubriques).
+// Tout est ouvert par défaut. La rubrique de l'onglet affiché se rouvre d'elle-même ; repliée, elle garde un point
+// « onglet courant » et la pastille « À valider ». Habillage seul : les boutons .tab restent les mêmes (dock, Ctrl K, gestes).
+(function(){
+ var nav=$('tabs');if(!nav)return;
+ var G=[].slice.call(nav.querySelectorAll('.grp[data-sec]'));
+ function sec(g){return g.getAttribute('data-sec')}
+ function items(s){return [].slice.call(nav.querySelectorAll('.tab[data-sec="'+s+'"]'))}
+ function fermees(){var v=memo('seiRubriques');return Array.isArray(v)?v:[]}
+ G.forEach(function(g){
+  var s=sec(g),nom=g.textContent.trim(),id='rub-'+s;
+  g.setAttribute('role','button');g.setAttribute('tabindex','0');g.setAttribute('aria-controls',id);
+  g.innerHTML='<span class="rub-n">'+e(nom)+'</span><i class="rub-pt" aria-hidden="true"></i><b class="rub-nb" hidden></b><svg class="rub-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>';
+  items(s).forEach(function(b,i){if(!b.id)b.id=id+(i?'-'+i:'')});
+  g.setAttribute('aria-controls',items(s).map(function(b){return b.id}).join(' '));
+  g.addEventListener('click',function(){basculer(s)});
+  g.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();basculer(s)}})});
+ function appliquer(){var F=fermees(),o=document.body.getAttribute('data-ong')||'accueil',cur=nav.querySelector('.tab[data-tab="'+o+'"]'),cs=cur&&cur.getAttribute('data-sec');
+  G.forEach(function(g){var s=sec(g),f=F.indexOf(s)>=0;
+   g.classList.toggle('replie',f);g.setAttribute('aria-expanded',f?'false':'true');g.classList.toggle('courant',s===cs);
+   items(s).forEach(function(b){b.classList.toggle('replie',f)});
+   // pastille « À valider » remontée sur la rubrique repliée
+   var nb=g.querySelector('.rub-nb'),p=f?items(s).map(function(b){return b.querySelector('.pastille')}).filter(function(x){return x&&!x.hidden&&x.textContent})[0]:null;
+   nb.hidden=!p;nb.textContent=p?p.textContent:''})}
+ function basculer(s){var F=fermees(),i=F.indexOf(s);if(i>=0)F.splice(i,1);else F.push(s);memo('seiRubriques',F);appliquer()}
+ // l'onglet affiché est dans une rubrique repliée (dock, Ctrl K, lien) : on la rouvre
+ function suivre(){var o=document.body.getAttribute('data-ong'),b=o&&nav.querySelector('.tab[data-tab="'+o+'"]'),s=b&&b.getAttribute('data-sec'),F=fermees();
+  if(s&&F.indexOf(s)>=0){F.splice(F.indexOf(s),1);memo('seiRubriques',F)}appliquer()}
+ if(window.MutationObserver){new MutationObserver(suivre).observe(document.body,{attributes:true,attributeFilter:['data-ong']});
+  var nv=$('nbval');if(nv)new MutationObserver(appliquer).observe(nv,{childList:true,attributes:true,characterData:true,subtree:true})}
+ window.seiRubriques={basculer:basculer,appliquer:appliquer};
+ suivre();
 })();
 </script>
 </body></html>
