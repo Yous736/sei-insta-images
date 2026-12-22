@@ -850,6 +850,7 @@ header h1::after{content:none!important}
   border:1px solid rgba(255,255,255,.2)!important;border-radius:30px!important;padding:6px!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),0 10px 34px rgba(4,12,14,.42)!important;
   touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow:visible}
+ .v-dock button{touch-action:none}.v-dock .v-ind,.v-dock .v-ind *{pointer-events:none}
  .v-dock button{z-index:1;background:none!important;border-radius:24px!important;color:#e9f1ec;transition:color .2s ease!important}
  .v-dock button.on{background:none!important;color:#f7fbef!important}
  .v-ind{position:absolute;left:0;top:0;z-index:2;overflow:hidden;isolation:isolate;pointer-events:none;opacity:0;border-radius:999px;--p:0;
@@ -924,6 +925,138 @@ body.mode-sel .post .sel{display:none}
 .tabs .grp .rub-nb{background:var(--c-urgent);color:#2a0d06;font-size:10.5px;font-weight:700;border-radius:999px;min-width:20px;padding:1px 6px;text-align:center;letter-spacing:0;flex:none}
 .tabs .tab.replie{display:none!important}
 @media(prefers-reduced-motion:reduce){.tabs .grp .rub-ch{transition:none}}
+/* ---------- Ventes et mandats, recherche acquéreurs (S14, 2026-12-22) ---------- */
+.ve-vue{display:inline-flex;padding:3px;border-radius:12px;background:var(--v-chip);border:1px solid var(--v-line);gap:2px}
+.ve-vue button{font:inherit;font-size:13px;font-weight:600;color:var(--v-muted);background:none;border:0;border-radius:9px;padding:6px 12px;cursor:pointer;transition:background var(--v-ease),color var(--v-ease)}
+.ve-vue button.on{background:var(--v-raised);color:var(--v-ink);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.ve-ind{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ve-pipe{display:grid;grid-template-columns:repeat(5,minmax(168px,1fr));gap:10px;overflow-x:auto;padding:2px 2px 14px;margin:0 0 6px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.ve-col{min-width:0;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:18px;background:var(--v-glass);border:1px solid var(--v-line);-webkit-backdrop-filter:var(--v-blur);backdrop-filter:var(--v-blur);scroll-snap-align:start}
+.ve-col header{display:flex;align-items:baseline;gap:7px;padding:2px 4px 4px;flex-wrap:wrap}
+.ve-col header b{font-size:13px;letter-spacing:.01em}
+.ve-col header i{font-style:normal;font-size:11.5px;font-weight:700;color:var(--v-muted);background:var(--v-chip);border-radius:99px;padding:1px 7px}
+.ve-col header small{margin-left:auto;font-size:11.5px;color:var(--v-subtle);font-variant-numeric:tabular-nums}
+.ve-col[data-et="acte"] header b{color:var(--c-ok)}.ve-col[data-et="offre"] header b,.ve-col[data-et="compromis"] header b{color:var(--c-fort)}
+.ve-vide{margin:4px;color:var(--v-subtle);font-size:13px}
+.ve-carte{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;
+ padding:10px 11px;border-radius:14px;background:var(--v-surface);border:1px solid var(--v-line);transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color var(--v-ease),background var(--v-ease)}
+.ve-carte:hover{border-color:var(--v-border);transform:translateY(-1px)}
+.ve-carte:active{transform:scale(.985)}
+.ve-carte.on{border-color:var(--v-accent);box-shadow:0 0 0 1px var(--v-accent)}
+.ve-carte b{font-size:13.5px;line-height:1.3;padding-right:24px}
+.ve-l{font-size:12.5px;color:var(--v-muted);font-variant-numeric:tabular-nums}
+.ve-ech{font-size:11.5px;color:var(--v-subtle);line-height:1.3}
+.ve-carte.due .ve-ech{color:var(--c-fort)}.ve-carte.retard .ve-ech{color:var(--c-urgent);font-weight:600}
+.ve-carte.retard::before,.ve-carte.due::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--c-fort)}
+.ve-carte.retard::before{background:var(--c-urgent)}
+.ve-qui{position:absolute;top:9px;right:9px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:700;background:var(--v-chip-h);color:var(--v-ink)}
+.ve-ph{display:block;width:100%;aspect-ratio:16/9;border-radius:9px;overflow:hidden;margin:0 0 4px;background:var(--v-chip)}
+.ve-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ve-fiche{border-color:var(--v-border)}
+.ve-etapes{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0 14px;padding:4px;border-radius:14px;background:var(--v-chip);border:1px solid var(--v-line)}
+.ve-etapes button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;font:inherit;font-size:12.5px;font-weight:600;color:var(--v-muted);background:none;border:0;border-radius:10px;padding:8px 6px;cursor:pointer;transition:background var(--v-ease),color var(--v-ease)}
+.ve-etapes button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ve-etapes button i{flex:none;font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:var(--v-chip-h)}
+.ve-etapes button:hover:not(:disabled){background:var(--v-chip-h);color:var(--v-ink)}
+.ve-etapes button.fait{color:var(--v-ink)}.ve-etapes button.fait i{background:var(--v-accent);color:var(--v-accent-ink)}
+.ve-etapes button.on{background:var(--v-accent);color:var(--v-accent-ink)}.ve-etapes button.on i{background:rgba(34,48,30,.14)}
+.ve-etapes.ab{opacity:.55}.ve-etapes button:disabled{cursor:not-allowed}
+.ve-aide{display:block;margin-top:5px;font-size:12px;font-weight:400;color:var(--v-subtle)}
+.ve-aide .lien{font-size:12px;padding:0}
+.ve-liens{display:grid;grid-template-columns:1.2fr 1.2fr 1fr;gap:18px;margin-top:6px;border-top:1px solid var(--v-line);padding-top:4px}
+.ve-liens>div{min-width:0}
+.ve-hist{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--v-line)}
+.ve-hist li{position:relative;padding:4px 0 8px}
+.ve-hist li::before{content:"";position:absolute;left:-19px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--v-subtle)}
+.ve-hist li:first-child::before{background:var(--v-accent);box-shadow:0 0 0 3px rgba(220,233,184,.18)}
+.ve-hist b{display:block;font-size:13px}.ve-hist small{font-size:12px;color:var(--v-subtle)}
+.ve-nb{flex:none;min-width:24px;height:24px;padding:0 7px;border-radius:99px;display:grid;place-items:center;font-size:12px;font-weight:700;background:rgba(220,233,184,.16);color:var(--v-accent)}
+.aq-biens{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:4px 0 10px}
+.aq-bien{display:flex;flex-direction:column;border-radius:14px;background:var(--v-surface);border:1px solid var(--v-line);overflow:hidden}
+.aq-bien.vu{border-color:rgba(220,233,184,.45)}
+.aq-b-ouv{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font:inherit;color:inherit;text-align:left;background:none;border:0;padding:10px 11px 8px;cursor:pointer}
+.aq-b-ouv b{font-size:13.5px}.aq-b-ouv small{font-size:12px;color:var(--v-muted)}.aq-b-ouv small.aq-crit{color:var(--v-subtle)}
+.aq-vu{font:inherit;font-size:12.5px;font-weight:600;color:var(--v-muted);background:var(--v-chip);border:0;border-top:1px solid var(--v-line);padding:8px;cursor:pointer;transition:background var(--v-ease),color var(--v-ease)}
+.aq-vu:hover{background:var(--v-chip-h);color:var(--v-ink)}.aq-vu[aria-pressed="true"]{color:var(--v-accent)}
+@media(max-width:1100px){.ve-ind{grid-template-columns:repeat(3,minmax(0,1fr))}.ve-liens{grid-template-columns:1fr 1fr}.ve-liens>div:last-child{grid-column:1/-1}}
+@media(max-width:899px){
+ .ve-pipe{grid-template-columns:repeat(5,82%);gap:10px;margin:0 -14px 6px;padding:2px 14px 14px;scroll-snap-type:x mandatory;scroll-padding:0 14px}
+ .ve-ind{grid-template-columns:repeat(2,minmax(0,1fr))}.ve-ind>:last-child{grid-column:1/-1}
+ .ve-etapes{grid-template-columns:repeat(3,1fr)}
+ .ve-liens{grid-template-columns:1fr}
+ .ve-vue button{padding:6px 10px}
+}
+@media(prefers-reduced-motion:reduce){.ve-carte,.ve-etapes button,.ve-vue button{transition:none}}
+.ve-aide .lien{display:inline;padding:0;margin:0;min-height:0;background:none;border:0;font:inherit;font-weight:600;color:var(--v-accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.ve-etapes{display:flex}.ve-etapes button{flex:1 1 auto}
+/* ---------- recherche universelle (S15) ---------- */
+.v-pal li.pal-g{padding:10px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--v-subtle)}
+.v-pal li.pal-g:first-child{padding-top:4px}
+.v-pal li button .pal-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-pal li button small{flex:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+/* ---------- Finitions visuelles (S16, 2026-12-22, nuit) ----------
+   Une seule couche, chargée en dernier : on calme les couleurs, on règle la typo et les états, sans toucher à la structure.
+   Principes : une seule couleur d'accent (tilleul #DCE9B8) ; l'ambre seulement pour « à faire » ; le rouge seulement pour « en retard » ;
+   chiffres en couleur du texte (plus d'arc-en-ciel) ; verre discret (liseré de lumière en haut, pas de flou en plus) ; animations courtes et coupées si l'appareil le demande. */
+
+/* typo : chiffres alignés, a et l lisibles (Inter), titres serrés comme sur iOS */
+body{font-feature-settings:"cv11","ss03";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.indic b,.ve-l,.ve-col header small,.l-date b,.prix,.fb-p{font-variant-numeric:tabular-nums}
+.bloc .bloc-t h3{letter-spacing:-.35px!important}
+
+/* indicateurs : le chiffre parle, la couleur ne sert qu'à signaler */
+.indic b,.indic:nth-child(n) b{color:var(--v-ink)!important;font-weight:650;letter-spacing:-.8px}
+.indic small{color:var(--v-muted)!important;font-weight:500;letter-spacing:.01em}
+.indic em{color:var(--v-subtle)!important;font-weight:500!important;font-style:normal}
+.indic.att{background:linear-gradient(180deg,rgba(255,200,87,.10),rgba(255,200,87,.04))!important;border-color:rgba(255,200,87,.38)!important}
+.indic.att b{color:var(--c-fort)!important}
+.indic.att em{color:#f3d9a0!important}
+button.indic{transition:background var(--v-ease),border-color var(--v-ease),transform .18s cubic-bezier(.2,.8,.2,1)}
+button.indic:hover{border-color:var(--v-border)}
+button.indic:active{transform:scale(.985)}
+
+/* pastilles : « à faire » et « en retard » restent lisibles sans crier */
+.statut.s-att{background:rgba(255,200,87,.16)!important;color:#ffd98a!important}
+.statut.s-bad{background:rgba(255,138,112,.17)!important;color:#ffb3a1!important}
+
+/* verre : liseré de lumière en haut des panneaux, ombre plus douce */
+.bloc,.ve-col,.v-pal{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 30px rgba(6,14,15,.16)}
+.bloc{border:1px solid var(--v-line)}
+
+/* listes : survol doux, coins arrondis, sans décalage du texte */
+button.item{border-radius:12px;transition:background var(--v-ease)}
+button.item:hover{background:rgba(236,245,239,.045)}
+button.item:hover .l-txt b{color:var(--v-ink)!important}
+button.item:hover .l-fl{transform:translateX(2px);color:var(--v-accent)}
+.l-fl{transition:transform .18s ease,color var(--v-ease)}
+
+/* champs : même hauteur partout, anneau tilleul au focus */
+.ta-l input,.ta-l select,.ta-l textarea,.rech{transition:border-color var(--v-ease),box-shadow var(--v-ease),background var(--v-ease)}
+.ta-l input:focus,.ta-l select:focus,.ta-l textarea:focus,.rech:focus{outline:none!important;border-color:rgba(220,233,184,.6)!important;box-shadow:0 0 0 3px rgba(220,233,184,.16)!important}
+.ta-l{font-weight:600;font-size:12.5px;color:var(--v-muted)}
+.ta-err:empty{display:none}
+
+/* filtres : pastille active plus nette, compteur discret */
+.filtre i{font-style:normal;opacity:.62;font-variant-numeric:tabular-nums}
+.filtre{transition:background var(--v-ease),color var(--v-ease),border-color var(--v-ease)}
+
+/* boutons : retour au toucher immédiat */
+.btn{transition:background var(--v-ease),border-color var(--v-ease),transform .12s ease}
+.btn:disabled{opacity:.55;cursor:progress}
+
+/* entrée d'un onglet : fondu court (une fois par changement d'onglet, pas à chaque frappe) */
+@keyframes sei-entree{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#main.entre{animation:sei-entree .26s cubic-bezier(.2,.8,.2,1) both}
+
+/* téléphone : cibles tactiles d'au moins 44 px, barres d'outils qui respirent */
+@media(max-width:899px){
+ .btn.petit{min-height:44px}
+ .filtre{min-height:38px}
+ .ta-haut{gap:10px}
+ .rech{min-height:44px;font-size:16px} /* 16 px : iOS ne zoome pas sur le champ */
+ .ta-l input,.ta-l select,.ta-l textarea{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){#main.entre{animation:none}button.indic,.btn,button.item,.l-fl{transition:none}}
 /* Animation d'ouverture (2026-12-21) : loader, logo, vagues qui recouvrent puis se retirent. */
 #sp{position:fixed;inset:0;z-index:1000;background:#F5F5F7;overflow:hidden}
 #sp>*{position:absolute}
@@ -1159,6 +1292,9 @@ window.seiPhotos={init:function(cle,api){CLE=cle||"";API=api||"";if(!CLE||!API)m
  <div class="grp" data-sec="immo">Activité immobilière</div>
  <button data-sec="immo" class="tab" data-tab="location"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.2"/><path d="M11 12l8.5-8.5M16 7l2.8 2.8"/></svg><span class="lc">Demandes de location</span><span class="lp">Location</span></button>
  <button data-sec="immo" class="tab" data-tab="biens"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-6h5v6"/></svg>Fiches des biens</button>
+ <button data-sec="immo" class="tab" data-tab="ventes"><svg viewBox="0 0 24 24"><path d="M4 19.5h16"/><path d="M6.5 16V11M11 16V7.5M15.5 16v-6M20 16V4.5"/></svg><span class="lc">Ventes et mandats</span><span class="lp">Ventes</span></button>
+ <button data-sec="immo" class="tab" data-tab="acquereurs"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l5 5"/><path d="M8 11l2-2 2 2v2.2H8z"/></svg><span class="lc">Recherche acquéreurs</span><span class="lp">Acquéreurs</span></button>
+ <button data-sec="immo" class="tab" data-tab="gestion"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8.5H4z"/><path d="M14.5 14.5l2.5 2.5M9 15.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0z"/></svg><span class="lc">Gestion locative</span><span class="lp">Gestion</span></button>
  <div class="grp" data-sec="com">Communication · Instagram</div>
  <button data-sec="com" class="tab" data-tab="planning"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Planning</button>
  <button data-sec="com" class="tab" data-tab="valider"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.6 2.6 4.9-5.4"/></svg><span class="lc">À valider</span><span class="lp">À valider</span><span class="pastille" id="nbval" hidden></span></button>
@@ -1177,7 +1313,7 @@ window.seiPhotos={init:function(cle,api){CLE=cle||"";API=api||"";if(!CLE||!API)m
  <button data-sec="adm" class="tab" data-tab="mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1.1.9-1.1 1.7M12 16.8v.1"/></svg><span class="lc">Mode d’emploi</span><span class="lp">Aide</span></button>
 <div class="v-sys" id="v-sys" hidden><i></i><div><b></b><small></small></div></div><div class="profil"><span class="av">SEI</span><div><b>Sud Est Immobilier</b><small>Villiers-sur-Marne</small></div></div></nav>
 <nav class="v-dock" id="v-dock" aria-label="Navigation principale"></nav>
-<div class="v-pal-fond" id="v-pal"><div class="v-pal" role="dialog" aria-modal="true" aria-label="Rechercher un module"><input id="v-pal-q" type="search" placeholder="Rechercher un module : planning, CRM, candidats, rdv…" autocomplete="off"><ul id="v-pal-l"></ul></div></div>
+<div class="v-pal-fond" id="v-pal"><div class="v-pal" role="dialog" aria-modal="true" aria-label="Rechercher un module"><input id="v-pal-q" type="search" placeholder="Rechercher un module, un bien, un contact, un dossier…" autocomplete="off"><ul id="v-pal-l"></ul></div></div>
 <div class="fiche" id="fiche"><div class="panneau" id="panneau"></div></div>
 <div class="conf" id="conf"><div><p></p><div class="actions"><button class="btn" id="oui">Oui, valider</button><button class="btn gris" id="non">Annuler</button></div></div></div>
 <script>
@@ -1288,8 +1424,8 @@ function carte(p,prochain){
 // trou dans le planning : 4 jours ou plus sans post entre deux posts prévus
 function trous(av){var h=[],avant=D.aujourdhui;av.forEach(function(p,i){var ec=Math.round((Date.parse(p.date)-Date.parse(avant))/864e5);
   if(ec>=4){var a=jd(plus(avant,1)),b=jd(plus(p.date,-1));h.push({i:i,t:(a.m===b.m?a.n:a.n+' '+a.m)+' au '+b.n+' '+b.m,n:ec-1})}avant=p.date});return h}
-var ONG='accueil';try{ONG=(location.hash||'').slice(1)||'accueil'}catch(x){}if(['accueil','planning','valider','inspis','photos','historique','banque','stats','etat','mode','dossiers','taches','activite','biens','agenda','location','clients'].indexOf(ONG)<0)ONG='accueil';
-var TITRES={accueil:'Accueil',taches:'Tâches',activite:'Activité',biens:'Fiches des biens',agenda:'Agenda',location:'Demandes de location',clients:'Relation clients',etat:'Centre des automatisations',dossiers:'Visuels des biens',mode:'Mode d’emploi',planning:'Planning',valider:'À valider',inspis:'Inspis',photos:'Photos',historique:'Historique',banque:'Banque de posts',stats:'Statistiques'};
+var ONG='accueil';try{ONG=(location.hash||'').slice(1)||'accueil'}catch(x){}if(['accueil','planning','valider','inspis','photos','historique','banque','stats','etat','mode','dossiers','taches','activite','biens','agenda','location','clients','ventes','acquereurs','gestion'].indexOf(ONG)<0)ONG='accueil';
+var TITRES={accueil:'Accueil',taches:'Tâches',activite:'Activité',biens:'Fiches des biens',agenda:'Agenda',location:'Demandes de location',clients:'Relation clients',ventes:'Ventes et mandats',acquereurs:'Recherche acquéreurs',gestion:'Gestion locative',etat:'Centre des automatisations',dossiers:'Visuels des biens',mode:'Mode d’emploi',planning:'Planning',valider:'À valider',inspis:'Inspis',photos:'Photos',historique:'Historique',banque:'Banque de posts',stats:'Statistiques'};
 var VUE=memo('seiVue2')||'cal',MOIS=null;
 function onglets(){var tb=document.querySelector('.tab[data-tab="stats"]');if(tb)tb.style.display=(D.stats&&D.stats.actif)||ONG==='stats'?'':'none';[].forEach.call(document.querySelectorAll('.tab'),function(b){b.classList.toggle('on',b.getAttribute('data-tab')===ONG)});document.querySelector('header h1').textContent=TITRES[ONG];
  if(ONG==='banque')$('n').innerHTML='<b>'+banqueVis().length+'</b> posts';else if(ONG==='stats')$('n').innerHTML=D.stats&&D.stats.abonnes!=null?'<b>'+e(D.stats.abonnes)+'</b> abonnés':'Stats';
@@ -1306,7 +1442,7 @@ function rendre(){
  var ph=$('photos-vue');if(ph){ph.hidden=ONG!=='photos';$('main').style.display=ONG==='photos'?'none':'';document.body.classList.toggle('sur-photos',ONG==='photos')}
  var nv=aVenir().filter(aValiderP).length,bg=$('nbval');if(bg){bg.textContent=nv;bg.hidden=!nv}
  if(ONG==='photos'){$('n').textContent='Envoyer un bien';if(window.seiPhotos)window.seiPhotos.init(D.clePhotos,D.api);if(!$('envois-zone')){var z=document.createElement('div');z.id='envois-zone';$('photos-vue').appendChild(z)}majEnvois();return}
-if(ONG==='clients'){if(CL.c&&Date.now()-CL.le>10000)chargerClients(true);return rendreClients()}if(ONG==='agenda'){if(AG.e&&Date.now()-AG.le>10000)chargerAgenda(true);return rendreAgenda()}if(ONG==='biens')return rendreBiens();if(ONG==='location'){rendreLocation();if(LO.l&&Date.now()-LO.le>10000)loRafraichir();return}if(ONG==='taches'){if(TA.t&&Date.now()-TA.le>10000)chargerTaches(true);return rendreTaches()}if(ONG==='activite'){if(AC.l&&Date.now()-AC.le>10000)chargerActivite(true);return rendreActivite()}if(ONG==='dossiers')return rendreDossiers();if(ONG==='mode')return rendreMode();if(ONG==='inspis')return rendreInspis();if(ONG==='accueil')return rendreAccueil();if(ONG==='etat')return rendreEtat();
+if(ONG==='gestion'){if(GE.l&&Date.now()-GE.le>10000)chargerGestion(true);return rendreGestion()}if(ONG==='ventes'||ONG==='acquereurs'){if(VE.v&&Date.now()-VE.le>10000)chargerVentes(true);return ONG==='ventes'?rendreVentes():rendreAcquereurs()}if(ONG==='clients'){if(CL.c&&Date.now()-CL.le>10000)chargerClients(true);return rendreClients()}if(ONG==='agenda'){if(AG.e&&Date.now()-AG.le>10000)chargerAgenda(true);return rendreAgenda()}if(ONG==='biens')return rendreBiens();if(ONG==='location'){rendreLocation();if(LO.l&&Date.now()-LO.le>10000)loRafraichir();return}if(ONG==='taches'){if(TA.t&&Date.now()-TA.le>10000)chargerTaches(true);return rendreTaches()}if(ONG==='activite'){if(AC.l&&Date.now()-AC.le>10000)chargerActivite(true);return rendreActivite()}if(ONG==='dossiers')return rendreDossiers();if(ONG==='mode')return rendreMode();if(ONG==='inspis')return rendreInspis();if(ONG==='accueil')return rendreAccueil();if(ONG==='etat')return rendreEtat();
  if(ONG==='valider')return rendreValider();if(ONG==='historique')return rendreHistorique();
  if(ONG==='banque')return rendreBanque();if(ONG==='stats')return rendreStats();
  var av=V.av,pa=V.pa,re=V.re;
@@ -1365,7 +1501,7 @@ function actionsAccueil(av,nv){var L=[],S=D.systeme||{},al=D.alertes||[],N={urge
  if(LO.l){var dt=LO.l.filter(loATraiter),ur=dt.filter(function(o){return o.statut==='a_rappeler'||loPassee(o)}).length;
   if(dt.length)L.push({niv:ur?'bad':'att',titre:dt.length+' demande'+(dt.length>1?'s':'')+' de location à traiter',sous:ur?ur+' à rappeler ou à conclure après la visite':'Dossiers, créneaux ou appels en attente',ongl:'location'})}
  if(CL.c){var cd=CL.c.filter(clDue);if(cd.length)L.push({niv:cd.some(function(o){return o.relanceLe<D.aujourdhui})?'att':'info',titre:cd.length+' relance'+(cd.length>1?'s':'')+' à faire (relation clients)',sous:'Contacts à rappeler aujourd’hui ou en retard',ongl:'clients'})}
- if(TA.t){var tr=TA.t.filter(enRetard);if(tr.length)L.push({niv:'att',titre:tr.length+' tâche'+(tr.length>1?'s':'')+' en retard',sous:tr[0].titre,ongl:'taches'})}
+ if(VE.v){var vd=VE.v.filter(veDue);if(vd.length)L.push({niv:vd.some(veRetard)?'att':'info',titre:vd.length+' échéance'+(vd.length>1?'s':'')+' de vente à traiter',sous:veNom(vd[0])+(vd[0].echeanceQuoi?' : '+vd[0].echeanceQuoi:''),ongl:'ventes'})}if(VE.a){var ad=VE.a.filter(aqDue);if(ad.length)L.push({niv:'info',titre:ad.length+' acquéreur'+(ad.length>1?'s':'')+' à relancer',sous:'Propose-leur les biens compatibles',ongl:'acquereurs'})}if(GE.i){var gu=GE.i.filter(function(o){return geOuverte(o)&&(o.priorite==='urgente'||geDue(o))});if(gu.length)L.push({niv:'bad',titre:gu.length+' intervention'+(gu.length>1?'s':'')+' urgente'+(gu.length>1?'s':'')+' ou en retard',sous:gu[0].titre+' · '+geNomLot(geLot(gu[0].lot)),ongl:'gestion'})}if(GE.l){var gb=GE.l.filter(geAlerteBail);if(gb.length)L.push({niv:'att',titre:gb.length+' bail'.replace('bail',gb.length>1?'baux':'bail')+' à surveiller',sous:geNomLot(gb[0])+' : '+geAlerteBail(gb[0]),ongl:'gestion'})}if(TA.t){var tr=TA.t.filter(enRetard);if(tr.length)L.push({niv:'att',titre:tr.length+' tâche'+(tr.length>1?'s':'')+' en retard',sous:tr[0].titre,ongl:'taches'})}
  if(AG.e){var hv=aujVisites().length;if(hv)L.push({niv:'info',titre:hv+' visite'+(hv>1?'s':'')+' ou rendez-vous aujourd’hui',sous:aujVisites()[0].titre,ongl:'agenda'})}
  var o={bad:0,att:1,info:2,ok:3};return L.sort(function(x,y){return o[x.niv]-o[y.niv]})}
 function stPost(p){var a=aValiderP(p),c=cur(p),s=p.statut;
@@ -1375,7 +1511,7 @@ function lignePost(p,ongl){var x=jd(p.date);return UI.ligne({date:{j:x.j,n:x.n},
 function evtsEntre(d1,d2){return (AG.e||[]).filter(function(o){var d=o.debut.slice(0,10);return d>=d1&&d<=d2&&o.statut!=='annule'}).sort(function(a,b){return a.debut<b.debut?-1:a.debut>b.debut?1:0})}
 function aujVisites(){return evtsEntre(D.aujourdhui,D.aujourdhui)}
 function mesTaches(){var m=TA.moi&&TA.moi.email;return (TA.t||[]).filter(function(t){return t.statut!=='terminee'&&(!m||t.responsable===m||enRetard(t))}).sort(triTaches)}
-function accChargerTout(){if(!CL.c&&!CL.err)chargerClients(true);if(!LO.l&&!LO.err)chargerLocation(true);if(!TA.t&&!TA.err)chargerTaches(true);if(!AG.e&&!AG.err)chargerAgenda(true)}
+function accChargerTout(){if(!GE.l&&!GE.err)chargerGestion(true);if(!VE.v&&!VE.err)chargerVentes(true);if(!CL.c&&!CL.err)chargerClients(true);if(!LO.l&&!LO.err)chargerLocation(true);if(!TA.t&&!TA.err)chargerTaches(true);if(!AG.e&&!AG.err)chargerAgenda(true)}
 function blocDemandesAcc(){
  if(!LO.l)return UI.bloc('Demandes de location',LO.err?'<p class="l-vide">Module pas encore disponible.</p>':'<p class="l-vide">Chargement…</p>');
  var T=LO.l.filter(function(o){return !loClose(o)}),dt=T.filter(loATraiter).sort(function(a,b){function r(o){return o.statut==='a_rappeler'||loPassee(o)?0:1}return r(a)-r(b)||(a.recuLe<b.recuLe?1:-1)}),
@@ -1411,8 +1547,8 @@ function blocPilotageAcc(){
  else T.push(UI.indic('Visites (7 jours)',attente(0,AG.err),{ongl:'agenda'}));
  if(TA.t){var to=TA.t.filter(function(t){return t.statut!=='terminee'}),tr=to.filter(enRetard).length;T.push(UI.indic('Tâches ouvertes',String(to.length),{ongl:'taches',att:tr>0,sous:tr?'dont '+tr+' en retard':''}))}
  else T.push(UI.indic('Tâches ouvertes',attente(0,TA.err),{ongl:'taches'}));
- T.push(UI.indic('Posts sortis (30 jours)',String(V.pa.filter(function(p){return p.date>=j30}).length),{ongl:'historique'}));
- var essai=(LO.l&&LO.fictif)||(CL.c&&CL.fictif)||(TA.t&&TA.fictif)||(AG.e&&AG.fictif);
+ if(VE.v){var vc=VE.v.filter(veCours),vh=vc.filter(function(o){return veRang(o.etape)>=1}).reduce(function(s,o){return s+(Number(o.honoraires)||0)},0);T.push(UI.indic('Ventes en cours',String(vc.length),{ongl:'ventes',att:vc.some(veRetard),sous:vh?veCourt(vh)+' d’honoraires prévus':''}))}else T.push(UI.indic('Ventes en cours',attente(0,VE.err),{ongl:'ventes'}));if(VE.a){var aa=VE.a.filter(function(o){return o.etat==='actif'}),ar=aa.filter(aqDue).length;T.push(UI.indic('Acquéreurs actifs',String(aa.length),{ongl:'acquereurs',att:ar>0,sous:ar?'dont '+ar+' à relancer':''}))}else T.push(UI.indic('Acquéreurs actifs',attente(0,VE.err),{ongl:'acquereurs'}));T.push(UI.indic('Posts sortis (30 jours)',String(V.pa.filter(function(p){return p.date>=j30}).length),{ongl:'historique'}));
+ var essai=(GE.l&&GE.fictif)||(VE.v&&VE.fictif)||(LO.l&&LO.fictif)||(CL.c&&CL.fictif)||(TA.t&&TA.fictif)||(AG.e&&AG.fictif);
  return UI.bloc('Pilotage de l’agence'+(essai?' (essai)':''),'<div class="indics pilotage">'+T.join('')+'</div>')}
 function rendreAccueil(){accChargerTout();var av=aVenir(),nv=av.filter(aValiderP).length,S=D.systeme||{};
  $('n').textContent='Tableau de bord';
@@ -1607,7 +1743,7 @@ function rendreBiens(){
  var s=$('bfq');if(s)s.oninput=function(){BF.q=this.value;var p=this.selectionStart;rendreBiens();var n=$('bfq');n.focus();n.setSelectionRange(p,p)}}
 
 function ficheBien(b){var i=b.i,id=b.id,lien=refLien(id,i),posts=postsDuBien(id),tl=(TA.t||[]).filter(function(t){return t.lien===lien});
- if(!TA.t&&!TA.err)chargerTaches(true);if(!AG.e&&!AG.err)chargerAgenda(true);if(!LO.l&&!LO.err)chargerLocation(true);if(!CL.c&&!CL.err)chargerClients(true);
+ if(!TA.t&&!TA.err)chargerTaches(true);if(!AG.e&&!AG.err)chargerAgenda(true);if(!LO.l&&!LO.err)chargerLocation(true);if(!CL.c&&!CL.err)chargerClients(true);if(!VE.v&&!VE.err)chargerVentes(true);if(!GE.l&&!GE.err)chargerGestion(true);
  $('n').textContent=(b.loc?'À louer':'À vendre')+(i.ref?' · réf. '+i.ref:'');
  var h='<button class="btn gris petit" data-bf="retour">‹ Tous les biens</button>'
   +'<section class="bloc fbien"><div class="fb-t"><div class="fb-ph">'+(i.photo?'<img src="'+e(i.photo)+'" alt="" onerror="this.remove()">':'')+'</div><div><h2>'+e(b.nom)+'</h2><p class="fb-p">'+e(prixBien(i))+'</p>'
@@ -1626,6 +1762,8 @@ function ficheBien(b){var i=b.i,id=b.id,lien=refLien(id,i),posts=postsDuBien(id)
  if(b.loc){var dl=(LO.l||[]).filter(function(o){return o.bien===lien}).sort(function(a,c){return (loClose(a)?1:0)-(loClose(c)?1:0)||(a.recuLe<c.recuLe?1:-1)}),nt=dl.filter(loATraiter).length;
   h+=UI.bloc('Demandes de location'+(LO.fictif?' (essai)':''),(LO.l?'<div class="indics i3">'+UI.indic('Demandes',String(dl.length),{ongl:'location'})+UI.indic('À traiter',String(nt),{ongl:'location',att:nt>0})+UI.indic('Visites prévues',String(dl.filter(function(o){return (o.statut==='visite'||o.statut==='confirmee')&&!loPassee(o)}).length),{ongl:'location'})+'</div>'
    +UI.liste(dl.slice(0,6).map(function(o){var s=loStatut(o);return UI.ligne({titre:loNom(o),sous:loSuite(o),droite:UI.statut(s[0],s[1]),ongl:'location'})}),'Aucune demande liée à ce bien.'):'<p class="l-vide">'+(LO.err?'Module pas encore disponible.':'Chargement…')+'</p>'),{lien:['Toutes','location']})}
+ if(!b.loc){var vd=(VE.v||[]).filter(function(o){return o.bien===lien}),ac=VE.a?aqPourBien(lien):[];h+=UI.bloc('Vente'+(VE.fictif?' (essai)':''),VE.v?UI.liste(vd.map(function(o){return '<button class="item" data-bf="vente" data-id="'+e(o.id)+'"><span class="l-txt"><b>'+e(veNom(o))+'</b><small>'+e([o.prix?veCourt(o.prix):'',veContact(o.contact),o.echeance&&veCours(o)?jourCourt(o.echeance)+(o.echeanceQuoi?' : '+o.echeanceQuoi:''):''].filter(Boolean).join(' · '))+'</small></span>'+UI.statut(o.issue==='conclue'?'Vendu':o.issue==='abandonnee'?'Abandonné':veLib(o.etape),o.issue==='conclue'?'ok':'info')+'<i class="l-fl">›</i></button>'}),'Aucun dossier vente pour ce bien.')+'<h4 class="fb-h">Acquéreurs compatibles ('+ac.length+')</h4>'+UI.liste(ac.slice(0,5).map(function(a){return '<button class="item" data-ongl="acquereurs" data-aq-ouvre="'+e(a.id)+'"><span class="l-txt"><b>'+e(aqNom(a))+'</b><small>'+e(aqResume(a))+'</small></span><i class="l-fl">›</i></button>'}),'Aucune recherche active ne correspond.')+(vd.length?'':'<p>'+UI.bouton('+ Ouvrir un dossier vente',{petit:1,attr:'data-bf="nvente" data-id="'+e(id)+'"'})+'</p>'):'<p class="l-vide">'+(VE.err?'Module pas encore disponible.':'Chargement…')+'</p>',{lien:['Ventes','ventes']})}
+ if(b.loc&&GE.l){var gl=GE.l.filter(function(o){return o.bien===lien});if(gl.length)h+=UI.bloc('Gestion locative'+(GE.fictif?' (essai)':''),UI.liste(gl.map(function(o){var s=GE_ST[o.statut]||[o.statut,'neutre'],ni=(GE.i||[]).filter(function(x){return x.lot===o.id&&geOuverte(x)}).length;return UI.ligne({titre:geNomLot(o),sous:[o.loyer?veCourt(Number(o.loyer)+(Number(o.charges)||0))+' / mois':'',geAlerteBail(o),ni?ni+' intervention'+(ni>1?'s':'')+' en cours':''].filter(Boolean).join(' · '),droite:UI.statut(s[0],s[1]),ongl:'gestion'})})),{lien:['Gestion','gestion']})}
  var cb=(CL.c||[]).filter(function(o){return o.bien===lien});
  h+=UI.bloc('Contacts liés'+(CL.fictif?' (essai)':''),(CL.c?UI.liste(cb.map(function(o){var s=CLS[o.statut]||[o.statut,'neutre'];return UI.ligne({titre:clNom(o),sous:[CLP[o.profil],o.relanceLe&&!clStop(o)?'Relance '+jourCourt(o.relanceLe):''].filter(Boolean).join(' · '),droite:UI.statut(s[0],s[1]),ongl:'clients'})}),'Aucun contact lié à ce bien.'):'<p class="l-vide">'+(CL.err?'Module pas encore disponible.':'Chargement…')+'</p>'),{lien:['Relation clients','clients']});
  h+=UI.bloc('Tâches liées',(TA.t?UI.liste(tl.map(function(t){return UI.ligne({titre:t.titre,sous:[nomMembre(t.responsable),t.echeance?jourCourt(t.echeance):''].filter(Boolean).join(' · '),droite:UI.statut(STAT[t.statut]||t.statut,t.statut==='terminee'?'ok':enRetard(t)?'bad':'neutre'),ongl:'taches'})}),'Aucune tâche pour ce bien.'):'<p class="l-vide">Chargement…</p>')
@@ -1637,6 +1775,8 @@ document.addEventListener('click',function(ev){if(ONG!=='biens')return;
  var a=ev.target.closest&&ev.target.closest('[data-bf]');if(!a)return;var k=a.getAttribute('data-bf'),id=a.getAttribute('data-id');
  if(k==='ouvrir'){BF.sel=id;rendreBiens();return}
  if(k==='retour'){BF.sel=null;rendreBiens();return}
+ if(k==='vente'){VE.ouv=id;VE.f='tous';ONG='ventes';rendre();return}
+ if(k==='nvente'){var bi=(D.biensInfo||{})[id]||{};VE.pre={etape:'mandat',responsable:VE.moi?VE.moi.email:'',mandat:'',titre:typeBien(bi)+(bi.ville?' '+bi.ville:''),bien:refLien(id,bi),contact:'',prix:bi.prix||'',honoraires:'',echeance:'',echeanceQuoi:'',mandatFin:'',acquereur:'',note:''};VE.ouv='nouveau';ONG='ventes';rendre();return}
  if(k==='rdv'){var j=(D.biensInfo||{})[id]||{};AG.pre={lien:refLien(id,j),titre:'Visite · '+typeBien(j)+(j.ville?' '+j.ville:'')};AG.ouv='nouveau';AG.info='';ONG='agenda';rendre();return}
  if(k==='tache'){var i=(D.biensInfo||{})[id]||{};TA.pre={lien:refLien(id,i)};TA.ouv='nouveau';TA.info='';ONG='taches';rendre()}});
 // « Visuels » d'une fiche : ouvre le dossier de ce bien
@@ -1839,9 +1979,11 @@ function rendreMode(){$('n').textContent='Comment ça marche';
   ['Si quelque chose bloque',ic('<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>'),'Centre des automatisations : alertes, accès qui expirent, annonces en pause (prix ou honoraires manquants). Les alertes partent aussi par mail.'],
   ['Demandes de location',ic('<path d="M4 11l8-6.5 8 6.5v8.5H4z"/><path d="M9.5 19.5v-5h5v5"/>'),'Chaque demande suit une chaîne : dossier, relance à 24 h, vérification, créneau, rappel la veille. L’Accueil montre celles qui attendent une action de ta part.'],
   ['Relation clients',ic('<circle cx="9" cy="8.5" r="3.3"/><path d="M3.5 19.5c.4-3.3 2.6-5.2 5.5-5.2s5.1 1.9 5.5 5.2"/>'),'Les personnes à garder en mémoire (propriétaires, anciens clients). L’Accueil montre les relances dues ; tu relances à la main, puis « J’ai relancé » calcule la suivante. « Stop » est définitif.'],
+  ['Ventes et acquéreurs',ic('<path d="M4 19.5h16"/><path d="M6.5 16V11M11 16V7.5M15.5 16v-6M20 16V4.5"/>'),'Un dossier par vente, de l’estimation à l’acte : touche l’étape pour avancer, l’historique est gardé. Recherche acquéreurs : ce que cherchent tes acheteurs ; les biens du site qui collent s’affichent tout seuls, et la fiche d’un bien montre ses acquéreurs compatibles.'],
+  ['Gestion locative',ic('<path d="M4 11l8-6.5 8 6.5v8.5H4z"/><path d="M14.5 14.5l2.5 2.5"/>'),'Les lots gérés (bailleur, locataire, loyer, bail) et leurs interventions : travaux, entretien, sinistres, du signalement à la fin. L’Accueil prévient pour les urgences et les baux qui arrivent à échéance (préavis, fin dans 90 jours).'],
   ['Tâches et agenda',ic('<rect x="4" y="4.5" width="16" height="16" rx="3"/><path d="M8 12.2l2.6 2.6L16 9.4"/>'),'Organisation : crée une tâche (même répétée) ou un rendez-vous. Tes tâches et les visites des 7 prochains jours sont sur l’Accueil. Depuis une fiche de bien, « + Tâche » ou « + Rendez-vous » les relie au bien.'],
   ['Retirer ou décaler',ic('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),'Ouvre le post depuis le Planning : « Retirer ce post », ou choisis un autre jour.']];
- var h='<p class="aide">Tout ce qu’il faut savoir en dix cartes, puis le rythme du mois.</p><div class="mode">'+C.map(function(c,i){return '<div class="mc"><span class="mi">'+c[1]+'</span><small>'+(i+1)+'</small><b>'+c[0]+'</b><p>'+c[2]+'</p></div>'}).join('')+'</div>';
+ var h='<p class="aide">Tout ce qu’il faut savoir en douze cartes, puis le rythme du mois.</p><div class="mode">'+C.map(function(c,i){return '<div class="mc"><span class="mi">'+c[1]+'</span><small>'+(i+1)+'</small><b>'+c[0]+'</b><p>'+c[2]+'</p></div>'}).join('')+'</div>';
  h+='<h3>Le rythme du mois</h3><div class="mode rythme">'
   +'<div class="mc bleu"><small>Chaque jour · 6 h</small><b>Biens</b><p>Nouvelles annonces : post créé et placé au planning, sans validation.</p></div>'
   +'<div class="mc bleu"><small>Le 1er du mois · 5 h</small><b>Posts génériques</b><p>Tous les posts du mois qui vient arrivent d’un coup : un jour sur deux, dont un reel sur deux. Ils attendent ta validation.</p></div>'
@@ -2221,6 +2363,386 @@ document.addEventListener('click',function(ev){
 });
 setInterval(function(){if(ONG==='clients'&&!CL.ouv&&!CL.occupe&&!document.hidden)chargerClients(true)},30000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&ONG==='clients'&&!CL.ouv)chargerClients(true)});
+// ---------- Ventes et mandats, recherche acquéreurs (Espace agence S14, 2026-12-22) : EN ESSAI, dossiers inventés, aucun envoi ----------
+// Un dossier vente = un bien + son propriétaire (contact S12), suivi d'étape en étape (historique gardé). Une recherche acquéreur = un contact + ses critères :
+// le rapprochement avec les biens à vendre du site se fait ici, à l'écran (rien d'automatique, rien d'envoyé). Serveur : ventesLire, venteEnregistrer, venteEtape,
+// venteEffacer, acquereurEnregistrer, acquereurAgir, acquereurEffacer, ventesEssai.
+var VE={v:null,a:null,eq:[],moi:null,fictif:true,err:'',info:'',occupe:false,le:0,vue:'etapes',f:'cours',q:'',ouv:null,af:'actifs',aq:'',aouv:null};
+var VE_ET=[['estimation','Estimation'],['mandat','Mandat'],['commercialisation','Commercialisation'],['offre','Offre'],['compromis','Compromis'],['acte','Acte signé']];
+var VE_MD={'':'Pas encore de mandat',simple:'Mandat simple',exclusif:'Mandat exclusif',semi_exclusif:'Mandat semi-exclusif'};
+var AQ_ET={actif:['Active','ok'],en_pause:['En pause','neutre'],trouve:['Bien trouvé','info'],abandonne:['Abandonnée','neutre']};
+var AQ_TY={'':'Tous types',appartement:'Appartement',maison:'Maison',terrain:'Terrain',local:'Local',parking:'Parking',immeuble:'Immeuble'};
+var VE_TAUX=0.05; // barème moyen de l'agence (~5 %, chiffre officiel de Cyril) : simple suggestion, jamais enregistrée sans clic
+function veLib(k){for(var i=0;i<VE_ET.length;i++)if(VE_ET[i][0]===k)return VE_ET[i][1];return k}
+function veRang(k){for(var i=0;i<VE_ET.length;i++)if(VE_ET[i][0]===k)return i;return 0}
+function veParId(id){return (VE.v||[]).filter(function(x){return x.id===id})[0]}
+function aqParId(id){return (VE.a||[]).filter(function(x){return x.id===id})[0]}
+function veMaj(L,o){var i=L.map(function(x){return x.id}).indexOf(o.id);if(i<0)L.push(o);else L[i]=o}
+function veCours(o){return !o.issue}
+function veRetard(o){return veCours(o)&&o.echeance&&o.echeance<D.aujourdhui}
+function veDue(o){return veCours(o)&&o.echeance&&o.echeance<=D.aujourdhui}
+function veNom(o){return o.titre||clNomBien(o.bien)||'Dossier sans nom'}
+function veContact(id){var c=id?clParId(id):null;return c?clNom(c):''}
+function veEtapes(o){try{var l=JSON.parse(o.etapes||'[]');return Array.isArray(l)?l:[]}catch(x){return []}}
+function veMontant(n){return n?eur(Number(n)):'—'}
+function veCourt(n){n=Number(n)||0;return n>=1e6?String(Math.round(n/1e5)/10).replace('.',',')+'\u00a0M€':n>=1e4?Math.round(n/1e3)+'\u00a0k€':eur(n)}
+function veBien(ref){var BI=D.biensInfo||{},k=Object.keys(BI).filter(function(id){return refLien(id,BI[id])===ref})[0];return k?{id:k,i:BI[k]}:null}
+function aqDue(o){return o.etat==='actif'&&o.relanceLe&&o.relanceLe<=D.aujourdhui}
+function aqNom(o){return veContact(o.contact)||'Acquéreur '+String(o.id).slice(0,4).toUpperCase()}
+function sansAcc(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+// rapprochement : un critère sans info côté bien n'exclut pas (« à vérifier »), un critère contraire exclut. Marge de négociation : +5 % sur le budget maximum.
+function aqCompat(a,i){if(!i||i.t==='location')return null;var ok=[],verif=[];
+ var V=String(a.villes||'').split(',').map(sansAcc).filter(Boolean);
+ if(V.length){var v=sansAcc(i.ville);if(!v)verif.push('ville');else if(V.some(function(x){return v===x||v.indexOf(x)===0||x.indexOf(v)===0}))ok.push('ville');else return null}
+ var p=Number(i.prix)||0;
+ if(a.budgetMax||a.budgetMin){if(!p)verif.push('prix');else{if(a.budgetMax&&p>Number(a.budgetMax)*1.05)return null;if(a.budgetMin&&p<Number(a.budgetMin)*0.85)return null;ok.push('budget')}}
+ if(a.type){var t=sansAcc(i.type);if(!t)verif.push('type');else if(t.indexOf(a.type)<0)return null;else ok.push('type')}
+ if(a.piecesMin){if(!i.pieces)verif.push('pièces');else if(Number(i.pieces)<Number(a.piecesMin))return null;else ok.push('pièces')}
+ if(a.surfaceMin){if(!i.surface)verif.push('surface');else if(Number(i.surface)<Number(a.surfaceMin))return null;else ok.push('surface')}
+ return {ok:ok,verif:verif,score:ok.length*2-verif.length}}
+function aqBiens(a){var BI=D.biensInfo||{};return Object.keys(BI).map(function(id){var c=aqCompat(a,BI[id]);return c?{id:id,i:BI[id],c:c,ref:refLien(id,BI[id])}:null}).filter(Boolean).sort(function(x,y){return y.c.score-x.c.score})}
+function aqPourBien(ref){var b=veBien(ref);if(!b)return [];return (VE.a||[]).filter(function(a){return a.etat==='actif'&&aqCompat(a,b.i)})}
+function chargerVentes(silencieux){
+ if(!CL.c&&!CL.err)chargerClients(true);
+ return api({action:'ventesLire'}).then(function(j){VE.v=j.ventes||[];VE.a=j.acquereurs||[];VE.eq=j.equipe||[];VE.moi=j.moi||null;VE.fictif=!!j.fictif;VE.err='';VE.le=Date.now()})
+  .catch(function(x){var m=erreurServeur(x);if(m==='secret incorrect'||/inconnue|action/.test(m||''))m='ce module n’est pas encore installé côté serveur (script Google à mettre à jour)';if(!silencieux||!VE.v)VE.err=m||'Chargement impossible'})
+  .then(function(){if(ONG==='ventes'&&(!VE.ouv||!silencieux))rendreVentes();else if(ONG==='acquereurs'&&(!VE.aouv||!silencieux))rendreAcquereurs();else if(ONG==='accueil')rendreAccueil();else if(ONG==='biens'&&BF.sel)rendreBiens()})}
+function veEnvoyer(corps,ok){if(VE.occupe)return Promise.resolve();VE.occupe=true;VE.err='';
+ return api(corps).then(function(j){VE.occupe=false;return ok(j)}).catch(function(x){VE.occupe=false;throw x})}
+function veAttente(rendu){if(!VE.v&&!VE.err){$('n').textContent='…';$('main').innerHTML='<p class="vide">Chargement des dossiers…</p>';chargerVentes();return true}
+ if(!VE.v){$('n').textContent='';$('main').innerHTML='<div class="alerte">Ventes indisponibles : '+e(VE.err)+'</div><p>'+UI.bouton('Réessayer',{id:'ve-retry'})+'</p>';$('ve-retry').onclick=function(){VE.err='';rendu()};return true}
+ return false}
+function veEntete(){var h=bandeauEssai(VE.fictif);if(VE.info)h+='<div class="alerte info">'+e(VE.info)+'</div>';if(VE.err)h+='<div class="alerte">'+e(VE.err)+'</div>';return h}
+function veSel(id,opts,val,x){return '<select id="'+id+'"'+(x||'')+'>'+opts.map(function(p){return '<option value="'+e(p[0])+'"'+(String(p[0])===String(val||'')?' selected':'')+'>'+e(p[1])+'</option>'}).join('')+'</select>'}
+function veChamp(id,t,val,o){o=o||{};return '<label class="ta-l">'+t+'<input id="'+id+'" type="'+(o.type||'text')+'"'+(o.max?' maxlength="'+o.max+'"':'')+(o.mode?' inputmode="'+o.mode+'"':'')+(o.ph?' placeholder="'+e(o.ph)+'"':'')+' value="'+e(val||'')+'">'+(o.aide?'<small class="ve-aide">'+o.aide+'</small>':'')+'</label>'}
+function veEquipe(v){var eq=VE.eq.slice();if(v&&eq.indexOf(v)<0)eq.push(v);return [['','Personne']].concat(eq.map(function(m){return [m,nomMembre(m)]}))}
+function veContacts(pref){var L=(CL.c||[]).filter(function(c){return !clStop(c)});L.sort(function(a,b){var pa=pref.indexOf(a.profil)<0?1:0,pb=pref.indexOf(b.profil)<0?1:0;return pa-pb||clNom(a).localeCompare(clNom(b))});
+ return L.map(function(c){return [c.id,clNom(c)+(CLP[c.profil]?' · '+CLP[c.profil]:'')]})}
+
+// ---------- écran Ventes et mandats ----------
+function rendreVentes(){
+ if(veAttente(rendreVentes))return;
+ var T=VE.v,cours=T.filter(veCours),conc=T.filter(function(o){return o.issue==='conclue'}),ab=T.filter(function(o){return o.issue==='abandonnee'}),q=sansAcc(VE.q);
+ var an=D.aujourdhui.slice(0,4),concAn=conc.filter(function(o){var l=veEtapes(o).filter(function(x){return x.e==='acte'}).pop();return (l?l.le:o.majLe||'').slice(0,4)===an});
+ var hon=cours.filter(function(o){return veRang(o.etape)>=1}).reduce(function(s,o){return s+(Number(o.honoraires)||0)},0),
+  offres=cours.filter(function(o){return o.etape==='offre'||o.etape==='compromis'}).length,estim=cours.filter(function(o){return o.etape==='estimation'}).length,dus=cours.filter(veDue).length;
+ var L={cours:cours,conclues:conc,abandon:ab,tous:T}[VE.f]||cours;
+ if(q)L=L.filter(function(o){return sansAcc(veNom(o)+' '+clNomBien(o.bien)+' '+veContact(o.contact)+' '+(o.echeanceQuoi||'')).indexOf(q)>=0});
+ $('n').innerHTML='<b>'+cours.length+'</b> en cours';
+ var h=veEntete();
+ h+='<p class="aide">Chaque vente, de l’estimation à l’acte : un dossier par bien, relié au propriétaire (Relation clients). Fais avancer l’étape d’un geste ; l’historique est gardé. Les honoraires prévus se calculent sur les dossiers sous mandat.</p>';
+ h+='<div class="indics ve-ind">'+UI.indic('Dossiers en cours',String(cours.length),{sous:estim?estim+' estimation'+(estim>1?'s':'')+' à transformer':'Aucune estimation en attente'})
+  +UI.indic('Honoraires prévus',hon?veCourt(hon):'0 €',{sous:'Dossiers sous mandat'})
+  +UI.indic('Offres et compromis',String(offres),{att:offres>0})
+  +UI.indic('Échéances dues',String(dus),{att:dus>0,sous:dus?'Aujourd’hui ou en retard':'Rien en retard'})
+  +UI.indic('Ventes '+an,String(concAn.length),{sous:concAn.length?veCourt(concAn.reduce(function(s,o){return s+(Number(o.honoraires)||0)},0))+' d’honoraires':''})+'</div>';
+ h+='<div class="ta-haut">'+UI.filtres([['cours','En cours',cours.length],['conclues','Conclues',conc.length],['abandon','Abandonnées',ab.length],['tous','Tous',T.length]],VE.f,'vef')
+  +'<div class="ve-vue" role="group" aria-label="Affichage">'+[['etapes','Étapes'],['liste','Liste']].map(function(x){return '<button class="'+(VE.vue===x[0]?'on':'')+'" data-vev="'+x[0]+'" aria-pressed="'+(VE.vue===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'
+  +'<input id="veq" class="rech" type="search" placeholder="Chercher (dossier, ville, vendeur…)" value="'+e(VE.q)+'"><span class="ta-act">'+UI.bouton('Actualiser',{petit:1,v:'gris',attr:'data-ve="maj"'})+' '+UI.bouton('+ Nouveau dossier',{petit:1,attr:'data-ve="nouveau"'})+'</span></div>';
+ if(VE.ouv)h+=ficheVente(VE.ouv==='nouveau'?null:veParId(VE.ouv));
+ if(VE.vue==='etapes'&&VE.f==='cours'&&(L.length||q))h+=pipelineVentes(L);
+ else h+=UI.liste(L.slice().sort(veTri).map(ligneVente),{cours:'Aucun dossier en cours. Crée le premier avec « + Nouveau dossier ».',conclues:'Aucune vente conclue pour l’instant.',abandon:'Aucun dossier abandonné.',tous:'Aucun dossier.'}[VE.f]);
+ if(VE.fictif&&VE.moi&&VE.moi.role==='admin')h+='<div class="lo-essai">'+(T.length||VE.a.length?UI.bouton('Vider les ventes d’essai',{petit:1,v:'gris',attr:'data-ve="vider"'}):UI.bouton('Charger les dossiers d’essai',{petit:1,v:'gris',attr:'data-ve="charger"'}))+'</div>';
+ $('main').innerHTML=h+maj();
+ var s=$('veq');if(s)s.oninput=function(){VE.q=this.value;var p=this.selectionStart;rendreVentes();var n=$('veq');n.focus();n.setSelectionRange(p,p)}}
+function veTri(a,b){return (veDue(a)?0:1)-(veDue(b)?0:1)||String(a.echeance||'9999').localeCompare(String(b.echeance||'9999'))||veRang(b.etape)-veRang(a.etape)}
+function ligneVente(o){var s=o.issue==='conclue'?['Vendu','ok']:o.issue==='abandonnee'?['Abandonné','neutre']:[veLib(o.etape),o.etape==='estimation'?'info':o.etape==='offre'||o.etape==='compromis'?'att':'neutre'];
+ var sous=[clNomBien(o.bien)&&o.titre?clNomBien(o.bien):'',o.prix?veCourt(o.prix):'',veContact(o.contact),o.echeance&&veCours(o)?(veRetard(o)?'En retard · ':'')+jourCourt(o.echeance)+(o.echeanceQuoi?' : '+o.echeanceQuoi:''):''];
+ return '<button class="item'+(veRetard(o)?' n-bad':veDue(o)?' n-att':'')+'" data-ve="ouvrir" data-id="'+e(o.id)+'"><span class="l-txt"><b>'+e(veNom(o))+'</b><small>'+e(sous.filter(Boolean).join(' · '))+'</small></span>'+UI.statut(s[0],s[1])+'<i class="l-fl">›</i></button>'}
+function pipelineVentes(L){
+ return '<div class="ve-pipe" role="list">'+VE_ET.slice(0,5).map(function(et){var C=L.filter(function(o){return o.etape===et[0]}).sort(veTri),tot=C.reduce(function(s,o){return s+(Number(o.prix)||0)},0);
+  return '<section class="ve-col" role="listitem" data-et="'+et[0]+'"><header><b>'+et[1]+'</b><i>'+C.length+'</i>'+(tot?'<small>'+veCourt(tot)+'</small>':'')+'</header>'
+   +(C.length?C.map(carteVente).join(''):'<p class="ve-vide">—</p>')+'</section>'}).join('')+'</div>'}
+function carteVente(o){var b=veBien(o.bien),ph=b&&b.i.photo?b.i.photo:'';
+ return '<button class="ve-carte'+(veRetard(o)?' retard':veDue(o)?' due':'')+(VE.ouv===o.id?' on':'')+'" data-ve="ouvrir" data-id="'+e(o.id)+'">'
+  +(ph?'<span class="ve-ph"><img src="'+e(ph)+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>':'')
+  +'<b>'+e(veNom(o))+'</b><span class="ve-l">'+e([o.prix?veCourt(o.prix):'',o.mandat==='exclusif'?'Exclusif':''].filter(Boolean).join(' · ')||'Prix à définir')+'</span>'
+  +(o.echeance?'<span class="ve-ech">'+(veRetard(o)?'En retard · ':'')+e(jourCourt(o.echeance))+(o.echeanceQuoi?' · '+e(o.echeanceQuoi):'')+'</span>':'')
+  +(o.responsable?'<span class="ve-qui" title="'+e(nomMembre(o.responsable))+'">'+e(nomMembre(o.responsable).charAt(0))+'</span>':'')+'</button>'}
+
+function ficheVente(o){
+ var n=!o,v=o||VE.pre||{etape:'estimation',responsable:VE.moi?VE.moi.email:'',mandat:'',titre:'',bien:'',contact:'',prix:'',honoraires:'',echeance:'',echeanceQuoi:'',mandatFin:'',acquereur:'',note:''};
+ var BI=D.biensInfo||{},biens=[['','Aucun bien (estimation, bien pas encore en ligne)']].concat(Object.keys(BI).filter(function(id){return BI[id].t!=='location'}).map(function(id){var i=BI[id];return [refLien(id,i),typeBien(i)+(i.ville?' · '+i.ville:'')+(i.prix?' · '+veCourt(i.prix):'')+(i.ref?' ('+i.ref+')':'')]}));
+ if(v.bien&&!biens.some(function(b){return b[0]===v.bien}))biens.push([v.bien,v.bien.replace('bien:','Réf. ')]);
+ var cts=[['','Choisir dans Relation clients…']].concat(veContacts(['proprietaire_vendeur','ancien_client']));if(v.contact&&!cts.some(function(c){return c[0]===v.contact}))cts.push([v.contact,veContact(v.contact)||'Contact retiré']);
+ var acqs=[['','Aucun']].concat((VE.a||[]).map(function(a){return [a.id,aqNom(a)]}));
+ var sugg=v.prix?Math.round(Number(v.prix)*VE_TAUX/100)*100:0;
+ var h='<section class="bloc ta-form ve-fiche"><div class="bloc-t"><h3>'+(n?'Nouveau dossier vente':e(veNom(v)))+'</h3>'+(n?'':UI.statut(v.issue==='conclue'?'Vendu':v.issue==='abandonnee'?'Abandonné':veLib(v.etape),v.issue==='conclue'?'ok':v.issue==='abandonnee'?'neutre':'info'))+'</div>';
+ if(!n){var r=veRang(v.etape),ab=v.issue==='abandonnee';
+  h+='<div class="ve-etapes'+(ab?' ab':'')+'" role="group" aria-label="Étape du dossier">'+VE_ET.map(function(et,i){return '<button class="'+(i<r?'fait':i===r?'on':'')+'" data-ve="etape" data-et="'+et[0]+'" data-id="'+e(v.id)+'"'+(ab?' disabled':'')+(i===r?' aria-current="step"':'')+'><i>'+(i<r?'✓':i+1)+'</i><span>'+et[1]+'</span></button>'}).join('')+'</div>';
+  if(ab)h+='<div class="alerte">Dossier abandonné : il ne compte plus dans les chiffres. « Reprendre » le remet à l’étape '+e(veLib(v.etape))+'.</div>'}
+ h+='<div class="ta-grille">'+veChamp('vf-titre','Nom du dossier',v.titre,{max:80,ph:'ex. Maison Bry, vendeur pressé'})
+  +'<label class="ta-l">Bien (site de l’agence)'+veSel('vf-bien',biens,v.bien)+'</label>'
+  +'<label class="ta-l">Propriétaire vendeur'+veSel('vf-contact',cts,v.contact)+'<small class="ve-aide">'+(CL.c?'Absent de la liste ? Crée-le d’abord dans <button type="button" class="lien" data-ongl="clients">Relation clients</button>.':'Chargement des contacts…')+'</small></label>'
+  +(n?'<label class="ta-l">Étape de départ'+veSel('vf-etape',VE_ET,v.etape)+'</label>':'')
+  +veChamp('vf-prix','Prix de vente (€)',v.prix,{mode:'numeric',max:12,ph:'ex. 300000'})
+  +veChamp('vf-hon','Honoraires prévus (€)',v.honoraires,{mode:'numeric',max:12,aide:sugg&&!v.honoraires?'Barème moyen ~5 % : '+e(eur(sugg))+' <button type="button" class="lien" data-ve="taux" data-val="'+sugg+'">Reprendre</button>':''})
+  +'<label class="ta-l">Mandat'+veSel('vf-mandat',Object.keys(VE_MD).map(function(k){return [k,VE_MD[k]]}),v.mandat)+'</label>'
+  +veChamp('vf-mfin','Fin du mandat',v.mandatFin,{type:'date'})
+  +'<label class="ta-l">Responsable'+veSel('vf-resp',veEquipe(v.responsable),v.responsable)+'</label>'
+  +veChamp('vf-ech','Prochaine échéance',v.echeance,{type:'date'})+veChamp('vf-echq','Pour quoi faire',v.echeanceQuoi,{max:80,ph:'ex. Rappeler le notaire'})
+  +'<label class="ta-l">Acquéreur retenu'+veSel('vf-acq',acqs,v.acquereur)+'</label></div>'
+  +'<label class="ta-l">Notes<textarea id="vf-note" maxlength="1000">'+e(v.note)+'</textarea></label>'
+  +'<p class="ta-err" id="vf-err"></p><div class="ta-bt">'+UI.bouton(n?'Créer le dossier':'Enregistrer',{id:'vf-ok',attr:'data-ve="enreg"'})+UI.bouton('Fermer',{v:'gris',attr:'data-ve="fermer"'})+'</div>';
+ if(!n){
+  h+='<div class="ta-bt cl-act">'+UI.bouton('Créer une tâche',{petit:1,v:'gris',attr:'data-ve="tache" data-id="'+e(v.id)+'"'})+UI.bouton('Créer un rendez-vous',{petit:1,v:'gris',attr:'data-ve="rdv" data-id="'+e(v.id)+'"'})
+   +(veBien(v.bien)?UI.bouton('Fiche du bien',{petit:1,v:'gris',attr:'data-ve="bien" data-id="'+e(v.id)+'"'}):'')
+   +(v.issue==='abandonnee'?UI.bouton('Reprendre le dossier',{petit:1,v:'gris',attr:'data-ve="reprendre" data-id="'+e(v.id)+'"'}):v.issue===''?UI.bouton('Abandonner',{petit:1,v:'gris',attr:'data-ve="abandon" data-id="'+e(v.id)+'"'}):'')
+   +((VE.moi&&(VE.moi.role==='admin'||VE.moi.email===v.creePar))?'<span class="ta-sp"></span>'+UI.bouton('Effacer',{petit:1,v:'rouge',attr:'data-ve="effacer" data-id="'+e(v.id)+'"'}):'')+'</div>';
+  var lien='vente:'+v.id,tl=(TA.t||[]).filter(function(t){return t.lien===lien}),ev=(AG.e||[]).filter(function(x){return x.lien===lien&&x.statut!=='annule'});
+  if(!TA.t&&!TA.err)chargerTaches(true);if(!AG.e&&!AG.err)chargerAgenda(true);
+  var cpt=v.bien?aqPourBien(v.bien):[];
+  h+='<div class="ve-liens">'
+   +'<div><h4 class="fb-h">Acquéreurs compatibles</h4>'+(veBien(v.bien)?UI.liste(cpt.slice(0,5).map(function(a){return '<button class="item" data-ongl="acquereurs" data-aq-ouvre="'+e(a.id)+'"><span class="l-txt"><b>'+e(aqNom(a))+'</b><small>'+e(aqResume(a))+'</small></span><i class="l-fl">›</i></button>'}),'Aucune recherche active ne correspond à ce bien.'):'<p class="l-vide">Choisis le bien pour voir les acquéreurs qui cherchent ce type de bien.</p>')+'</div>'
+   +'<div><h4 class="fb-h">Tâches et rendez-vous</h4>'+UI.liste(tl.map(function(t){return UI.ligne({titre:t.titre,sous:[nomMembre(t.responsable),t.echeance?jourCourt(t.echeance):''].filter(Boolean).join(' · '),droite:UI.statut(STAT[t.statut]||t.statut,t.statut==='terminee'?'ok':enRetard(t)?'bad':'neutre'),ongl:'taches'})})
+     .concat(ev.map(function(x){return UI.ligne({titre:x.titre,sous:jourCourt(x.debut.slice(0,10))+' · '+heureEvt(x),droite:UI.statut(TYP[x.type]||x.type,TYC[x.type]),ongl:'agenda'})})),'Aucune tâche ni rendez-vous pour ce dossier.')+'</div>'
+   +'<div><h4 class="fb-h">Historique</h4><ol class="ve-hist">'+veEtapes(v).slice().reverse().map(function(x){return '<li><b>'+e(x.e==='abandon'?'Abandonné':x.e==='reprise'?'Repris':veLib(x.e))+'</b><small>'+e(jourCourt(String(x.le).slice(0,10)))+' · '+e(nomMembre(x.par))+'</small></li>'}).join('')+'</ol>'
+   +'<p class="ta-meta">Créé par '+e(nomMembre(v.creePar))+' · modifié par '+e(nomMembre(v.majPar))+'</p></div></div>'}
+ return h+'</section>'}
+var VF_CH=[['titre','vf-titre'],['bien','vf-bien'],['contact','vf-contact'],['etape','vf-etape'],['prix','vf-prix'],['honoraires','vf-hon'],['mandat','vf-mandat'],['mandatFin','vf-mfin'],['responsable','vf-resp'],['echeance','vf-ech'],['echeanceQuoi','vf-echq'],['acquereur','vf-acq'],['note','vf-note']];
+function veLireForm(champs,cur){var q={};champs.forEach(function(c){var z=$(c[1]);if(!z||z.disabled)return;var val=z.value.trim();if(/prix|honoraires|budget|loyer|charges|devis/.test(c[0]))val=val.replace(/[\s\u00a0€.]/g,'');if(!cur||val!==(cur[c[0]]||''))q[c[0]]=val});return q}
+function veEnregistrer(){
+ var cur=VE.ouv==='nouveau'?null:veParId(VE.ouv),q=veLireForm(VF_CH,cur),err=$('vf-err');q.id=cur?cur.id:nouvelId();
+ if(!$('vf-titre').value.trim()&&!$('vf-bien').value){err.textContent='Donne un nom au dossier ou choisis le bien.';return}
+ var b=$('vf-ok');b.disabled=true;b.textContent='Enregistrement…';
+ veEnvoyer(cur?{action:'venteEnregistrer',vente:q,vu:cur.majLe}:{action:'venteEnregistrer',vente:q,nouveau:true},function(j){
+  veMaj(VE.v,j.vente);if(!cur){VE.f='cours';VE.q=''}VE.ouv=cur?j.vente.id:null;VE.pre=null;VE.info=j.conflit?nomMembre(j.conflit.par)+' avait modifié ce dossier entre-temps ; ta version a été enregistrée par-dessus.':cur?'Dossier enregistré.':'Dossier créé.';rendreVentes()})
+  .catch(function(x){b.disabled=false;b.textContent=cur?'Enregistrer':'Créer le dossier';err.textContent=erreurServeur(x)||''})}
+function veEtape(id,corps,msg){corps.action='venteEtape';corps.id=id;veEnvoyer(corps,function(j){veMaj(VE.v,j.vente);VE.info=msg(j.vente);rendreVentes()}).catch(function(x){VE.err=erreurServeur(x);rendreVentes()})}
+// le bien choisi pré-remplit le prix (s'il est vide) : rien n'est enregistré avant « Enregistrer »
+document.addEventListener('change',function(ev){if(ONG!=='ventes'||!ev.target||ev.target.id!=='vf-bien')return;var b=veBien(ev.target.value),p=$('vf-prix');if(b&&b.i.prix&&p&&!p.value)p.value=b.i.prix;var t=$('vf-titre');if(b&&t&&!t.value)t.value=typeBien(b.i)+(b.i.ville?' '+b.i.ville:'')});
+document.addEventListener('click',function(ev){
+ var f=ev.target.closest&&ev.target.closest('[data-vef]');if(f&&ONG==='ventes'){VE.f=f.getAttribute('data-vef');VE.info='';rendreVentes();return}
+ var w=ev.target.closest&&ev.target.closest('[data-vev]');if(w&&ONG==='ventes'){VE.vue=w.getAttribute('data-vev');try{localStorage.setItem('seiVueVentes',VE.vue)}catch(x){}rendreVentes();return}
+ var a=ev.target.closest&&ev.target.closest('[data-ve]');if(!a||ONG!=='ventes')return;
+ var k=a.getAttribute('data-ve'),id=a.getAttribute('data-id'),o=id?veParId(id):null;
+ if(k==='nouveau'){VE.ouv='nouveau';VE.info='';rendreVentes();var x=$('vf-titre');if(x){x.scrollIntoView({block:'center'});x.focus()}return}
+ if(k==='ouvrir'){VE.ouv=VE.ouv===id?null:id;VE.info='';rendreVentes();var z=document.querySelector('.ve-fiche');if(z&&VE.ouv)z.scrollIntoView({block:'start',behavior:'smooth'});return}
+ if(k==='fermer'){VE.ouv=null;VE.pre=null;rendreVentes();return}
+ if(k==='enreg')return veEnregistrer();
+ if(k==='taux'){var hz=$('vf-hon');if(hz)hz.value=a.getAttribute('data-val');return}
+ if(k==='maj'){VE.info='';chargerVentes().then(function(){if(VE.ouv)rendreVentes()});return}
+ if(k==='etape'){var et=a.getAttribute('data-et');if(o&&o.etape===et)return;return veEtape(id,{etape:et},function(v){return v.issue==='conclue'?'Acte signé : vente conclue, bravo.':'Étape : '+veLib(v.etape)+'.'})}
+ if(k==='abandon')return UI.confirmer('Abandonner « '+veNom(o)+' » ?',{oui:'Abandonner',detail:'Le dossier sort des chiffres mais reste consultable ; « Reprendre » le remet en cours.'}).then(function(ok){if(ok)veEtape(id,{issue:'abandonnee'},function(){return 'Dossier abandonné.'})});
+ if(k==='reprendre')return veEtape(id,{issue:''},function(v){return 'Dossier repris à l’étape '+veLib(v.etape)+'.'});
+ if(k==='effacer')return UI.confirmer('Effacer « '+veNom(o)+' » ?',{oui:'Effacer',danger:true,detail:'Le dossier et son historique disparaissent pour de bon. Pour le garder sans qu’il compte, utilise plutôt « Abandonner ».'}).then(function(ok){if(!ok)return;
+  veEnvoyer({action:'venteEffacer',id:id},function(){VE.v=VE.v.filter(function(x){return x.id!==id});VE.ouv=null;VE.info='Dossier effacé.';rendreVentes()}).catch(function(x){VE.err=erreurServeur(x);rendreVentes()})});
+ if(k==='tache'){TA.pre={lien:'vente:'+id,titre:(o.echeanceQuoi||'Suivi')+' · '+veNom(o)};TA.ouv='nouveau';TA.info='';ONG='taches';rendre();return}
+ if(k==='rdv'){AG.pre={lien:'vente:'+id,titre:(o.etape==='estimation'?'Estimation':'Rendez-vous')+' · '+veNom(o)};AG.ouv='nouveau';AG.info='';ONG='agenda';rendre();return}
+ if(k==='bien'){var b=veBien(o.bien);if(b){BF.sel=b.id;ONG='biens';rendre()}return}
+ if(k==='charger')return veEnvoyer({action:'ventesEssai',op:'charger'},function(j){VE.v=j.ventes;VE.a=j.acquereurs;VE.info=j.ventes.length+' dossiers inventés chargés'+(j.acquereurs.length?' et '+j.acquereurs.length+' recherche'+(j.acquereurs.length>1?'s':'')+' d’acquéreur':' (charge aussi les contacts d’essai pour avoir des acquéreurs)')+'.';rendreVentes()}).catch(function(x){VE.err=erreurServeur(x);rendreVentes()});
+ if(k==='vider')return UI.confirmer('Vider les ventes d’essai ?',{oui:'Tout vider',danger:true,detail:'Tous les dossiers et recherches inventés sont effacés.'}).then(function(ok){if(ok)veEnvoyer({action:'ventesEssai',op:'vider'},function(j){VE.v=j.ventes;VE.a=j.acquereurs;VE.ouv=null;VE.info='Essais vidés.';rendreVentes()}).catch(function(x){VE.err=erreurServeur(x);rendreVentes()})});
+});
+
+// ---------- écran Recherche acquéreurs ----------
+function aqResume(a){return [a.villes,a.type?AQ_TY[a.type]:'',a.piecesMin?a.piecesMin+' p. min':'',a.surfaceMin?a.surfaceMin+' m² min':'',a.budgetMax?(a.budgetMin?veCourt(a.budgetMin)+' à ':'jusqu’à ')+veCourt(a.budgetMax):a.budgetMin?'dès '+veCourt(a.budgetMin):''].filter(Boolean).join(' · ')}
+function rendreAcquereurs(){
+ if(veAttente(rendreAcquereurs))return;
+ var T=VE.a,act=T.filter(function(o){return o.etat==='actif'}),dus=act.filter(aqDue),q=sansAcc(VE.aq),nb=0;
+ act.forEach(function(o){nb+=aqBiens(o).length});
+ var L={actifs:act,relancer:dus,pause:T.filter(function(o){return o.etat==='en_pause'}),fini:T.filter(function(o){return o.etat==='trouve'||o.etat==='abandonne'}),tous:T}[VE.af]||act;
+ if(q)L=L.filter(function(o){return sansAcc(aqNom(o)+' '+aqResume(o)+' '+(o.criteres||'')).indexOf(q)>=0});
+ $('n').innerHTML='<b>'+act.length+'</b> recherche'+(act.length>1?'s':'')+' active'+(act.length>1?'s':'');
+ var h=veEntete();
+ h+='<p class="aide">Ce que cherchent tes acheteurs. Les biens à vendre du site qui collent (ville, budget avec 5 % de marge de négociation, type, pièces, surface) s’affichent tout seuls. Un critère que l’annonce ne précise pas est marqué « à vérifier ». Rien n’est envoyé d’ici.</p>';
+ h+='<div class="indics">'+UI.indic('Recherches actives',String(act.length))+UI.indic('À relancer',String(dus.length),{att:dus.length>0,sous:dus.length?'Aujourd’hui ou en retard':'Rien de dû'})
+  +UI.indic('Biens compatibles',String(nb),{sous:'Sur les biens à vendre du site'})+UI.indic('Biens trouvés',String(T.filter(function(o){return o.etat==='trouve'}).length))+'</div>';
+ h+='<div class="ta-haut">'+UI.filtres([['actifs','Actives',act.length],['relancer','À relancer',dus.length],['pause','En pause',T.filter(function(o){return o.etat==='en_pause'}).length],['fini','Terminées',T.filter(function(o){return o.etat==='trouve'||o.etat==='abandonne'}).length],['tous','Toutes',T.length]],VE.af,'aqf')
+  +'<input id="aqq" class="rech" type="search" placeholder="Chercher (nom, ville…)" value="'+e(VE.aq)+'"><span class="ta-act">'+UI.bouton('Actualiser',{petit:1,v:'gris',attr:'data-aq="maj"'})+' '+UI.bouton('+ Nouvelle recherche',{petit:1,attr:'data-aq="nouveau"'})+'</span></div>';
+ if(VE.aouv)h+=ficheAcq(VE.aouv==='nouveau'?null:aqParId(VE.aouv));
+ h+=UI.liste(L.slice().sort(function(a,b){return (aqDue(a)?0:1)-(aqDue(b)?0:1)||String(a.relanceLe||'9999').localeCompare(String(b.relanceLe||'9999'))}).map(ligneAcq),{actifs:'Aucune recherche active. Ajoute ce que cherche un acheteur avec « + Nouvelle recherche ».',relancer:'Aucune relance due.',pause:'Aucune recherche en pause.',fini:'Aucune recherche terminée.',tous:'Aucune recherche.'}[VE.af]);
+ $('main').innerHTML=h+maj();
+ var s=$('aqq');if(s)s.oninput=function(){VE.aq=this.value;var p=this.selectionStart;rendreAcquereurs();var n=$('aqq');n.focus();n.setSelectionRange(p,p)}}
+function ligneAcq(o){var s=AQ_ET[o.etat]||[o.etat,'neutre'],nb=o.etat==='actif'?aqBiens(o).length:0,due=aqDue(o);
+ var sous=[aqResume(o),o.etat==='actif'?nb+' bien'+(nb>1?'s':'')+' compatible'+(nb>1?'s':''):'',o.relanceLe&&o.etat==='actif'?(o.relanceLe<D.aujourdhui?'Relance en retard · ':'Relance ')+jourCourt(o.relanceLe):''];
+ return '<button class="item'+(due?(o.relanceLe<D.aujourdhui?' n-bad':' n-att'):'')+'" data-aq="ouvrir" data-id="'+e(o.id)+'"><span class="l-txt"><b>'+e(aqNom(o))+'</b><small>'+e(sous.filter(Boolean).join(' · '))+'</small></span>'+(nb?'<span class="ve-nb" title="Biens compatibles">'+nb+'</span>':'')+UI.statut(s[0],s[1])+'<i class="l-fl">›</i></button>'}
+function ficheAcq(o){
+ var n=!o,v=o||{etat:'actif',responsable:VE.moi?VE.moi.email:'',contact:'',villes:'',budgetMin:'',budgetMax:'',type:'',piecesMin:'',surfaceMin:'',criteres:'',relanceLe:'',note:''};
+ var cts=[['','Choisir dans Relation clients…']].concat(veContacts(['acheteur','ancien_client']));if(v.contact&&!cts.some(function(c){return c[0]===v.contact}))cts.push([v.contact,veContact(v.contact)||'Contact retiré']);
+ var h='<section class="bloc ta-form ve-fiche aq-fiche"><div class="bloc-t"><h3>'+(n?'Nouvelle recherche acquéreur':e(aqNom(v)))+'</h3>'+(n?'':UI.statut((AQ_ET[v.etat]||[v.etat])[0],(AQ_ET[v.etat]||[0,'neutre'])[1]))+'</div>'
+  +'<div class="ta-grille"><label class="ta-l">Acquéreur'+veSel('af-contact',cts,v.contact,n?'':' disabled')+'<small class="ve-aide">'+(n?'Absent de la liste ? Crée-le d’abord dans <button type="button" class="lien" data-ongl="clients">Relation clients</button>.':'Une recherche garde son contact.')+'</small></label>'
+  +veChamp('af-villes','Villes ou secteur',v.villes,{max:300,ph:'ex. Villiers-sur-Marne, Champigny-sur-Marne',aide:'Séparées par des virgules'})
+  +veChamp('af-bmin','Budget minimum (€)',v.budgetMin,{mode:'numeric',max:12})+veChamp('af-bmax','Budget maximum (€)',v.budgetMax,{mode:'numeric',max:12})
+  +'<label class="ta-l">Type de bien'+veSel('af-type',Object.keys(AQ_TY).map(function(k){return [k,AQ_TY[k]]}),v.type)+'</label>'
+  +veChamp('af-pmin','Pièces minimum',v.piecesMin,{mode:'numeric',max:2})+veChamp('af-smin','Surface minimum (m²)',v.surfaceMin,{mode:'numeric',max:4})
+  +'<label class="ta-l">Responsable'+veSel('af-resp',veEquipe(v.responsable),v.responsable)+'</label>'
+  +'<label class="ta-l">État'+veSel('af-etat',Object.keys(AQ_ET).map(function(k){return [k,AQ_ET[k][0]]}),v.etat)+'</label>'
+  +veChamp('af-rel','Prochaine relance',v.relanceLe,{type:'date'})+'</div>'
+  +veChamp('af-crit','Autres critères',v.criteres,{max:300,ph:'ex. jardin, proche RER, pas de travaux'})
+  +'<label class="ta-l">Notes<textarea id="af-note" maxlength="1000">'+e(v.note)+'</textarea></label>'
+  +'<p class="ta-err" id="af-err"></p><div class="ta-bt">'+UI.bouton(n?'Créer la recherche':'Enregistrer',{id:'af-ok',attr:'data-aq="enreg"'})+UI.bouton('Fermer',{v:'gris',attr:'data-aq="fermer"'})+'</div>';
+ if(!n){
+  h+='<div class="ta-bt cl-act">'+(v.etat==='actif'?UI.bouton('J’ai relancé',{petit:1,v:'gris',attr:'data-aq="relance" data-id="'+e(v.id)+'"'}):'')
+   +UI.bouton('Créer une tâche',{petit:1,v:'gris',attr:'data-aq="tache" data-id="'+e(v.id)+'"'})+UI.bouton('Créer un rendez-vous',{petit:1,v:'gris',attr:'data-aq="rdv" data-id="'+e(v.id)+'"'})
+   +((VE.moi&&(VE.moi.role==='admin'||VE.moi.email===v.creePar))?'<span class="ta-sp"></span>'+UI.bouton('Effacer',{petit:1,v:'rouge',attr:'data-aq="effacer" data-id="'+e(v.id)+'"'}):'')+'</div>';
+  var B=aqBiens(v),vus=String(v.vus||'').split(',').filter(Boolean);
+  h+='<h4 class="fb-h">Biens compatibles ('+B.length+')</h4>'+(B.length?'<div class="aq-biens">'+B.slice(0,12).map(function(b){var vu=vus.indexOf(b.ref)>=0;
+   return '<div class="aq-bien'+(vu?' vu':'')+'"><button class="aq-b-ouv" data-aq="bien" data-bien="'+e(b.id)+'">'+(b.i.photo?'<span class="ve-ph"><img src="'+e(b.i.photo)+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>':'')
+    +'<b>'+e(typeBien(b.i)+(b.i.ville?' · '+b.i.ville:''))+'</b><small>'+e([b.i.prix?veCourt(b.i.prix):'',mesure(b.i)].filter(Boolean).join(' · '))+'</small>'
+    +'<small class="aq-crit">'+(b.c.ok.length?'✓ '+e(b.c.ok.join(', ')):'')+(b.c.verif.length?' · à vérifier : '+e(b.c.verif.join(', ')):'')+'</small></button>'
+    +'<button class="aq-vu" data-aq="vu" data-id="'+e(v.id)+'" data-ref="'+e(b.ref)+'" aria-pressed="'+vu+'">'+(vu?'✓ Proposé':'Marquer proposé')+'</button></div>'}).join('')+'</div>'
+   :'<p class="l-vide">Aucun bien à vendre du site ne correspond pour l’instant. Ils apparaîtront ici dès qu’un bien compatible sera en ligne.</p>');
+  h+='<p class="ta-meta">Créée par '+e(nomMembre(v.creePar))+' · modifiée par '+e(nomMembre(v.majPar))+'</p>'}
+ return h+'</section>'}
+var AF_CH=[['contact','af-contact'],['villes','af-villes'],['budgetMin','af-bmin'],['budgetMax','af-bmax'],['type','af-type'],['piecesMin','af-pmin'],['surfaceMin','af-smin'],['responsable','af-resp'],['etat','af-etat'],['relanceLe','af-rel'],['criteres','af-crit'],['note','af-note']];
+function aqEnregistrer(){
+ var cur=VE.aouv==='nouveau'?null:aqParId(VE.aouv),q=veLireForm(AF_CH,cur),err=$('af-err');q.id=cur?cur.id:nouvelId();
+ if(!cur&&!$('af-contact').value){err.textContent='Choisis l’acquéreur (il doit exister dans Relation clients).';return}
+ var b=$('af-ok');b.disabled=true;b.textContent='Enregistrement…';
+ veEnvoyer(cur?{action:'acquereurEnregistrer',acquereur:q,vu:cur.majLe}:{action:'acquereurEnregistrer',acquereur:q,nouveau:true},function(j){
+  veMaj(VE.a,j.acquereur);VE.aouv=j.acquereur.id;if(!cur){VE.af='actifs';VE.aq=''}VE.info=j.conflit?nomMembre(j.conflit.par)+' avait modifié cette recherche entre-temps ; ta version a été enregistrée par-dessus.':cur?'Recherche enregistrée.':'Recherche créée : les biens compatibles s’affichent ci-dessous.';rendreAcquereurs()})
+  .catch(function(x){b.disabled=false;b.textContent=cur?'Enregistrer':'Créer la recherche';err.textContent=erreurServeur(x)||''})}
+document.addEventListener('click',function(ev){
+ var o2=ev.target.closest&&ev.target.closest('[data-aq-ouvre]');if(o2){VE.aouv=o2.getAttribute('data-aq-ouvre');VE.info='';setTimeout(function(){if(ONG==='acquereurs')rendreAcquereurs()},0)}
+ var f=ev.target.closest&&ev.target.closest('[data-aqf]');if(f&&ONG==='acquereurs'){VE.af=f.getAttribute('data-aqf');VE.info='';rendreAcquereurs();return}
+ var a=ev.target.closest&&ev.target.closest('[data-aq]');if(!a||ONG!=='acquereurs')return;
+ var k=a.getAttribute('data-aq'),id=a.getAttribute('data-id'),o=id?aqParId(id):null;
+ if(k==='nouveau'){VE.aouv='nouveau';VE.info='';rendreAcquereurs();var x=$('af-contact');if(x){x.scrollIntoView({block:'center'});x.focus()}return}
+ if(k==='ouvrir'){VE.aouv=VE.aouv===id?null:id;VE.info='';rendreAcquereurs();var z=document.querySelector('.aq-fiche');if(z&&VE.aouv)z.scrollIntoView({block:'start',behavior:'smooth'});return}
+ if(k==='fermer'){VE.aouv=null;rendreAcquereurs();return}
+ if(k==='enreg')return aqEnregistrer();
+ if(k==='maj'){VE.info='';chargerVentes().then(function(){if(VE.aouv)rendreAcquereurs()});return}
+ if(k==='bien'){BF.sel=a.getAttribute('data-bien');ONG='biens';rendre();return}
+ if(k==='vu'){var ref=a.getAttribute('data-ref'),l=String(o.vus||'').split(',').filter(Boolean),i=l.indexOf(ref);if(i<0)l.push(ref);else l.splice(i,1);
+  return veEnvoyer({action:'acquereurEnregistrer',acquereur:{id:id,vus:l.join(',')},vu:o.majLe},function(j){veMaj(VE.a,j.acquereur);VE.info='';rendreAcquereurs()}).catch(function(x){VE.err=erreurServeur(x);rendreAcquereurs()})}
+ if(k==='relance')return veEnvoyer({action:'acquereurAgir',id:id,acte:'relance'},function(j){veMaj(VE.a,j.acquereur);VE.info='Relance notée. Prochaine : '+jourCourt(j.acquereur.relanceLe)+'.';rendreAcquereurs()}).catch(function(x){VE.err=erreurServeur(x);rendreAcquereurs()});
+ if(k==='effacer')return UI.confirmer('Effacer la recherche de '+aqNom(o)+' ?',{oui:'Effacer',danger:true,detail:'La recherche disparaît pour de bon (le contact reste dans Relation clients). Pour la garder, mets-la plutôt « En pause ».'}).then(function(ok){if(!ok)return;
+  veEnvoyer({action:'acquereurEffacer',id:id},function(){VE.a=VE.a.filter(function(x){return x.id!==id});VE.aouv=null;VE.info='Recherche effacée.';rendreAcquereurs()}).catch(function(x){VE.err=erreurServeur(x);rendreAcquereurs()})});
+ if(k==='tache'){TA.pre={lien:'',titre:'Proposer des biens · '+aqNom(o)};TA.ouv='nouveau';TA.info='';ONG='taches';rendre();return}
+ if(k==='rdv'){AG.pre={lien:'',titre:'Rendez-vous acquéreur · '+aqNom(o)};AG.ouv='nouveau';AG.info='';ONG='agenda';rendre();return}
+});
+try{var vv=localStorage.getItem('seiVueVentes');if(vv==='liste'||vv==='etapes')VE.vue=vv}catch(x){}
+setInterval(function(){if((ONG==='ventes'&&!VE.ouv||ONG==='acquereurs'&&!VE.aouv)&&!VE.occupe&&!document.hidden)chargerVentes(true)},30000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&(ONG==='ventes'&&!VE.ouv||ONG==='acquereurs'&&!VE.aouv))chargerVentes(true)});
+// ---------- Gestion locative (Espace agence S17, 2026-12-22, nuit) : EN ESSAI, lots et interventions inventés, aucun envoi ----------
+// Lots en gestion (bailleur, locataire, loyer, bail, préavis) et interventions (travaux, entretien, sinistres) suivies d'étape en étape.
+// Les encaissements, quittances et la comptabilité restent dans l'outil de gestion autorisé : ici on suit, on ne paie rien.
+var GE={l:null,i:null,eq:[],moi:null,fictif:true,err:'',info:'',occupe:false,le:0,vue:'interventions',lf:'tous',if_:'ouvertes',q:'',ouv:null,iouv:null,ipre:null};
+var GE_ST={occupe:['Occupé','ok'],vacant:['Vacant','att'],preavis:['Préavis','att']};
+var GE_ET=[['signale','Signalé'],['devis_attendu','Devis attendu'],['a_valider','À valider'],['planifie','Planifié'],['termine','Terminé']];
+var GE_NAT={travaux:'Travaux',entretien:'Entretien',sinistre:'Sinistre'},GE_PR={basse:['Basse','neutre'],normale:['Normale','neutre'],haute:['Haute','att'],urgente:['Urgente','bad']};
+function geLib(k){for(var i=0;i<GE_ET.length;i++)if(GE_ET[i][0]===k)return GE_ET[i][1];return k}
+function geRang(k){for(var i=0;i<GE_ET.length;i++)if(GE_ET[i][0]===k)return i;return 0}
+function geLot(id){return (GE.l||[]).filter(function(x){return x.id===id})[0]}
+function geIv(id){return (GE.i||[]).filter(function(x){return x.id===id})[0]}
+function geNomLot(o){return o?(o.titre||clNomBien(o.bien)||'Lot sans nom'):'Lot retiré'}
+function geOuverte(o){return o.etape!=='termine'}
+function geDue(o){return geOuverte(o)&&o.echeance&&o.echeance<=D.aujourdhui}
+function geJours(j){return j?Math.round((Date.parse(j+'T12:00:00Z')-Date.parse(D.aujourdhui+'T12:00:00Z'))/864e5):null}
+// bail à surveiller : préavis en cours, ou fin de bail dans les 90 jours
+function geAlerteBail(o){if(o.statut==='preavis')return 'Préavis'+(o.sortieLe?' · sortie '+jourCourt(o.sortieLe):'');var n=geJours(o.finBail);return n!==null&&n>=0&&n<=90?'Fin de bail dans '+n+' j':''}
+function chargerGestion(silencieux){
+ if(!CL.c&&!CL.err)chargerClients(true);
+ return api({action:'gestionLire'}).then(function(j){GE.l=j.lots||[];GE.i=j.interventions||[];GE.eq=j.equipe||[];GE.moi=j.moi||null;GE.fictif=!!j.fictif;GE.err='';GE.le=Date.now()})
+  .catch(function(x){var m=erreurServeur(x);if(m==='secret incorrect'||/inconnue|action/.test(m||''))m='ce module n’est pas encore installé côté serveur (script Google à mettre à jour)';if(!silencieux||!GE.l)GE.err=m||'Chargement impossible'})
+  .then(function(){if(ONG==='gestion'&&(!(GE.ouv||GE.iouv)||!silencieux))rendreGestion();else if(ONG==='accueil')rendreAccueil();else if(ONG==='biens'&&BF.sel)rendreBiens()})}
+function geEnvoyer(corps,ok){if(GE.occupe)return Promise.resolve();GE.occupe=true;GE.err='';return api(corps).then(function(j){GE.occupe=false;return ok(j)}).catch(function(x){GE.occupe=false;throw x})}
+
+function rendreGestion(){
+ if(!GE.l&&!GE.err){$('n').textContent='…';$('main').innerHTML='<p class="vide">Chargement de la gestion…</p>';chargerGestion();return}
+ if(!GE.l){$('n').textContent='';$('main').innerHTML='<div class="alerte">Gestion locative indisponible : '+e(GE.err)+'</div><p>'+UI.bouton('Réessayer',{id:'ge-retry'})+'</p>';$('ge-retry').onclick=function(){GE.err='';rendreGestion()};return}
+ var L=GE.l,I=GE.i,occ=L.filter(function(o){return o.statut!=='vacant'}),vac=L.filter(function(o){return o.statut==='vacant'}),bx=L.filter(geAlerteBail),
+  ouv=I.filter(geOuverte),urg=ouv.filter(function(o){return o.priorite==='urgente'||o.nature==='sinistre'}),loyers=occ.reduce(function(s,o){return s+(Number(o.loyer)||0)+(Number(o.charges)||0)},0),q=sansAcc(GE.q);
+ $('n').innerHTML='<b>'+L.length+'</b> lot'+(L.length>1?'s':'')+' en gestion';
+ var h=bandeauEssai(GE.fictif);if(GE.info)h+='<div class="alerte info">'+e(GE.info)+'</div>';if(GE.err)h+='<div class="alerte">'+e(GE.err)+'</div>';
+ h+='<p class="aide">Les lots que l’agence gère et ce qui s’y passe : bail, préavis, travaux, sinistres. On suit ici ; les loyers encaissés et les quittances restent dans l’outil de gestion.</p>';
+ h+='<div class="indics ve-ind">'+UI.indic('Lots en gestion',String(L.length),{sous:vac.length?vac.length+' vacant'+(vac.length>1?'s':''):'Tous occupés',att:vac.length>0})
+  +UI.indic('Loyers et charges',loyers?veCourt(loyers):'0 €',{sous:'Par mois, lots occupés'})
+  +UI.indic('Baux à surveiller',String(bx.length),{att:bx.length>0,sous:'Préavis ou fin < 90 j'})
+  +UI.indic('Interventions ouvertes',String(ouv.length),{sous:ouv.filter(geDue).length?(function(n){return n+' échéance'+(n>1?'s':'')+' dépassée'+(n>1?'s':'')})(ouv.filter(geDue).length):''})
+  +UI.indic('Urgences et sinistres',String(urg.length),{att:urg.length>0})+'</div>';
+ h+='<div class="ta-haut"><div class="ve-vue" role="group" aria-label="Affichage">'+[['interventions','Interventions'],['lots','Lots']].map(function(x){return '<button class="'+(GE.vue===x[0]?'on':'')+'" data-gev="'+x[0]+'" aria-pressed="'+(GE.vue===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
+ if(GE.vue==='lots')h+=UI.filtres([['tous','Tous',L.length],['occupe','Occupés',L.filter(function(o){return o.statut==='occupe'}).length],['vacant','Vacants',vac.length],['bail','Baux à surveiller',bx.length]],GE.lf,'gelf');
+ else h+=UI.filtres([['ouvertes','En cours',ouv.length],['urgentes','Urgentes',urg.length],['terminees','Terminées',I.length-ouv.length],['toutes','Toutes',I.length]],GE.if_,'geif');
+ h+='<input id="geq" class="rech" type="search" placeholder="Chercher (lot, prestataire…)" value="'+e(GE.q)+'"><span class="ta-act">'+UI.bouton(GE.vue==='lots'?'+ Nouveau lot':'+ Signaler une intervention',{petit:1,attr:'data-ge="'+(GE.vue==='lots'?'nlot':'niv')+'"'})+'</span></div>';
+ if(GE.vue==='lots'){
+  if(GE.ouv)h+=ficheLot(GE.ouv==='nouveau'?null:geLot(GE.ouv));
+  var LL={tous:L,occupe:L.filter(function(o){return o.statut==='occupe'}),vacant:vac,bail:bx}[GE.lf]||L;
+  if(q)LL=LL.filter(function(o){return sansAcc(geNomLot(o)+' '+veContact(o.bailleur)+' '+veContact(o.locataire)).indexOf(q)>=0});
+  h+=UI.liste(LL.map(ligneLot),'Aucun lot ici.')}
+ else{
+  if(GE.iouv)h+=ficheIv(GE.iouv==='nouveau'?null:geIv(GE.iouv));
+  var II={ouvertes:ouv,urgentes:urg,terminees:I.filter(function(o){return !geOuverte(o)}),toutes:I}[GE.if_]||ouv;
+  if(q)II=II.filter(function(o){return sansAcc(o.titre+' '+geNomLot(geLot(o.lot))+' '+(o.prestataire||'')).indexOf(q)>=0});
+  var pr={urgente:0,haute:1,normale:2,basse:3};
+  h+=UI.liste(II.slice().sort(function(a,b){return (geDue(a)?0:1)-(geDue(b)?0:1)||pr[a.priorite]-pr[b.priorite]||String(a.echeance||'9999').localeCompare(String(b.echeance||'9999'))}).map(ligneIv),'Aucune intervention ici.')}
+ if(GE.fictif&&GE.moi&&GE.moi.role==='admin')h+='<div class="lo-essai">'+(L.length||I.length?UI.bouton('Vider la gestion d’essai',{petit:1,v:'gris',attr:'data-ge="vider"'}):UI.bouton('Charger les lots d’essai',{petit:1,v:'gris',attr:'data-ge="charger"'}))+'</div>';
+ $('main').innerHTML=h+maj();
+ var s=$('geq');if(s)s.oninput=function(){GE.q=this.value;var p=this.selectionStart;rendreGestion();var n=$('geq');n.focus();n.setSelectionRange(p,p)}}
+function ligneLot(o){var s=GE_ST[o.statut]||[o.statut,'neutre'],al=geAlerteBail(o),n=(GE.i||[]).filter(function(x){return x.lot===o.id&&geOuverte(x)}).length;
+ var sous=[o.loyer?veCourt(Number(o.loyer)+(Number(o.charges)||0))+' / mois':'',veContact(o.bailleur)?'Bailleur '+veContact(o.bailleur):'',o.statut!=='vacant'&&veContact(o.locataire)?'Locataire '+veContact(o.locataire):'',al,n?n+' intervention'+(n>1?'s':'')+' en cours':''];
+ return '<button class="item'+(al?' n-att':'')+'" data-ge="olot" data-id="'+e(o.id)+'"><span class="l-txt"><b>'+e(geNomLot(o))+'</b><small>'+e(sous.filter(Boolean).join(' · '))+'</small></span>'+UI.statut(s[0],s[1])+'<i class="l-fl">›</i></button>'}
+function ligneIv(o){var p=GE_PR[o.priorite]||[o.priorite,'neutre'],due=geDue(o);
+ var sous=[GE_NAT[o.nature],geNomLot(geLot(o.lot)),o.prestataire,o.devis?'devis '+veCourt(o.devis):'',o.echeance&&geOuverte(o)?(o.echeance<D.aujourdhui?'En retard · ':'')+jourCourt(o.echeance):''];
+ return '<button class="item'+(due?(o.echeance<D.aujourdhui?' n-bad':' n-att'):o.priorite==='urgente'&&geOuverte(o)?' n-bad':'')+'" data-ge="oiv" data-id="'+e(o.id)+'"><span class="l-txt"><b>'+e(o.titre)+'</b><small>'+e(sous.filter(Boolean).join(' · '))+'</small></span>'
+  +(geOuverte(o)&&o.priorite!=='normale'&&o.priorite!=='basse'?UI.statut(p[0],p[1]):'')+UI.statut(geLib(o.etape),o.etape==='termine'?'ok':o.etape==='a_valider'?'att':'info')+'<i class="l-fl">›</i></button>'}
+function ficheLot(o){
+ var n=!o,v=o||{statut:'occupe',responsable:GE.moi?GE.moi.email:'',titre:'',bien:'',bailleur:'',locataire:'',loyer:'',charges:'',debutBail:'',finBail:'',preavisLe:'',sortieLe:'',note:''};
+ var BI=D.biensInfo||{},biens=[['','Aucun bien du site']].concat(Object.keys(BI).map(function(id){var i=BI[id];return [refLien(id,i),typeBien(i)+(i.ville?' · '+i.ville:'')+(i.ref?' ('+i.ref+')':'')]}));
+ if(v.bien&&!biens.some(function(b){return b[0]===v.bien}))biens.push([v.bien,v.bien.replace('bien:','Réf. ')]);
+ var c=function(pref,val){var L=[['','Choisir dans Relation clients…']].concat(veContacts(pref));if(val&&!L.some(function(x){return x[0]===val}))L.push([val,veContact(val)||'Contact retiré']);return L};
+ var h='<section class="bloc ta-form ve-fiche ge-fiche"><div class="bloc-t"><h3>'+(n?'Nouveau lot en gestion':e(geNomLot(v)))+'</h3>'+(n?'':UI.statut((GE_ST[v.statut]||[v.statut])[0],(GE_ST[v.statut]||[0,'neutre'])[1]))+'</div>'
+  +'<div class="ta-grille">'+veChamp('gl-titre','Nom du lot',v.titre,{max:80,ph:'ex. T2 Villiers, 2e étage'})+'<label class="ta-l">Bien (site de l’agence)'+veSel('gl-bien',biens,v.bien)+'</label>'
+  +'<label class="ta-l">Bailleur'+veSel('gl-bail',c(['proprietaire_bailleur'],v.bailleur),v.bailleur)+'</label><label class="ta-l">Locataire'+veSel('gl-loc',c(['locataire'],v.locataire),v.locataire)+'</label>'
+  +veChamp('gl-loyer','Loyer hors charges (€)',v.loyer,{mode:'numeric',max:9})+veChamp('gl-ch','Charges (€)',v.charges,{mode:'numeric',max:9})
+  +'<label class="ta-l">Statut'+veSel('gl-st',Object.keys(GE_ST).map(function(k){return [k,GE_ST[k][0]]}),v.statut)+'</label>'
+  +'<label class="ta-l">Responsable'+veSel('gl-resp',veEquipe(v.responsable).map(function(x){return x}),v.responsable)+'</label>'
+  +veChamp('gl-deb','Début du bail',v.debutBail,{type:'date'})+veChamp('gl-fin','Fin du bail',v.finBail,{type:'date'})
+  +veChamp('gl-pre','Préavis reçu le',v.preavisLe,{type:'date'})+veChamp('gl-sor','Sortie prévue le',v.sortieLe,{type:'date'})+'</div>'
+  +'<label class="ta-l">Notes<textarea id="gl-note" maxlength="1000">'+e(v.note)+'</textarea></label>'
+  +'<p class="ta-err" id="gl-err"></p><div class="ta-bt">'+UI.bouton(n?'Créer le lot':'Enregistrer',{id:'gl-ok',attr:'data-ge="elot"'})+UI.bouton('Fermer',{v:'gris',attr:'data-ge="fermer"'})+'</div>';
+ if(!n){var I=(GE.i||[]).filter(function(x){return x.lot===v.id});
+  h+='<div class="ta-bt cl-act">'+UI.bouton('+ Intervention sur ce lot',{petit:1,v:'gris',attr:'data-ge="nivlot" data-id="'+e(v.id)+'"'})+UI.bouton('Créer une tâche',{petit:1,v:'gris',attr:'data-ge="tache" data-id="'+e(v.id)+'"'})+UI.bouton('État des lieux (rendez-vous)',{petit:1,v:'gris',attr:'data-ge="edl" data-id="'+e(v.id)+'"'})
+   +((GE.moi&&(GE.moi.role==='admin'||GE.moi.email===v.creePar))?'<span class="ta-sp"></span>'+UI.bouton('Effacer',{petit:1,v:'rouge',attr:'data-ge="xlot" data-id="'+e(v.id)+'"'}):'')+'</div>'
+   +'<h4 class="fb-h">Interventions ('+I.length+')</h4>'+UI.liste(I.map(ligneIv),'Aucune intervention sur ce lot.')}
+ return h+'</section>'}
+function ficheIv(o){
+ var n=!o,v=o||GE.ipre||{nature:'travaux',priorite:'normale',etape:'signale',responsable:GE.moi?GE.moi.email:'',titre:'',lot:'',prestataire:'',devis:'',echeance:'',note:''};
+ var lots=[['','Choisir le lot…']].concat((GE.l||[]).map(function(x){return [x.id,geNomLot(x)]}));
+ var h='<section class="bloc ta-form ve-fiche ge-fiche"><div class="bloc-t"><h3>'+(n?'Signaler une intervention':e(v.titre))+'</h3>'+(n?'':UI.statut(GE_NAT[v.nature]||v.nature,v.nature==='sinistre'?'bad':'info'))+'</div>';
+ if(!n){var r=geRang(v.etape);h+='<div class="ve-etapes" role="group" aria-label="Étape de l’intervention">'+GE_ET.map(function(et,i){return '<button class="'+(i<r?'fait':i===r?'on':'')+'" data-ge="etape" data-et="'+et[0]+'" data-id="'+e(v.id)+'"'+(i===r?' aria-current="step"':'')+'><i>'+(i<r?'✓':i+1)+'</i><span>'+et[1]+'</span></button>'}).join('')+'</div>'}
+ h+='<div class="ta-grille">'+veChamp('gi-titre','Quoi',v.titre,{max:100,ph:'ex. Fuite sous l’évier'})+'<label class="ta-l">Lot'+veSel('gi-lot',lots,v.lot)+'</label>'
+  +'<label class="ta-l">Nature'+veSel('gi-nat',Object.keys(GE_NAT).map(function(k){return [k,GE_NAT[k]]}),v.nature)+'</label><label class="ta-l">Priorité'+veSel('gi-pr',Object.keys(GE_PR).map(function(k){return [k,GE_PR[k][0]]}),v.priorite)+'</label>'
+  +veChamp('gi-presta','Prestataire',v.prestataire,{max:80,ph:'Nom de l’entreprise'})+veChamp('gi-devis','Devis (€)',v.devis,{mode:'numeric',max:9})
+  +veChamp('gi-ech','Échéance',v.echeance,{type:'date'})+'<label class="ta-l">Responsable'+veSel('gi-resp',veEquipe(v.responsable),v.responsable)+'</label>'
+  +(n?'<label class="ta-l">Étape'+veSel('gi-et',GE_ET,v.etape)+'</label>':'')+'</div>'
+  +'<label class="ta-l">Notes<textarea id="gi-note" maxlength="1000">'+e(v.note)+'</textarea></label>'
+  +'<p class="ta-err" id="gi-err"></p><div class="ta-bt">'+UI.bouton(n?'Signaler':'Enregistrer',{id:'gi-ok',attr:'data-ge="eiv"'})+UI.bouton('Fermer',{v:'gris',attr:'data-ge="fermer"'})+'</div>';
+ if(!n)h+='<div class="ta-bt cl-act">'+UI.bouton('Créer une tâche',{petit:1,v:'gris',attr:'data-ge="tachiv" data-id="'+e(v.id)+'"'})+UI.bouton('Rendez-vous du prestataire',{petit:1,v:'gris',attr:'data-ge="rdviv" data-id="'+e(v.id)+'"'})
+  +((GE.moi&&(GE.moi.role==='admin'||GE.moi.email===v.creePar))?'<span class="ta-sp"></span>'+UI.bouton('Effacer',{petit:1,v:'rouge',attr:'data-ge="xiv" data-id="'+e(v.id)+'"'}):'')+'</div>'
+  +'<h4 class="fb-h">Historique</h4><ol class="ve-hist">'+veEtapes(v).slice().reverse().map(function(x){return '<li><b>'+e(geLib(x.e))+'</b><small>'+e(jourCourt(String(x.le).slice(0,10)))+' · '+e(nomMembre(x.par))+'</small></li>'}).join('')+'</ol>';
+ return h+'</section>'}
+var GL_CH=[['titre','gl-titre'],['bien','gl-bien'],['bailleur','gl-bail'],['locataire','gl-loc'],['loyer','gl-loyer'],['charges','gl-ch'],['statut','gl-st'],['responsable','gl-resp'],['debutBail','gl-deb'],['finBail','gl-fin'],['preavisLe','gl-pre'],['sortieLe','gl-sor'],['note','gl-note']];
+var GI_CH=[['titre','gi-titre'],['lot','gi-lot'],['nature','gi-nat'],['priorite','gi-pr'],['prestataire','gi-presta'],['devis','gi-devis'],['echeance','gi-ech'],['responsable','gi-resp'],['etape','gi-et'],['note','gi-note']];
+function geSauver(type){var lot=type==='lot',cur=lot?(GE.ouv==='nouveau'?null:geLot(GE.ouv)):(GE.iouv==='nouveau'?null:geIv(GE.iouv)),
+ q=veLireForm(lot?GL_CH:GI_CH,cur),err=$(lot?'gl-err':'gi-err');
+ q.id=cur?cur.id:nouvelId();
+ if(!lot&&!$('gi-lot').value){err.textContent='Choisis le lot concerné.';return}
+ var b=$(lot?'gl-ok':'gi-ok');b.disabled=true;b.textContent='Enregistrement…';var corps={action:lot?'lotEnregistrer':'interventionEnregistrer'};corps[lot?'lot':'intervention']=q;if(cur)corps.vu=cur.majLe;else corps.nouveau=true;
+ geEnvoyer(corps,function(j){var o=j[lot?'lot':'intervention'];veMaj(lot?GE.l:GE.i,o);if(lot)GE.ouv=null;else{GE.iouv=null;GE.ipre=null}GE.info=j.conflit?nomMembre(j.conflit.par)+' avait modifié entre-temps ; ta version a été enregistrée par-dessus.':cur?'Enregistré.':(lot?'Lot créé.':'Intervention signalée.');rendreGestion()})
+  .catch(function(x){b.disabled=false;b.textContent=cur?'Enregistrer':(lot?'Créer le lot':'Signaler');err.textContent=erreurServeur(x)||''})}
+document.addEventListener('click',function(ev){if(ONG!=='gestion')return;
+ var w=ev.target.closest&&ev.target.closest('[data-gev]');if(w){GE.vue=w.getAttribute('data-gev');GE.info='';rendreGestion();return}
+ var f=ev.target.closest&&ev.target.closest('[data-gelf],[data-geif]');if(f){if(f.hasAttribute('data-gelf'))GE.lf=f.getAttribute('data-gelf');else GE.if_=f.getAttribute('data-geif');GE.info='';rendreGestion();return}
+ var a=ev.target.closest&&ev.target.closest('[data-ge]');if(!a)return;var k=a.getAttribute('data-ge'),id=a.getAttribute('data-id');
+ var haut=function(){var z=document.querySelector('.ge-fiche');if(z)z.scrollIntoView({block:'start',behavior:'smooth'})};
+ if(k==='nlot'){GE.ouv='nouveau';GE.info='';rendreGestion();haut();return}
+ if(k==='niv'){GE.ipre=null;GE.iouv='nouveau';GE.info='';rendreGestion();haut();return}
+ if(k==='nivlot'){GE.ipre={nature:'travaux',priorite:'normale',etape:'signale',responsable:GE.moi?GE.moi.email:'',titre:'',lot:id,prestataire:'',devis:'',echeance:'',note:''};GE.vue='interventions';GE.ouv=null;GE.iouv='nouveau';rendreGestion();haut();return}
+ if(k==='olot'){GE.vue='lots';GE.iouv=null;GE.ouv=GE.ouv===id?null:id;GE.info='';rendreGestion();if(GE.ouv)haut();return}
+ if(k==='oiv'){GE.vue='interventions';GE.ouv=null;GE.iouv=GE.iouv===id?null:id;GE.info='';rendreGestion();if(GE.iouv)haut();return}
+ if(k==='fermer'){GE.ouv=GE.iouv=GE.ipre=null;rendreGestion();return}
+ if(k==='elot')return geSauver('lot');if(k==='eiv')return geSauver('iv');
+ if(k==='etape'){var o=geIv(id),et=a.getAttribute('data-et');if(!o||o.etape===et)return;
+  return geEnvoyer({action:'interventionEnregistrer',intervention:{id:id,etape:et},vu:o.majLe},function(j){veMaj(GE.i,j.intervention);GE.info=et==='termine'?'Intervention terminée.':'Étape : '+geLib(et)+'.';rendreGestion()}).catch(function(x){GE.err=erreurServeur(x);rendreGestion()})}
+ if(k==='xlot'||k==='xiv'){var L2=k==='xlot',o2=L2?geLot(id):geIv(id);return UI.confirmer('Effacer « '+(L2?geNomLot(o2):o2.titre)+' » ?',{oui:'Effacer',danger:true,detail:'Effacé pour de bon, sans retour en arrière.'}).then(function(ok){if(!ok)return;
+  geEnvoyer({action:L2?'lotEffacer':'interventionEffacer',id:id},function(){if(L2){GE.l=GE.l.filter(function(x){return x.id!==id});GE.ouv=null}else{GE.i=GE.i.filter(function(x){return x.id!==id});GE.iouv=null}GE.info='Effacé.';rendreGestion()}).catch(function(x){GE.err=erreurServeur(x);rendreGestion()})})}
+ if(k==='tache'||k==='edl'){var l=geLot(id),lien=l.bien||'';if(k==='tache'){TA.pre={lien:lien,titre:'Gestion · '+geNomLot(l)};TA.ouv='nouveau';TA.info='';ONG='taches'}else{AG.pre={lien:lien,titre:'État des lieux · '+geNomLot(l)};AG.ouv='nouveau';AG.info='';ONG='agenda'}rendre();return}
+ if(k==='tachiv'||k==='rdviv'){var x=geIv(id),lo=geLot(x.lot),li=lo&&lo.bien||'';if(k==='tachiv'){TA.pre={lien:li,titre:x.titre+' · '+geNomLot(lo)};TA.ouv='nouveau';TA.info='';ONG='taches'}else{AG.pre={lien:li,titre:'Intervention · '+x.titre};AG.ouv='nouveau';AG.info='';ONG='agenda'}rendre();return}
+ if(k==='charger')return geEnvoyer({action:'gestionEssai',op:'charger'},function(j){GE.l=j.lots;GE.i=j.interventions;GE.info='4 lots et 4 interventions inventés chargés.';rendreGestion()}).catch(function(x){GE.err=erreurServeur(x);rendreGestion()});
+ if(k==='vider')return UI.confirmer('Vider la gestion d’essai ?',{oui:'Tout vider',danger:true,detail:'Lots et interventions inventés effacés.'}).then(function(ok){if(ok)geEnvoyer({action:'gestionEssai',op:'vider'},function(j){GE.l=j.lots;GE.i=j.interventions;GE.ouv=GE.iouv=null;GE.info='Essais vidés.';rendreGestion()}).catch(function(x){GE.err=erreurServeur(x);rendreGestion()})});
+});
+setInterval(function(){if(ONG==='gestion'&&!GE.ouv&&!GE.iouv&&!GE.occupe&&!document.hidden)chargerGestion(true)},30000);
 // ---------- vue calendrier du mois (2026-12-10) : jours vides, rythme bien / générique ----------
 var MENUC=false,MENUAN='';
 function menuMois(y){var N=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],an=MENUAN||String(y),h='<div class="mmenu"><div class="man"><button data-an="-1" aria-label="Année précédente">‹</button><b>'+an+'</b><button data-an="1" aria-label="Année suivante">›</button></div><div class="mg">';
@@ -2558,6 +3080,8 @@ setInterval(function(){if(!ouvert&&!ouvertB&&!ouvertN&&!nb()&&!envoi)charger(tru
   dock.addEventListener('pointerup',function(ev){finir(ev,true)});
   dock.addEventListener('pointercancel',function(ev){finir(ev,false)});
   dock.addEventListener('contextmenu',function(ev){ev.preventDefault()});
+  // le navigateur ne doit pas prendre le geste pour un défilement (sinon pointercancel et la bulle lâche le doigt)
+  dock.addEventListener('touchmove',function(ev){if(tient)ev.preventDefault()},{passive:false});
   // clavier (et lecteurs d'écran) : le clic classique reste possible
   dock.addEventListener('click',function(ev){if(ignorerClic)return;var b=ev.target.closest('[data-d]');if(b)aller(b.getAttribute('data-d'))});
   window.addEventListener('resize',function(){placer(actif,true)})})()}
@@ -2569,7 +3093,7 @@ setInterval(function(){if(!ouvert&&!ouvertB&&!ouvertN&&!nb()&&!envoi)charger(tru
  function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
  // S13 : mots-clés et autres noms (alias) de chaque module, pour trouver « crm », « candidat », « rdv », « hektor »…
  var ALIAS={accueil:'tableau de bord pilotage chiffres indicateurs centre d actions',taches:'a faire todo rappels liste',agenda:'calendrier rendez-vous rdv visites estimations echeances',
-  location:'candidats locataires dossiers louer visites garants',biens:'annonces logements portefeuille mandats hektor appartements maisons',
+  location:'candidats locataires dossiers louer visites garants',biens:'annonces logements portefeuille hektor appartements maisons',ventes:'mandats compromis offres estimations vendeurs pipeline honoraires dossiers vente acte notaire exclusif',acquereurs:'acheteurs recherche rapprochement budget criteres biens compatibles',gestion:'lots baux bailleurs locataires loyers preavis travaux sinistres entretien interventions artisans devis etat des lieux',
   planning:'instagram posts calendrier publications reels carrousels',valider:'validation approuver posts en attente',inspis:'inspiration idees modeles',
   photos:'envoyer images dpe video iphone',dossiers:'visuels images biens',historique:'passe publies anciens posts',banque:'idees posts conseils reserve',
   stats:'statistiques chiffres audience vues',clients:'crm contacts proprietaires acquereurs relances prospects parrainage fichier clients',
@@ -2577,14 +3101,15 @@ setInterval(function(){if(!ouvert&&!ouvertB&&!ouvertN&&!nb()&&!envoi)charger(tru
  function score(m,t){if(!t)return 1;var n=norm(m.nom),a=norm(ALIAS[m.o]||''),g=norm(m.g),tout=n+' '+g+' '+a,mots=t.split(/\s+/);
   if(!mots.every(function(w){return tout.indexOf(w)>=0}))return 0;
   return n.indexOf(t)===0?4:n.indexOf(t)>=0?3:(' '+a).indexOf(' '+mots[0])>=0?2:1}
- function lister(){var t=norm(pq.value.trim());res=modules().map(function(m,i){return {m:m,s:score(m,t),i:i}}).filter(function(x){return x.s>0}).sort(function(x,y){return y.s-x.s||x.i-y.i}).map(function(x){return x.m});sel=Math.min(sel,Math.max(0,res.length-1));
-  pl.innerHTML=res.length?res.map(function(m,i){return '<li><button data-o="'+e(m.o)+'" class="'+(i===sel?'on':'')+'">'+m.svg+e(m.nom)+'<small>'+e(m.g)+'</small></button></li>'}).join(''):'<p>Aucun module ne correspond.</p>'}
- function ouvrirPal(){pal.classList.add('on');pq.value='';sel=0;lister();setTimeout(function(){pq.focus()},20)}
+ function lister(){var t=norm(pq.value.trim());res=modules().map(function(m,i){return {m:m,s:score(m,t),i:i}}).filter(function(x){return x.s>0}).sort(function(x,y){return y.s-x.s||x.i-y.i}).map(function(x){return x.m});if(t.length>=2&&typeof seiRechercheDonnees==='function'){res=res.slice(0,4).concat(seiRechercheDonnees(t))}else if(!t&&typeof seiActionsRapides==='function')res=seiActionsRapides().concat(res);sel=Math.min(sel,Math.max(0,res.length-1));var gp='';
+  pl.innerHTML=res.length?res.map(function(m,i){var t2=m.act?(m.cat||'Résultats'):'Modules',h2=t2!==gp?'<li class="pal-g" aria-hidden="true">'+e(t2)+'</li>':'';gp=t2;return h2+'<li><button data-i="'+i+'"'+(m.o?' data-o="'+e(m.o)+'"':'')+' class="'+(i===sel?'on':'')+'">'+(m.svg||'')+'<span class="pal-t">'+e(m.nom)+'</span><small>'+e(m.g)+'</small></button></li>'}).join(''):'<p>Rien ne correspond.</p>';var on=pl.querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest'})}
+ function choisir(m){fermerPal();if(m.act)m.act();else aller(m.o)}
+ function ouvrirPal(){pal.classList.add('on');pq.value='';sel=0;if(typeof seiRechercheCharger==='function')seiRechercheCharger(function(){if(pal.classList.contains('on'))lister()});lister();setTimeout(function(){pq.focus()},20)}
  function fermerPal(){pal.classList.remove('on')}
  if(pal){pq.addEventListener('input',function(){sel=0;lister()});
   pq.addEventListener('keydown',function(ev){if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();sel=(sel+(ev.key==='ArrowDown'?1:-1)+res.length)%Math.max(1,res.length);lister()}
-   else if(ev.key==='Enter'&&res[sel]){fermerPal();aller(res[sel].o)}else if(ev.key==='Escape')fermerPal()});
-  pl.addEventListener('click',function(ev){var b=ev.target.closest('[data-o]');if(b){fermerPal();aller(b.getAttribute('data-o'))}});
+   else if(ev.key==='Enter'&&res[sel]){ev.preventDefault();choisir(res[sel])}else if(ev.key==='Escape')fermerPal()});
+  pl.addEventListener('click',function(ev){var b=ev.target.closest('[data-i]');if(b&&res[+b.getAttribute('data-i')])choisir(res[+b.getAttribute('data-i')])});
   pal.addEventListener('click',function(ev){if(ev.target===pal)fermerPal()})}
  document.addEventListener('keydown',function(ev){if((ev.ctrlKey||ev.metaKey)&&(ev.key==='k'||ev.key==='K')){ev.preventDefault();if(pal.classList.contains('on'))fermerPal();else ouvrirPal()}});
  document.addEventListener('click',function(ev){var b=ev.target.closest('[data-v]');if(!b)return;var v=b.getAttribute('data-v');
@@ -2647,7 +3172,7 @@ document.addEventListener('keydown',function(ev){if(SELM&&ev.key==='Escape')selQ
  +'<g id="sp-w1"><path d="M-40 -900H430V160C330 120 250 230 160 205C90 186 50 140 -40 184Z" fill="#4761D6"/></g></svg>';
  document.body.appendChild(s);
  var $=function(i){return document.getElementById(i)};
- function an(el,kf,o){o.fill=o.fill||'both';return el.animate(kf,o)}
+ function an(el,kf,o){if(!el||!el.isConnected)return {};o.fill=o.fill||'both';return el.animate(kf,o)}
  var ids=['sp-w1','sp-w2','sp-w3','sp-wl'];
  ids.forEach(function(i){$(i).style.transform='translateY('+B+'px)'});
  an($('sp-l'),[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}],{duration:350,delay:300,easing:OUT});
@@ -2703,5 +3228,56 @@ document.addEventListener('keydown',function(ev){if(SELM&&ev.key==='Escape')selQ
  window.seiRubriques={basculer:basculer,appliquer:appliquer};
  suivre();
 })();
+// ---------- Recherche universelle (Espace agence S15, 2026-12-22, nuit) ----------
+// Ctrl K (ou la loupe) trouve aussi les DONNÉES déjà chargées sur l'appareil : biens, contacts, dossiers vente, acquéreurs, tâches, rendez-vous, demandes de location, posts.
+// Champ vide : actions rapides (créer une tâche, un rendez-vous, un contact, un dossier vente…). Rien n'est envoyé au serveur pour chercher : on lit ce que la page a déjà.
+var RU_IC={bien:'<svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/></svg>',
+ contact:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.4"/><path d="M5.5 19.5c.5-3.4 3-5.3 6.5-5.3s6 1.9 6.5 5.3"/></svg>',
+ vente:'<svg viewBox="0 0 24 24"><path d="M4 19.5h16"/><path d="M6.5 16V11M11 16V7.5M15.5 16v-6M20 16V4.5"/></svg>',
+ acq:'<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l5 5"/></svg>',
+ tache:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.3 12.4l2.6 2.6 4.9-5.4"/></svg>',
+ rdv:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+ loc:'<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.2"/><path d="M11 12l8.5-8.5M16 7l2.8 2.8"/></svg>',
+ post:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.6"/></svg>',
+ plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'};
+function ruNorm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function ruAller(o,avant){if(avant)avant();ONG=o;try{localStorage.setItem('seiOnglet',o);history.replaceState(null,'','#'+o)}catch(x){}window.scrollTo(0,0);rendre()}
+// charge en silence ce qui manque, puis relance l'affichage de la liste (une seule fois par ouverture)
+function seiRechercheCharger(fin){var P=[];
+ if(!CL.c&&!CL.err)P.push(chargerClients(true));if(typeof VE!=='undefined'&&!VE.v&&!VE.err)P.push(chargerVentes(true));if(typeof GE!=='undefined'&&!GE.l&&!GE.err)P.push(chargerGestion(true));
+ if(!TA.t&&!TA.err)P.push(chargerTaches(true));if(!AG.e&&!AG.err)P.push(chargerAgenda(true));if(!LO.l&&!LO.err)P.push(chargerLocation(true));
+ if(P.length)Promise.all(P.map(function(p){return p&&p.catch?p.catch(function(){}):p})).then(fin)}
+function seiActionsRapides(){
+ var A=function(nom,g,act){return {nom:nom,g:g,svg:RU_IC.plus,act:act,cat:'Actions rapides'}};
+ return [A('Nouvelle tâche','Organisation',function(){ruAller('taches',function(){TA.pre=null;TA.ouv='nouveau';TA.info=''})}),
+  A('Nouveau rendez-vous','Agenda',function(){ruAller('agenda',function(){AG.pre=null;AG.ouv='nouveau';AG.info=''})}),
+  A('Nouveau contact','Relation clients',function(){ruAller('clients',function(){CL.pre=null;CL.ouv='nouveau';CL.info=''})}),
+  A('Nouveau dossier vente','Ventes et mandats',function(){ruAller('ventes',function(){VE.pre=null;VE.ouv='nouveau';VE.info=''})}),
+  A('Signaler une intervention','Gestion locative',function(){ruAller('gestion',function(){GE.vue='interventions';GE.ipre=null;GE.iouv='nouveau';GE.ouv=null})}),
+  A('Nouvelle recherche acquéreur','Recherche acquéreurs',function(){ruAller('acquereurs',function(){VE.aouv='nouveau';VE.info=''})})]}
+// t = texte déjà normalisé ; tous les mots doivent se trouver ; le nom qui commence par la saisie passe devant
+function seiRechercheDonnees(t){
+ var mots=t.split(/\s+/).filter(Boolean),R=[];
+ function test(nom,tout){var n=ruNorm(nom),x=n+' '+ruNorm(tout);if(!mots.every(function(w){return x.indexOf(w)>=0}))return 0;return n.indexOf(t)===0?3:n.indexOf(mots[0])>=0?2:1}
+ function add(cat,ic,nom,sous,tout,act){var s=test(nom,tout);if(s)R.push({cat:cat,svg:RU_IC[ic],nom:nom,g:sous,act:act,s:s})}
+ var BI=D.biensInfo||{};
+ Object.keys(BI).forEach(function(id){var i=BI[id],nom=typeBien(i)+(i.ville?' · '+i.ville:'');
+  add('Biens','bien',nom,[i.t==='location'?'À louer':'À vendre',i.prix?prixBien(i):'',i.ref?'réf. '+i.ref:''].filter(Boolean).join(' · '),(i.ref||'')+' '+(i.cp||'')+' '+(i.t==='location'?'location louer':'vente vendre'),function(){ruAller('biens',function(){BF.sel=id})})});
+ (CL.c||[]).forEach(function(o){add('Contacts','contact',clNom(o),[CLP[o.profil],clNomBien(o.bien)].filter(Boolean).join(' · '),(CLP[o.profil]||'')+' '+(o.note||''),function(){ruAller('clients',function(){CL.f='tous';CL.q='';CL.ouv=o.id})})});
+ if(typeof VE!=='undefined'){(VE.v||[]).forEach(function(o){add('Dossiers vente','vente',veNom(o),[o.issue==='conclue'?'Vendu':o.issue==='abandonnee'?'Abandonné':veLib(o.etape),o.prix?veCourt(o.prix):'',veContact(o.contact)].filter(Boolean).join(' · '),clNomBien(o.bien)+' '+veContact(o.contact)+' '+(o.echeanceQuoi||''),function(){ruAller('ventes',function(){VE.f='tous';VE.q='';VE.ouv=o.id})})});
+  (VE.a||[]).forEach(function(o){add('Acquéreurs','acq',aqNom(o),aqResume(o),(o.criteres||''),function(){ruAller('acquereurs',function(){VE.af='tous';VE.aq='';VE.aouv=o.id})})})}
+ if(typeof GE!=='undefined'){(GE.l||[]).forEach(function(o){add('Gestion locative','bien',geNomLot(o),[(GE_ST[o.statut]||[''])[0],veContact(o.locataire)].filter(Boolean).join(' · '),veContact(o.bailleur)+' '+veContact(o.locataire),function(){ruAller('gestion',function(){GE.vue='lots';GE.lf='tous';GE.q='';GE.ouv=o.id;GE.iouv=null})})});(GE.i||[]).filter(geOuverte).forEach(function(o){add('Interventions','tache',o.titre,[geNomLot(geLot(o.lot)),geLib(o.etape)].join(' · '),(o.prestataire||'')+' '+(GE_NAT[o.nature]||''),function(){ruAller('gestion',function(){GE.vue='interventions';GE.if_='toutes';GE.q='';GE.iouv=o.id;GE.ouv=null})})})}
+ (TA.t||[]).filter(function(x){return x.statut!=='terminee'}).forEach(function(o){add('Tâches','tache',o.titre,[nomMembre(o.responsable),o.echeance?jourCourt(o.echeance):''].filter(Boolean).join(' · '),o.description||'',function(){ruAller('taches',function(){TA.ouv=o.id})})});
+ (AG.e||[]).filter(function(x){return x.statut!=='annule'&&String(x.debut).slice(0,10)>=D.aujourdhui}).forEach(function(o){add('Rendez-vous','rdv',o.titre,jourCourt(String(o.debut).slice(0,10))+(o.lieu?' · '+o.lieu:''),(o.lieu||'')+' '+(o.note||''),function(){ruAller('agenda',function(){AG.ouv=o.id})})});
+ (LO.l||[]).filter(function(o){return !loClose(o)}).forEach(function(o){add('Location','loc',loNom(o),[o.bienTitre,loStatut(o)[0]].filter(Boolean).join(' · '),o.bienTitre||'',function(){ruAller('location')})});
+ ((typeof V!=='undefined'&&V.av)||[]).slice(0,60).forEach(function(p){add('Posts à venir','post',p.libelle||p.titre||'Post',jourCourt(p.date)+(p.statut?' · '+p.statut:''),'instagram post '+(p.titre||''),function(){ruAller(aValiderP(p)?'valider':'planning')})});
+ var ordre=['Biens','Contacts','Dossiers vente','Acquéreurs','Gestion locative','Interventions','Tâches','Rendez-vous','Location','Posts à venir'];
+ R.sort(function(a,b){return b.s-a.s||ordre.indexOf(a.cat)-ordre.indexOf(b.cat)});
+ // au plus 4 par catégorie, 14 en tout, regroupés par catégorie dans l'ordre du meilleur résultat
+ var n={},L=R.filter(function(x){n[x.cat]=(n[x.cat]||0)+1;return n[x.cat]<=4}).slice(0,14),cats=[];
+ L.forEach(function(x){if(cats.indexOf(x.cat)<0)cats.push(x.cat)});
+ return L.sort(function(a,b){return cats.indexOf(a.cat)-cats.indexOf(b.cat)})}
+// S16 : fondu d'entrée quand on CHANGE d'onglet (pas quand l'écran se redessine pendant qu'on tape)
+(function(){var r0=rendre,der=null;rendre=function(){var x=r0.apply(this,arguments);try{var m=$('main');if(m&&ONG!==der){der=ONG;m.classList.remove('entre');void m.offsetWidth;m.classList.add('entre')}}catch(err){}return x}})();
 </script>
 </body></html>
