@@ -994,6 +994,9 @@ body.mode-sel .post .sel{display:none}
 .v-pal li.pal-g:first-child{padding-top:4px}
 .v-pal li button .pal-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .v-pal li button small{flex:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+
+/* S18 : favori dans l’annuaire des partenaires */
+.ap-fav{color:var(--v-accent)}
 /* ---------- Finitions visuelles (S16, 2026-12-22, nuit) ----------
    Une seule couche, chargée en dernier : on calme les couleurs, on règle la typo et les états, sans toucher à la structure.
    Principes : une seule couleur d'accent (tilleul #DCE9B8) ; l'ambre seulement pour « à faire » ; le rouge seulement pour « en retard » ;
@@ -1289,6 +1292,7 @@ window.seiPhotos={init:function(cle,api){CLE=cle||"";API=api||"";if(!CLE||!API)m
  <div class="grp" data-sec="org">Organisation</div>
  <button data-sec="org" class="tab" data-tab="taches"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.3 12.4l2.6 2.6 4.9-5.4"/></svg>Tâches</button>
  <button data-sec="org" class="tab" data-tab="agenda"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h3"/></svg>Agenda</button>
+ <button data-sec="org" class="tab" data-tab="appels"><svg viewBox="0 0 24 24"><path d="M6.5 4h3l1.5 4-2 1.3a11 11 0 0 0 5.7 5.7L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/></svg><span class="lc">Appels et messages</span><span class="lp">Appels</span></button>
  <div class="grp" data-sec="immo">Activité immobilière</div>
  <button data-sec="immo" class="tab" data-tab="location"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.2"/><path d="M11 12l8.5-8.5M16 7l2.8 2.8"/></svg><span class="lc">Demandes de location</span><span class="lp">Location</span></button>
  <button data-sec="immo" class="tab" data-tab="biens"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-6h5v6"/></svg>Fiches des biens</button>
@@ -1307,6 +1311,7 @@ window.seiPhotos={init:function(cle,api){CLE=cle||"";API=api||"";if(!CLE||!API)m
  <div class="grp" data-sec="dev">Développement</div>
  <span data-sec="dev" class="tab bientot" aria-disabled="true"><i class="pt"></i>Boîtage et visibilité<em>Bientôt</em></span>
  <button data-sec="dev" class="tab" data-tab="clients"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.3"/><path d="M3.5 19.5c.4-3.3 2.6-5.2 5.5-5.2s5.1 1.9 5.5 5.2"/><path d="M16.5 5.6a3.1 3.1 0 0 1 0 5.8M18.2 14.6c1.6.6 2.6 2.2 2.8 4.4"/></svg><span class="lc">Relation clients</span><span class="lp">Clients</span></button>
+ <button data-sec="dev" class="tab" data-tab="partenaires"><svg viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><circle cx="12" cy="10" r="2.6"/><path d="M8 17c.5-2.2 2-3.3 4-3.3s3.5 1.1 4 3.3"/></svg><span class="lc">Partenaires et prestataires</span><span class="lp">Partenaires</span></button>
  <div class="grp" data-sec="adm">Administration</div>
  <button data-sec="adm" class="tab" data-tab="activite"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Activité</button>
  <button data-sec="adm" class="tab" data-tab="etat"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><span class="lc">Automatisations</span><span class="lp">Système</span></button>
@@ -1424,8 +1429,8 @@ function carte(p,prochain){
 // trou dans le planning : 4 jours ou plus sans post entre deux posts prévus
 function trous(av){var h=[],avant=D.aujourdhui;av.forEach(function(p,i){var ec=Math.round((Date.parse(p.date)-Date.parse(avant))/864e5);
   if(ec>=4){var a=jd(plus(avant,1)),b=jd(plus(p.date,-1));h.push({i:i,t:(a.m===b.m?a.n:a.n+' '+a.m)+' au '+b.n+' '+b.m,n:ec-1})}avant=p.date});return h}
-var ONG='accueil';try{ONG=(location.hash||'').slice(1)||'accueil'}catch(x){}if(['accueil','planning','valider','inspis','photos','historique','banque','stats','etat','mode','dossiers','taches','activite','biens','agenda','location','clients','ventes','acquereurs','gestion'].indexOf(ONG)<0)ONG='accueil';
-var TITRES={accueil:'Accueil',taches:'Tâches',activite:'Activité',biens:'Fiches des biens',agenda:'Agenda',location:'Demandes de location',clients:'Relation clients',ventes:'Ventes et mandats',acquereurs:'Recherche acquéreurs',gestion:'Gestion locative',etat:'Centre des automatisations',dossiers:'Visuels des biens',mode:'Mode d’emploi',planning:'Planning',valider:'À valider',inspis:'Inspis',photos:'Photos',historique:'Historique',banque:'Banque de posts',stats:'Statistiques'};
+var ONG='accueil';try{ONG=(location.hash||'').slice(1)||'accueil'}catch(x){}if(['accueil','planning','valider','inspis','photos','historique','banque','stats','etat','mode','dossiers','taches','activite','biens','agenda','location','clients','ventes','acquereurs','gestion','appels','partenaires'].indexOf(ONG)<0)ONG='accueil';
+var TITRES={accueil:'Accueil',taches:'Tâches',activite:'Activité',biens:'Fiches des biens',agenda:'Agenda',location:'Demandes de location',clients:'Relation clients',ventes:'Ventes et mandats',acquereurs:'Recherche acquéreurs',gestion:'Gestion locative',appels:'Appels et messages',partenaires:'Partenaires et prestataires',etat:'Centre des automatisations',dossiers:'Visuels des biens',mode:'Mode d’emploi',planning:'Planning',valider:'À valider',inspis:'Inspis',photos:'Photos',historique:'Historique',banque:'Banque de posts',stats:'Statistiques'};
 var VUE=memo('seiVue2')||'cal',MOIS=null;
 function onglets(){var tb=document.querySelector('.tab[data-tab="stats"]');if(tb)tb.style.display=(D.stats&&D.stats.actif)||ONG==='stats'?'':'none';[].forEach.call(document.querySelectorAll('.tab'),function(b){b.classList.toggle('on',b.getAttribute('data-tab')===ONG)});document.querySelector('header h1').textContent=TITRES[ONG];
  if(ONG==='banque')$('n').innerHTML='<b>'+banqueVis().length+'</b> posts';else if(ONG==='stats')$('n').innerHTML=D.stats&&D.stats.abonnes!=null?'<b>'+e(D.stats.abonnes)+'</b> abonnés':'Stats';
@@ -1442,7 +1447,7 @@ function rendre(){
  var ph=$('photos-vue');if(ph){ph.hidden=ONG!=='photos';$('main').style.display=ONG==='photos'?'none':'';document.body.classList.toggle('sur-photos',ONG==='photos')}
  var nv=aVenir().filter(aValiderP).length,bg=$('nbval');if(bg){bg.textContent=nv;bg.hidden=!nv}
  if(ONG==='photos'){$('n').textContent='Envoyer un bien';if(window.seiPhotos)window.seiPhotos.init(D.clePhotos,D.api);if(!$('envois-zone')){var z=document.createElement('div');z.id='envois-zone';$('photos-vue').appendChild(z)}majEnvois();return}
-if(ONG==='gestion'){if(GE.l&&Date.now()-GE.le>10000)chargerGestion(true);return rendreGestion()}if(ONG==='ventes'||ONG==='acquereurs'){if(VE.v&&Date.now()-VE.le>10000)chargerVentes(true);return ONG==='ventes'?rendreVentes():rendreAcquereurs()}if(ONG==='clients'){if(CL.c&&Date.now()-CL.le>10000)chargerClients(true);return rendreClients()}if(ONG==='agenda'){if(AG.e&&Date.now()-AG.le>10000)chargerAgenda(true);return rendreAgenda()}if(ONG==='biens')return rendreBiens();if(ONG==='location'){rendreLocation();if(LO.l&&Date.now()-LO.le>10000)loRafraichir();return}if(ONG==='taches'){if(TA.t&&Date.now()-TA.le>10000)chargerTaches(true);return rendreTaches()}if(ONG==='activite'){if(AC.l&&Date.now()-AC.le>10000)chargerActivite(true);return rendreActivite()}if(ONG==='dossiers')return rendreDossiers();if(ONG==='mode')return rendreMode();if(ONG==='inspis')return rendreInspis();if(ONG==='accueil')return rendreAccueil();if(ONG==='etat')return rendreEtat();
+if(ONG==='appels'||ONG==='partenaires'){if(AP.a&&Date.now()-AP.le>10000)chargerAppels(true);return ONG==='appels'?rendreAppels():rendrePartenaires()}if(ONG==='gestion'){if(GE.l&&Date.now()-GE.le>10000)chargerGestion(true);return rendreGestion()}if(ONG==='ventes'||ONG==='acquereurs'){if(VE.v&&Date.now()-VE.le>10000)chargerVentes(true);return ONG==='ventes'?rendreVentes():rendreAcquereurs()}if(ONG==='clients'){if(CL.c&&Date.now()-CL.le>10000)chargerClients(true);return rendreClients()}if(ONG==='agenda'){if(AG.e&&Date.now()-AG.le>10000)chargerAgenda(true);return rendreAgenda()}if(ONG==='biens')return rendreBiens();if(ONG==='location'){rendreLocation();if(LO.l&&Date.now()-LO.le>10000)loRafraichir();return}if(ONG==='taches'){if(TA.t&&Date.now()-TA.le>10000)chargerTaches(true);return rendreTaches()}if(ONG==='activite'){if(AC.l&&Date.now()-AC.le>10000)chargerActivite(true);return rendreActivite()}if(ONG==='dossiers')return rendreDossiers();if(ONG==='mode')return rendreMode();if(ONG==='inspis')return rendreInspis();if(ONG==='accueil')return rendreAccueil();if(ONG==='etat')return rendreEtat();
  if(ONG==='valider')return rendreValider();if(ONG==='historique')return rendreHistorique();
  if(ONG==='banque')return rendreBanque();if(ONG==='stats')return rendreStats();
  var av=V.av,pa=V.pa,re=V.re;
@@ -1502,6 +1507,7 @@ function actionsAccueil(av,nv){var L=[],S=D.systeme||{},al=D.alertes||[],N={urge
   if(dt.length)L.push({niv:ur?'bad':'att',titre:dt.length+' demande'+(dt.length>1?'s':'')+' de location à traiter',sous:ur?ur+' à rappeler ou à conclure après la visite':'Dossiers, créneaux ou appels en attente',ongl:'location'})}
  if(CL.c){var cd=CL.c.filter(clDue);if(cd.length)L.push({niv:cd.some(function(o){return o.relanceLe<D.aujourdhui})?'att':'info',titre:cd.length+' relance'+(cd.length>1?'s':'')+' à faire (relation clients)',sous:'Contacts à rappeler aujourd’hui ou en retard',ongl:'clients'})}
  if(VE.v){var vd=VE.v.filter(veDue);if(vd.length)L.push({niv:vd.some(veRetard)?'att':'info',titre:vd.length+' échéance'+(vd.length>1?'s':'')+' de vente à traiter',sous:veNom(vd[0])+(vd[0].echeanceQuoi?' : '+vd[0].echeanceQuoi:''),ongl:'ventes'})}if(VE.a){var ad=VE.a.filter(aqDue);if(ad.length)L.push({niv:'info',titre:ad.length+' acquéreur'+(ad.length>1?'s':'')+' à relancer',sous:'Propose-leur les biens compatibles',ongl:'acquereurs'})}if(GE.i){var gu=GE.i.filter(function(o){return geOuverte(o)&&(o.priorite==='urgente'||geDue(o))});if(gu.length)L.push({niv:'bad',titre:gu.length+' intervention'+(gu.length>1?'s':'')+' urgente'+(gu.length>1?'s':'')+' ou en retard',sous:gu[0].titre+' · '+geNomLot(geLot(gu[0].lot)),ongl:'gestion'})}if(GE.l){var gb=GE.l.filter(geAlerteBail);if(gb.length)L.push({niv:'att',titre:gb.length+' bail'.replace('bail',gb.length>1?'baux':'bail')+' à surveiller',sous:geNomLot(gb[0])+' : '+geAlerteBail(gb[0]),ongl:'gestion'})}if(TA.t){var tr=TA.t.filter(enRetard);if(tr.length)L.push({niv:'att',titre:tr.length+' tâche'+(tr.length>1?'s':'')+' en retard',sous:tr[0].titre,ongl:'taches'})}
+ if(AP.a){var ar=AP.a.filter(apDu),at=AP.a.filter(function(o){return o.etat==='a_traiter'});if(ar.length||at.length)L.push({niv:ar.some(apRetard)?'att':'info',titre:ar.length?ar.length+' rappel'+(ar.length>1?'s':'')+' à faire (appels et messages)':at.length+' échange'+(at.length>1?'s':'')+' à traiter',sous:ar.length?(ar[0].suite||ar[0].objet):at[0].objet,ongl:'appels'})}
  if(AG.e){var hv=aujVisites().length;if(hv)L.push({niv:'info',titre:hv+' visite'+(hv>1?'s':'')+' ou rendez-vous aujourd’hui',sous:aujVisites()[0].titre,ongl:'agenda'})}
  var o={bad:0,att:1,info:2,ok:3};return L.sort(function(x,y){return o[x.niv]-o[y.niv]})}
 function stPost(p){var a=aValiderP(p),c=cur(p),s=p.statut;
@@ -1511,7 +1517,7 @@ function lignePost(p,ongl){var x=jd(p.date);return UI.ligne({date:{j:x.j,n:x.n},
 function evtsEntre(d1,d2){return (AG.e||[]).filter(function(o){var d=o.debut.slice(0,10);return d>=d1&&d<=d2&&o.statut!=='annule'}).sort(function(a,b){return a.debut<b.debut?-1:a.debut>b.debut?1:0})}
 function aujVisites(){return evtsEntre(D.aujourdhui,D.aujourdhui)}
 function mesTaches(){var m=TA.moi&&TA.moi.email;return (TA.t||[]).filter(function(t){return t.statut!=='terminee'&&(!m||t.responsable===m||enRetard(t))}).sort(triTaches)}
-function accChargerTout(){if(!GE.l&&!GE.err)chargerGestion(true);if(!VE.v&&!VE.err)chargerVentes(true);if(!CL.c&&!CL.err)chargerClients(true);if(!LO.l&&!LO.err)chargerLocation(true);if(!TA.t&&!TA.err)chargerTaches(true);if(!AG.e&&!AG.err)chargerAgenda(true)}
+function accChargerTout(){if(!AP.a&&!AP.err)chargerAppels(true);if(!GE.l&&!GE.err)chargerGestion(true);if(!VE.v&&!VE.err)chargerVentes(true);if(!CL.c&&!CL.err)chargerClients(true);if(!LO.l&&!LO.err)chargerLocation(true);if(!TA.t&&!TA.err)chargerTaches(true);if(!AG.e&&!AG.err)chargerAgenda(true)}
 function blocDemandesAcc(){
  if(!LO.l)return UI.bloc('Demandes de location',LO.err?'<p class="l-vide">Module pas encore disponible.</p>':'<p class="l-vide">Chargement…</p>');
  var T=LO.l.filter(function(o){return !loClose(o)}),dt=T.filter(loATraiter).sort(function(a,b){function r(o){return o.statut==='a_rappeler'||loPassee(o)?0:1}return r(a)-r(b)||(a.recuLe<b.recuLe?1:-1)}),
@@ -1548,7 +1554,7 @@ function blocPilotageAcc(){
  if(TA.t){var to=TA.t.filter(function(t){return t.statut!=='terminee'}),tr=to.filter(enRetard).length;T.push(UI.indic('Tâches ouvertes',String(to.length),{ongl:'taches',att:tr>0,sous:tr?'dont '+tr+' en retard':''}))}
  else T.push(UI.indic('Tâches ouvertes',attente(0,TA.err),{ongl:'taches'}));
  if(VE.v){var vc=VE.v.filter(veCours),vh=vc.filter(function(o){return veRang(o.etape)>=1}).reduce(function(s,o){return s+(Number(o.honoraires)||0)},0);T.push(UI.indic('Ventes en cours',String(vc.length),{ongl:'ventes',att:vc.some(veRetard),sous:vh?veCourt(vh)+' d’honoraires prévus':''}))}else T.push(UI.indic('Ventes en cours',attente(0,VE.err),{ongl:'ventes'}));if(VE.a){var aa=VE.a.filter(function(o){return o.etat==='actif'}),ar=aa.filter(aqDue).length;T.push(UI.indic('Acquéreurs actifs',String(aa.length),{ongl:'acquereurs',att:ar>0,sous:ar?'dont '+ar+' à relancer':''}))}else T.push(UI.indic('Acquéreurs actifs',attente(0,VE.err),{ongl:'acquereurs'}));T.push(UI.indic('Posts sortis (30 jours)',String(V.pa.filter(function(p){return p.date>=j30}).length),{ongl:'historique'}));
- var essai=(GE.l&&GE.fictif)||(VE.v&&VE.fictif)||(LO.l&&LO.fictif)||(CL.c&&CL.fictif)||(TA.t&&TA.fictif)||(AG.e&&AG.fictif);
+ var essai=(AP.a&&AP.fictif)||(GE.l&&GE.fictif)||(VE.v&&VE.fictif)||(LO.l&&LO.fictif)||(CL.c&&CL.fictif)||(TA.t&&TA.fictif)||(AG.e&&AG.fictif);
  return UI.bloc('Pilotage de l’agence'+(essai?' (essai)':''),'<div class="indics pilotage">'+T.join('')+'</div>')}
 function rendreAccueil(){accChargerTout();var av=aVenir(),nv=av.filter(aValiderP).length,S=D.systeme||{};
  $('n').textContent='Tableau de bord';
@@ -1981,6 +1987,7 @@ function rendreMode(){$('n').textContent='Comment ça marche';
   ['Relation clients',ic('<circle cx="9" cy="8.5" r="3.3"/><path d="M3.5 19.5c.4-3.3 2.6-5.2 5.5-5.2s5.1 1.9 5.5 5.2"/>'),'Les personnes à garder en mémoire (propriétaires, anciens clients). L’Accueil montre les relances dues ; tu relances à la main, puis « J’ai relancé » calcule la suivante. « Stop » est définitif.'],
   ['Ventes et acquéreurs',ic('<path d="M4 19.5h16"/><path d="M6.5 16V11M11 16V7.5M15.5 16v-6M20 16V4.5"/>'),'Un dossier par vente, de l’estimation à l’acte : touche l’étape pour avancer, l’historique est gardé. Recherche acquéreurs : ce que cherchent tes acheteurs ; les biens du site qui collent s’affichent tout seuls, et la fiche d’un bien montre ses acquéreurs compatibles.'],
   ['Gestion locative',ic('<path d="M4 11l8-6.5 8 6.5v8.5H4z"/><path d="M14.5 14.5l2.5 2.5"/>'),'Les lots gérés (bailleur, locataire, loyer, bail) et leurs interventions : travaux, entretien, sinistres, du signalement à la fin. L’Accueil prévient pour les urgences et les baux qui arrivent à échéance (préavis, fin dans 90 jours).'],
+  ['Appels et partenaires',ic('<path d="M6.5 4h3l1.5 4-2 1.3a11 11 0 0 0 5.7 5.7L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/>'),'Note chaque appel, SMS ou passage à l’agence : objet, compte rendu, rappel daté. L’Accueil montre les rappels du jour. Partenaires : l’annuaire des notaires, artisans, diagnostiqueurs, à choisir dans un dossier vente ou une intervention.'],
   ['Tâches et agenda',ic('<rect x="4" y="4.5" width="16" height="16" rx="3"/><path d="M8 12.2l2.6 2.6L16 9.4"/>'),'Organisation : crée une tâche (même répétée) ou un rendez-vous. Tes tâches et les visites des 7 prochains jours sont sur l’Accueil. Depuis une fiche de bien, « + Tâche » ou « + Rendez-vous » les relie au bien.'],
   ['Retirer ou décaler',ic('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),'Ouvre le post depuis le Planning : « Retirer ce post », ou choisis un autre jour.']];
  var h='<p class="aide">Tout ce qu’il faut savoir en douze cartes, puis le rythme du mois.</p><div class="mode">'+C.map(function(c,i){return '<div class="mc"><span class="mi">'+c[1]+'</span><small>'+(i+1)+'</small><b>'+c[0]+'</b><p>'+c[2]+'</p></div>'}).join('')+'</div>';
@@ -2329,8 +2336,8 @@ function formClient(o){
   +(n?'':'<p class="ta-meta">'+(v.derniereLe?'Dernière relance : '+e(jourCourt(v.derniereLe))+' · ':'')+'Créé par '+e(nomMembre(v.creePar))+' · dernière modification par '+e(nomMembre(v.majPar))+'</p>')
   +'<p class="ta-err" id="cf-err"></p><div class="ta-bt">'+UI.bouton(n?'Créer le contact':'Enregistrer',{id:'cf-ok',attr:'data-cl="enreg"'})+UI.bouton('Annuler',{v:'gris',attr:'data-cl="fermer"'})+'</div>'
   +(n?'':'<div class="ta-bt cl-act">'+(stop?'':UI.bouton('J’ai relancé',{petit:1,v:'gris',attr:'data-cl="relance" data-id="'+e(v.id)+'"'})+UI.bouton('Stop : ne plus jamais relancer',{petit:1,v:'gris',attr:'data-cl="stop" data-id="'+e(v.id)+'"'}))
-   +UI.bouton('Créer une tâche',{petit:1,v:'gris',attr:'data-cl="tache" data-id="'+e(v.id)+'"'})+UI.bouton('Créer un rendez-vous',{petit:1,v:'gris',attr:'data-cl="rdv" data-id="'+e(v.id)+'"'})
-   +((CL.moi&&(CL.moi.role==='admin'||CL.moi.email===v.creePar))?'<span class="ta-sp"></span>'+UI.bouton('Effacer',{petit:1,v:'rouge',attr:'data-cl="effacer" data-id="'+e(v.id)+'"'}):'')+'</div>')
+   +UI.bouton('Noter un échange',{petit:1,v:'gris',attr:'data-cl="echange" data-id="'+e(v.id)+'"'})+UI.bouton('Créer une tâche',{petit:1,v:'gris',attr:'data-cl="tache" data-id="'+e(v.id)+'"'})+UI.bouton('Créer un rendez-vous',{petit:1,v:'gris',attr:'data-cl="rdv" data-id="'+e(v.id)+'"'})
+   +((CL.moi&&(CL.moi.role==='admin'||CL.moi.email===v.creePar))?'<span class="ta-sp"></span>'+UI.bouton('Effacer',{petit:1,v:'rouge',attr:'data-cl="effacer" data-id="'+e(v.id)+'"'}):'')+'</div>'+clEchanges(v))
   +'</section>';
  return h}
 var CF_CH=[['prenom','cf-prenom'],['nom','cf-nom'],['profil','cf-profil'],['bien','cf-bien'],['email','cf-email'],['tel','cf-tel'],['responsable','cf-resp'],['statut','cf-statut'],['relanceLe','cf-relance'],['rythme','cf-rythme'],['consentement','cf-consent'],['parrainPar','cf-parrain'],['note','cf-note']];
@@ -2356,6 +2363,8 @@ document.addEventListener('click',function(ev){
  if(k==='stop')return UI.confirmer('Ne plus jamais relancer '+clNom(o)+' ?',{oui:'Stop définitif',danger:true,detail:'Le contact est gardé mais toute relance est bloquée. Revenir en arrière demande son nouvel accord écrit.'}).then(function(ok){if(ok)clAgir(id,'stop',function(){return 'Stop enregistré : '+clNom(o)+' ne sera plus relancé(e).'})});
  if(k==='effacer')return UI.confirmer('Effacer '+clNom(o)+' ?',{oui:'Effacer',danger:true,detail:'Le contact et ses notes disparaissent pour de bon. Impossible de revenir en arrière.'}).then(function(ok){if(!ok)return;
   clEnvoyer({action:'contactEffacer',id:id},function(){CL.c=CL.c.filter(function(x){return x.id!==id});CL.ouv=null;CL.info='Contact effacé.';rendreClients()}).catch(function(x){CL.err=erreurServeur(x);rendreClients()})});
+ if(k==='oap'){ruAller('appels',function(){AP.f='tous';AP.q='';AP.ouv=id});return}
+ if(k==='echange'){AP.pre={contact:o.id,bien:o.bien||'',canal:'appel_sortant'};AP.ouv='nouveau';AP.info='';ruAller('appels');return}
  if(k==='tache'){TA.pre={lien:o.bien||'',titre:'Relancer un contact (réf. '+o.id.slice(0,4).toUpperCase()+')'};TA.ouv='nouveau';TA.info='';ONG='taches';rendre();return}
  if(k==='rdv'){AG.pre={lien:o.bien||'',titre:'Rendez-vous contact (réf. '+o.id.slice(0,4).toUpperCase()+')'};AG.ouv='nouveau';AG.info='';ONG='agenda';rendre();return}
  if(k==='charger')return clEnvoyer({action:'contactsEssai',op:'charger'},function(j){CL.c=j.contacts;CL.info='6 contacts inventés chargés.';rendreClients()}).catch(function(x){CL.err=erreurServeur(x);rendreClients()});
@@ -2363,6 +2372,10 @@ document.addEventListener('click',function(ev){
 });
 setInterval(function(){if(ONG==='clients'&&!CL.ouv&&!CL.occupe&&!document.hidden)chargerClients(true)},30000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&ONG==='clients'&&!CL.ouv)chargerClients(true)});
+
+// S18 : derniers échanges notés avec ce contact (Appels et messages)
+function clEchanges(v){if(typeof AP==='undefined')return '';if(!AP.a){if(!AP.err)chargerAppels(true);return ''}var L=AP.a.filter(function(x){return x.contact===v.id}).sort(function(a,b){return String(b.le).localeCompare(String(a.le))});
+ return '<h4 class="fb-h">Échanges ('+L.length+')</h4>'+UI.liste(L.slice(0,5).map(function(o){var s=AP_ET[o.etat]||[o.etat,'neutre'];return '<button class="item" data-cl="oap" data-id="'+e(o.id)+'"><span class="l-txt"><b>'+e(o.objet)+'</b><small>'+e([AP_CAN[o.canal],apQuand(o.le),o.suite].filter(Boolean).join(' · '))+'</small></span>'+UI.statut(s[0],s[1])+'<i class="l-fl">›</i></button>'}),'Aucun échange noté.')}
 // ---------- Ventes et mandats, recherche acquéreurs (Espace agence S14, 2026-12-22) : EN ESSAI, dossiers inventés, aucun envoi ----------
 // Un dossier vente = un bien + son propriétaire (contact S12), suivi d'étape en étape (historique gardé). Une recherche acquéreur = un contact + ses critères :
 // le rapprochement avec les biens à vendre du site se fait ici, à l'écran (rien d'automatique, rien d'envoyé). Serveur : ventesLire, venteEnregistrer, venteEtape,
@@ -2403,7 +2416,7 @@ function aqCompat(a,i){if(!i||i.t==='location')return null;var ok=[],verif=[];
 function aqBiens(a){var BI=D.biensInfo||{};return Object.keys(BI).map(function(id){var c=aqCompat(a,BI[id]);return c?{id:id,i:BI[id],c:c,ref:refLien(id,BI[id])}:null}).filter(Boolean).sort(function(x,y){return y.c.score-x.c.score})}
 function aqPourBien(ref){var b=veBien(ref);if(!b)return [];return (VE.a||[]).filter(function(a){return a.etat==='actif'&&aqCompat(a,b.i)})}
 function chargerVentes(silencieux){
- if(!CL.c&&!CL.err)chargerClients(true);
+ if(!CL.c&&!CL.err)chargerClients(true);if(typeof AP!=='undefined'&&!AP.p&&!AP.err)chargerAppels(true);
  return api({action:'ventesLire'}).then(function(j){VE.v=j.ventes||[];VE.a=j.acquereurs||[];VE.eq=j.equipe||[];VE.moi=j.moi||null;VE.fictif=!!j.fictif;VE.err='';VE.le=Date.now()})
   .catch(function(x){var m=erreurServeur(x);if(m==='secret incorrect'||/inconnue|action/.test(m||''))m='ce module n’est pas encore installé côté serveur (script Google à mettre à jour)';if(!silencieux||!VE.v)VE.err=m||'Chargement impossible'})
   .then(function(){if(ONG==='ventes'&&(!VE.ouv||!silencieux))rendreVentes();else if(ONG==='acquereurs'&&(!VE.aouv||!silencieux))rendreAcquereurs();else if(ONG==='accueil')rendreAccueil();else if(ONG==='biens'&&BF.sel)rendreBiens()})}
@@ -2481,7 +2494,8 @@ function ficheVente(o){
   +veChamp('vf-mfin','Fin du mandat',v.mandatFin,{type:'date'})
   +'<label class="ta-l">Responsable'+veSel('vf-resp',veEquipe(v.responsable),v.responsable)+'</label>'
   +veChamp('vf-ech','Prochaine échéance',v.echeance,{type:'date'})+veChamp('vf-echq','Pour quoi faire',v.echeanceQuoi,{max:80,ph:'ex. Rappeler le notaire'})
-  +'<label class="ta-l">Acquéreur retenu'+veSel('vf-acq',acqs,v.acquereur)+'</label></div>'
+  +'<label class="ta-l">Acquéreur retenu'+veSel('vf-acq',acqs,v.acquereur)+'</label>'
+  +(typeof AP!=='undefined'&&AP.p?'<label class="ta-l">Notaire'+veSel('vf-not',apPartenaires('notaire',v.notaire),v.notaire)+'<small class="ve-aide">Absent ? Ajoute-le dans <button type="button" class="lien" data-ongl="partenaires">Partenaires</button>.</small></label>':'')+'</div>'
   +'<label class="ta-l">Notes<textarea id="vf-note" maxlength="1000">'+e(v.note)+'</textarea></label>'
   +'<p class="ta-err" id="vf-err"></p><div class="ta-bt">'+UI.bouton(n?'Créer le dossier':'Enregistrer',{id:'vf-ok',attr:'data-ve="enreg"'})+UI.bouton('Fermer',{v:'gris',attr:'data-ve="fermer"'})+'</div>';
  if(!n){
@@ -2499,7 +2513,7 @@ function ficheVente(o){
    +'<div><h4 class="fb-h">Historique</h4><ol class="ve-hist">'+veEtapes(v).slice().reverse().map(function(x){return '<li><b>'+e(x.e==='abandon'?'Abandonné':x.e==='reprise'?'Repris':veLib(x.e))+'</b><small>'+e(jourCourt(String(x.le).slice(0,10)))+' · '+e(nomMembre(x.par))+'</small></li>'}).join('')+'</ol>'
    +'<p class="ta-meta">Créé par '+e(nomMembre(v.creePar))+' · modifié par '+e(nomMembre(v.majPar))+'</p></div></div>'}
  return h+'</section>'}
-var VF_CH=[['titre','vf-titre'],['bien','vf-bien'],['contact','vf-contact'],['etape','vf-etape'],['prix','vf-prix'],['honoraires','vf-hon'],['mandat','vf-mandat'],['mandatFin','vf-mfin'],['responsable','vf-resp'],['echeance','vf-ech'],['echeanceQuoi','vf-echq'],['acquereur','vf-acq'],['note','vf-note']];
+var VF_CH=[['titre','vf-titre'],['bien','vf-bien'],['contact','vf-contact'],['etape','vf-etape'],['prix','vf-prix'],['honoraires','vf-hon'],['mandat','vf-mandat'],['mandatFin','vf-mfin'],['responsable','vf-resp'],['echeance','vf-ech'],['echeanceQuoi','vf-echq'],['acquereur','vf-acq'],['notaire','vf-not'],['note','vf-note']];
 function veLireForm(champs,cur){var q={};champs.forEach(function(c){var z=$(c[1]);if(!z||z.disabled)return;var val=z.value.trim();if(/prix|honoraires|budget|loyer|charges|devis/.test(c[0]))val=val.replace(/[\s\u00a0€.]/g,'');if(!cur||val!==(cur[c[0]]||''))q[c[0]]=val});return q}
 function veEnregistrer(){
  var cur=VE.ouv==='nouveau'?null:veParId(VE.ouv),q=veLireForm(VF_CH,cur),err=$('vf-err');q.id=cur?cur.id:nouvelId();
@@ -2632,7 +2646,7 @@ function geJours(j){return j?Math.round((Date.parse(j+'T12:00:00Z')-Date.parse(D
 // bail à surveiller : préavis en cours, ou fin de bail dans les 90 jours
 function geAlerteBail(o){if(o.statut==='preavis')return 'Préavis'+(o.sortieLe?' · sortie '+jourCourt(o.sortieLe):'');var n=geJours(o.finBail);return n!==null&&n>=0&&n<=90?'Fin de bail dans '+n+' j':''}
 function chargerGestion(silencieux){
- if(!CL.c&&!CL.err)chargerClients(true);
+ if(!CL.c&&!CL.err)chargerClients(true);if(typeof AP!=='undefined'&&!AP.p&&!AP.err)chargerAppels(true);
  return api({action:'gestionLire'}).then(function(j){GE.l=j.lots||[];GE.i=j.interventions||[];GE.eq=j.equipe||[];GE.moi=j.moi||null;GE.fictif=!!j.fictif;GE.err='';GE.le=Date.now()})
   .catch(function(x){var m=erreurServeur(x);if(m==='secret incorrect'||/inconnue|action/.test(m||''))m='ce module n’est pas encore installé côté serveur (script Google à mettre à jour)';if(!silencieux||!GE.l)GE.err=m||'Chargement impossible'})
   .then(function(){if(ONG==='gestion'&&(!(GE.ouv||GE.iouv)||!silencieux))rendreGestion();else if(ONG==='accueil')rendreAccueil();else if(ONG==='biens'&&BF.sel)rendreBiens()})}
@@ -2703,7 +2717,7 @@ function ficheIv(o){
  if(!n){var r=geRang(v.etape);h+='<div class="ve-etapes" role="group" aria-label="Étape de l’intervention">'+GE_ET.map(function(et,i){return '<button class="'+(i<r?'fait':i===r?'on':'')+'" data-ge="etape" data-et="'+et[0]+'" data-id="'+e(v.id)+'"'+(i===r?' aria-current="step"':'')+'><i>'+(i<r?'✓':i+1)+'</i><span>'+et[1]+'</span></button>'}).join('')+'</div>'}
  h+='<div class="ta-grille">'+veChamp('gi-titre','Quoi',v.titre,{max:100,ph:'ex. Fuite sous l’évier'})+'<label class="ta-l">Lot'+veSel('gi-lot',lots,v.lot)+'</label>'
   +'<label class="ta-l">Nature'+veSel('gi-nat',Object.keys(GE_NAT).map(function(k){return [k,GE_NAT[k]]}),v.nature)+'</label><label class="ta-l">Priorité'+veSel('gi-pr',Object.keys(GE_PR).map(function(k){return [k,GE_PR[k][0]]}),v.priorite)+'</label>'
-  +veChamp('gi-presta','Prestataire',v.prestataire,{max:80,ph:'Nom de l’entreprise'})+veChamp('gi-devis','Devis (€)',v.devis,{mode:'numeric',max:9})
+  +(typeof AP!=='undefined'&&AP.p?'<label class="ta-l">Prestataire (annuaire)'+veSel('gi-part',apPartenaires('artisan',v.partenaire),v.partenaire)+'</label>':'')+veChamp('gi-presta','Prestataire',v.prestataire,{max:80,ph:'Nom de l’entreprise'})+veChamp('gi-devis','Devis (€)',v.devis,{mode:'numeric',max:9})
   +veChamp('gi-ech','Échéance',v.echeance,{type:'date'})+'<label class="ta-l">Responsable'+veSel('gi-resp',veEquipe(v.responsable),v.responsable)+'</label>'
   +(n?'<label class="ta-l">Étape'+veSel('gi-et',GE_ET,v.etape)+'</label>':'')+'</div>'
   +'<label class="ta-l">Notes<textarea id="gi-note" maxlength="1000">'+e(v.note)+'</textarea></label>'
@@ -2713,7 +2727,7 @@ function ficheIv(o){
   +'<h4 class="fb-h">Historique</h4><ol class="ve-hist">'+veEtapes(v).slice().reverse().map(function(x){return '<li><b>'+e(geLib(x.e))+'</b><small>'+e(jourCourt(String(x.le).slice(0,10)))+' · '+e(nomMembre(x.par))+'</small></li>'}).join('')+'</ol>';
  return h+'</section>'}
 var GL_CH=[['titre','gl-titre'],['bien','gl-bien'],['bailleur','gl-bail'],['locataire','gl-loc'],['loyer','gl-loyer'],['charges','gl-ch'],['statut','gl-st'],['responsable','gl-resp'],['debutBail','gl-deb'],['finBail','gl-fin'],['preavisLe','gl-pre'],['sortieLe','gl-sor'],['note','gl-note']];
-var GI_CH=[['titre','gi-titre'],['lot','gi-lot'],['nature','gi-nat'],['priorite','gi-pr'],['prestataire','gi-presta'],['devis','gi-devis'],['echeance','gi-ech'],['responsable','gi-resp'],['etape','gi-et'],['note','gi-note']];
+var GI_CH=[['titre','gi-titre'],['lot','gi-lot'],['nature','gi-nat'],['priorite','gi-pr'],['partenaire','gi-part'],['prestataire','gi-presta'],['devis','gi-devis'],['echeance','gi-ech'],['responsable','gi-resp'],['etape','gi-et'],['note','gi-note']];
 function geSauver(type){var lot=type==='lot',cur=lot?(GE.ouv==='nouveau'?null:geLot(GE.ouv)):(GE.iouv==='nouveau'?null:geIv(GE.iouv)),
  q=veLireForm(lot?GL_CH:GI_CH,cur),err=$(lot?'gl-err':'gi-err');
  q.id=cur?cur.id:nouvelId();
@@ -2743,6 +2757,162 @@ document.addEventListener('click',function(ev){if(ONG!=='gestion')return;
  if(k==='vider')return UI.confirmer('Vider la gestion d’essai ?',{oui:'Tout vider',danger:true,detail:'Lots et interventions inventés effacés.'}).then(function(ok){if(ok)geEnvoyer({action:'gestionEssai',op:'vider'},function(j){GE.l=j.lots;GE.i=j.interventions;GE.ouv=GE.iouv=null;GE.info='Essais vidés.';rendreGestion()}).catch(function(x){GE.err=erreurServeur(x);rendreGestion()})});
 });
 setInterval(function(){if(ONG==='gestion'&&!GE.ouv&&!GE.iouv&&!GE.occupe&&!document.hidden)chargerGestion(true)},30000);
+// S18 : choisir un prestataire de l'annuaire remplit le nom s'il est vide
+document.addEventListener('change',function(ev){if(ONG!=='gestion'||!ev.target||ev.target.id!=='gi-part')return;var p=apPart(ev.target.value),z=$('gi-presta');if(p&&z&&!z.value.trim())z.value=apNomPart(p).slice(0,80)});
+// ---------- Appels et messages, Partenaires (Espace agence S18, 2026-12-22) : EN ESSAI, coordonnées inventées, AUCUN envoi ----------
+// Journal des échanges : ce qui s'est dit au téléphone, par SMS, mail ou à l'agence, et ce qu'il reste à faire (rappel daté).
+// Annuaire des partenaires : notaires, diagnostiqueurs, artisans, assureurs… reliés aux dossiers vente (notaire) et aux interventions (prestataire).
+var AP={a:null,p:null,eq:[],moi:null,fictif:true,err:'',info:'',occupe:false,le:0,f:'afaire',q:'',ouv:null,pre:null,pf:'tous',pq:'',pouv:null};
+var AP_CAN={appel_entrant:'Appel reçu',appel_sortant:'Appel passé',sms:'SMS',mail:'Mail',whatsapp:'WhatsApp',agence:'À l’agence',autre:'Autre'};
+var AP_ET={a_traiter:['À traiter','att'],a_rappeler:['À rappeler','info'],traite:['Traité','ok']};
+var PA_CAT={notaire:'Notaire',diagnostiqueur:'Diagnostiqueur',artisan:'Artisan',assureur:'Assureur',courtier:'Courtier',syndic:'Syndic',apporteur:'Apporteur d’affaires',autre:'Autre'};
+function apAppel(id){return (AP.a||[]).filter(function(x){return x.id===id})[0]}
+function apPart(id){return (AP.p||[]).filter(function(x){return x.id===id})[0]}
+function apNomPart(o){return o?(o.societe||o.nom||'Partenaire sans nom'):'Partenaire retiré'}
+function apQui(o){return veContact(o.contact)||o.interlocuteur||'Inconnu'}
+function apAfaire(o){return o.etat!=='traite'}
+function apDu(o){return o.etat==='a_rappeler'&&o.suiteLe&&o.suiteLe<=D.aujourdhui}
+function apRetard(o){return o.etat==='a_rappeler'&&o.suiteLe&&o.suiteLe<D.aujourdhui}
+function apQuand(le){if(!le)return '';var j=le.slice(0,10),h=le.slice(11,16).replace(':','h');return (j===D.aujourdhui?'Aujourd’hui':jourCourt(j))+(h?' · '+h:'')}
+function apMaintenant(){var d=new Date(),p=function(n){return (n<10?'0':'')+n};return D.aujourdhui+'T'+p(d.getHours())+':'+p(d.getMinutes())}
+function apTel(t){t=String(t||'');return t.length===10?t.replace(/(\d\d)(?=\d)/g,'$1 '):t}
+function apEquipe(v){var eq=AP.eq.slice();if(v&&eq.indexOf(v)<0)eq.push(v);return [['','Personne']].concat(eq.map(function(m){return [m,nomMembre(m)]}))}
+function apPartenaires(cat,val){var L=(AP.p||[]).slice().sort(function(a,b){var x=(cat&&a.categorie!==cat?1:0)-(cat&&b.categorie!==cat?1:0);return x||(b.favori?1:0)-(a.favori?1:0)||apNomPart(a).localeCompare(apNomPart(b))});
+ var o=[['','Choisir dans l’annuaire…']].concat(L.map(function(p){return [p.id,(p.favori?'★ ':'')+apNomPart(p)+' · '+(PA_CAT[p.categorie]||p.categorie)]}));if(val&&!o.some(function(x){return x[0]===val}))o.push([val,'Partenaire retiré']);return o}
+function chargerAppels(silencieux){
+ if(!CL.c&&!CL.err)chargerClients(true);
+ return api({action:'appelsLire'}).then(function(j){AP.a=j.appels||[];AP.p=j.partenaires||[];AP.eq=j.equipe||[];AP.moi=j.moi||null;AP.fictif=!!j.fictif;AP.err='';AP.le=Date.now()})
+  .catch(function(x){var m=erreurServeur(x);if(m==='secret incorrect'||/inconnue|action/.test(m||''))m='ce module n’est pas encore installé côté serveur (script Google à mettre à jour)';if(!silencieux||!AP.a)AP.err=m||'Chargement impossible'})
+  .then(function(){if(ONG==='appels'&&(!AP.ouv||!silencieux))rendreAppels();else if(ONG==='partenaires'&&(!AP.pouv||!silencieux))rendrePartenaires();else if(ONG==='accueil')rendreAccueil();else if(ONG==='clients'&&CL.ouv)rendreClients()})}
+function apEnvoyer(corps,ok){if(AP.occupe)return Promise.resolve();AP.occupe=true;AP.err='';return api(corps).then(function(j){AP.occupe=false;return ok(j)}).catch(function(x){AP.occupe=false;throw x})}
+function apIndispo(quoi,fn){$('n').textContent='';$('main').innerHTML='<div class="alerte">'+quoi+' indisponible'+(quoi==='Partenaires'?'s':'')+' : '+e(AP.err)+'</div><p>'+UI.bouton('Réessayer',{id:'ap-retry'})+'</p>';$('ap-retry').onclick=function(){AP.err='';fn()}}
+function apEnTete(){var h=bandeauEssai(AP.fictif);if(AP.info)h+='<div class="alerte info">'+e(AP.info)+'</div>';if(AP.err)h+='<div class="alerte">'+e(AP.err)+'</div>';return h}
+function apBoutonsEssai(){return AP.fictif&&AP.moi&&AP.moi.role==='admin'?'<div class="lo-essai">'+((AP.a||[]).length||(AP.p||[]).length?UI.bouton('Vider les échanges et partenaires d’essai',{petit:1,v:'gris',attr:'data-ap="vider"'}):UI.bouton('Charger les échanges et partenaires d’essai',{petit:1,v:'gris',attr:'data-ap="charger"'}))+'</div>':''}
+function apRecherche(id,val,ph,fn){return '<input id="'+id+'" class="rech" type="search" placeholder="'+e(ph)+'" value="'+e(val)+'">'}
+function apBrancherRecherche(id,cle,fn){var s=$(id);if(s)s.oninput=function(){AP[cle]=this.value;var p=this.selectionStart;fn();var n=$(id);n.focus();n.setSelectionRange(p,p)}}
+
+// ---- Appels et messages ----
+function rendreAppels(){
+ if(!AP.a&&!AP.err){$('n').textContent='…';$('main').innerHTML='<p class="vide">Chargement des échanges…</p>';chargerAppels();return}
+ if(!AP.a)return apIndispo('Appels et messages',rendreAppels);
+ var A=AP.a,af=A.filter(apAfaire),rap=A.filter(function(o){return o.etat==='a_rappeler'}),ret=A.filter(apRetard),atr=A.filter(function(o){return o.etat==='a_traiter'}),
+  auj=A.filter(function(o){return (o.le||'').slice(0,10)===D.aujourdhui}),sem=A.filter(function(o){var n=geJours((o.le||'').slice(0,10));return n!==null&&n<=0&&n>-7}),q=sansAcc(AP.q);
+ $('n').innerHTML='<b>'+af.length+'</b> à faire';
+ var h=apEnTete()+'<p class="aide">Note ici chaque appel, SMS, mail ou passage à l’agence : qui, pour quoi, ce qui s’est dit et ce qu’il reste à faire. Rien ne part d’ici.</p>';
+ h+='<div class="indics ve-ind">'+UI.indic('À rappeler',String(rap.length),{att:ret.length>0,sous:ret.length?ret.length+' en retard':rap.filter(apDu).length?'Dont aujourd’hui':''})
+  +UI.indic('À traiter',String(atr.length),{att:atr.length>0,sous:'Pas encore de suite'})
+  +UI.indic('Aujourd’hui',String(auj.length),{sous:'Échanges notés'})+UI.indic('7 derniers jours',String(sem.length))+'</div>';
+ h+='<div class="ta-haut">'+UI.filtres([['afaire','À faire',af.length],['rappeler','À rappeler',rap.length],['traites','Traités',A.length-af.length],['tous','Tous',A.length]],AP.f,'apf');
+ h+=apRecherche('apq',AP.q,'Chercher (objet, personne, compte rendu…)')+'<span class="ta-act">'+UI.bouton('+ Noter un échange',{petit:1,attr:'data-ap="nap"'})+'</span></div>';
+ if(AP.ouv)h+=ficheAppel(AP.ouv==='nouveau'?null:apAppel(AP.ouv));
+ var L={afaire:af,rappeler:rap,traites:A.filter(function(o){return !apAfaire(o)}),tous:A}[AP.f]||af;
+ if(q)L=L.filter(function(o){return sansAcc(o.objet+' '+apQui(o)+' '+(o.compteRendu||'')+' '+(o.suite||'')+' '+(AP_CAN[o.canal]||'')).indexOf(q)>=0});
+ L=L.slice().sort(function(a,b){var fa=apAfaire(a)?0:1,fb=apAfaire(b)?0:1;if(fa!==fb)return fa-fb;if(!fa){var x=String(a.suiteLe||'9999').localeCompare(String(b.suiteLe||'9999'));if(x)return x}return String(b.le).localeCompare(String(a.le))});
+ h+=UI.liste(L.map(ligneAppel),AP.f==='afaire'?'Rien à faire : tous les échanges sont traités.':'Aucun échange ici.')+apBoutonsEssai();
+ $('main').innerHTML=h+maj();apBrancherRecherche('apq','q',rendreAppels)}
+function ligneAppel(o){var s=AP_ET[o.etat]||[o.etat,'neutre'],ret=apRetard(o),du=apDu(o);
+ var sous=[AP_CAN[o.canal]||o.canal,apQui(o),apQuand(o.le),o.etat==='a_rappeler'&&o.suiteLe?(ret?'En retard · ':'')+'rappel '+jourCourt(o.suiteLe):'',o.suite];
+ return '<button class="item'+(ret?' n-bad':du||o.etat==='a_traiter'?' n-att':'')+'" data-ap="oap" data-id="'+e(o.id)+'"><span class="l-txt"><b>'+e(o.objet)+'</b><small>'+e(sous.filter(Boolean).join(' · '))+'</small></span>'+UI.statut(s[0],s[1])+'<i class="l-fl">›</i></button>'}
+function apBiens(v){var BI=D.biensInfo||{},L=[['','Aucun bien']].concat(Object.keys(BI).map(function(id){var i=BI[id];return [refLien(id,i),typeBien(i)+(i.ville?' · '+i.ville:'')+(i.ref?' ('+i.ref+')':'')]}));if(v&&!L.some(function(b){return b[0]===v}))L.push([v,v.replace('bien:','Réf. ')]);return L}
+function apContactsSel(v){var L=(CL.c||[]).slice().sort(function(a,b){return clNom(a).localeCompare(clNom(b))}).map(function(c){return [c.id,clNom(c)+(clStop(c)?' (stop)':'')]});L=[['','Pas dans Relation clients']].concat(L);if(v&&!L.some(function(x){return x[0]===v}))L.push([v,'Contact retiré']);return L}
+function apVentesSel(v){var L=[['','Aucun dossier']].concat((VE.v||[]).map(function(x){return [x.id,veNom(x)]}));if(v&&!L.some(function(x){return x[0]===v}))L.push([v,'Dossier retiré']);return L}
+function ficheAppel(o){
+ var n=!o,v=o||AP.pre||{};v=Object.assign({canal:'appel_entrant',etat:'a_traiter',le:apMaintenant(),responsable:AP.moi?AP.moi.email:'',contact:'',interlocuteur:'',tel:'',bien:'',vente:'',objet:'',compteRendu:'',suite:'',suiteLe:''},v);
+ if(!VE.v&&!VE.err)chargerVentes(true);
+ var h='<section class="bloc ta-form ve-fiche ap-fiche"><div class="bloc-t"><h3>'+(n?'Noter un échange':e(v.objet))+'</h3>'+(n?'':UI.statut((AP_ET[v.etat]||[v.etat])[0],(AP_ET[v.etat]||[0,'neutre'])[1]))+'</div>';
+ if(!n&&clParId(v.contact)&&clStop(clParId(v.contact)))h+='<div class="alerte">Cette personne a demandé à ne plus être contactée : on note ses appels, on ne la relance pas.</div>';
+ h+='<div class="ta-grille"><label class="ta-l">Canal'+veSel('aa-can',Object.keys(AP_CAN).map(function(k){return [k,AP_CAN[k]]}),v.canal)+'</label>'+veChamp('aa-le','Date et heure',v.le,{type:'datetime-local'})
+  +'<label class="ta-l">Contact'+veSel('aa-ct',apContactsSel(v.contact),v.contact)+'</label>'+veChamp('aa-qui','Ou bien : qui (si pas dans les contacts)',v.interlocuteur,{max:60,ph:'ex. Personne au sujet du T2'})
+  +veChamp('aa-tel','Numéro à rappeler',apTel(v.tel),{mode:'tel',max:14,ph:'06 00 00 00 12',aide:AP.fictif?'En essai : numéros inventés seulement (06 00 00 00 xx).':''})
+  +veChamp('aa-obj','Objet',v.objet,{max:100,ph:'ex. Demande d’estimation'})
+  +'<label class="ta-l">Bien concerné'+veSel('aa-bien',apBiens(v.bien),v.bien)+'</label><label class="ta-l">Dossier vente'+veSel('aa-ve',apVentesSel(v.vente),v.vente)+'</label>'
+  +'<label class="ta-l">État'+veSel('aa-et',Object.keys(AP_ET).map(function(k){return [k,AP_ET[k][0]]}),v.etat)+'</label>'+veChamp('aa-sle','Rappeler le',v.suiteLe,{type:'date'})
+  +veChamp('aa-suite','Action suivante',v.suite,{max:120,ph:'ex. Proposer un créneau d’estimation'})+'<label class="ta-l">Responsable'+veSel('aa-resp',apEquipe(v.responsable),v.responsable)+'</label></div>'
+  +'<label class="ta-l">Compte rendu<textarea id="aa-cr" maxlength="2000" placeholder="Ce qui s’est dit, ce qui a été promis.">'+e(v.compteRendu)+'</textarea></label>'
+  +'<p class="ta-err" id="aa-err"></p><div class="ta-bt">'+UI.bouton(n?'Noter l’échange':'Enregistrer',{id:'aa-ok',attr:'data-ap="eap"'})+UI.bouton('Fermer',{v:'gris',attr:'data-ap="fermer"'})+'</div>';
+ if(!n){h+='<div class="ta-bt cl-act">'+(apAfaire(v)?UI.bouton('Marquer traité',{petit:1,attr:'data-ap="traite" data-id="'+e(v.id)+'"'}):'')+UI.bouton('Créer une tâche',{petit:1,v:'gris',attr:'data-ap="tache" data-id="'+e(v.id)+'"'})
+  +(clParId(v.contact)?UI.bouton('Ouvrir le contact',{petit:1,v:'gris',attr:'data-ap="contact" data-id="'+e(v.contact)+'"'}):'')
+  +((AP.moi&&(AP.moi.role==='admin'||AP.moi.email===v.creePar))?'<span class="ta-sp"></span>'+UI.bouton('Effacer',{petit:1,v:'rouge',attr:'data-ap="xap" data-id="'+e(v.id)+'"'}):'')+'</div>';
+  var autres=(AP.a||[]).filter(function(x){return x.id!==v.id&&((v.contact&&x.contact===v.contact)||(!v.contact&&v.tel&&x.tel===v.tel))});
+  if(autres.length)h+='<h4 class="fb-h">Échanges précédents avec cette personne ('+autres.length+')</h4>'+UI.liste(autres.sort(function(a,b){return String(b.le).localeCompare(String(a.le))}).slice(0,6).map(ligneAppel))}
+ return h+'</section>'}
+var AA_CH=[['canal','aa-can'],['le','aa-le'],['contact','aa-ct'],['interlocuteur','aa-qui'],['tel','aa-tel'],['objet','aa-obj'],['bien','aa-bien'],['vente','aa-ve'],['etat','aa-et'],['suiteLe','aa-sle'],['suite','aa-suite'],['responsable','aa-resp'],['compteRendu','aa-cr']];
+
+// ---- Partenaires ----
+function rendrePartenaires(){
+ if(!AP.p&&!AP.err){$('n').textContent='…';$('main').innerHTML='<p class="vide">Chargement de l’annuaire…</p>';chargerAppels();return}
+ if(!AP.p)return apIndispo('Partenaires',rendrePartenaires);
+ var P=AP.p,fav=P.filter(function(o){return o.favori}),q=sansAcc(AP.pq),cats=Object.keys(PA_CAT).filter(function(k){return P.some(function(o){return o.categorie===k})});
+ $('n').innerHTML='<b>'+P.length+'</b> partenaire'+(P.length>1?'s':'');
+ var h=apEnTete()+'<p class="aide">Le carnet d’adresses pro de l’agence : notaires, diagnostiqueurs, artisans, assureurs, courtiers. Choisis-les ensuite dans un dossier vente (notaire) ou une intervention (prestataire).</p>';
+ var nb=function(k){return P.filter(function(o){return o.categorie===k}).length};
+ h+='<div class="indics ve-ind">'+UI.indic('Partenaires',String(P.length))+UI.indic('Favoris',String(fav.length),{sous:'Ceux qu’on recommande'})
+  +UI.indic('Notaires',String(nb('notaire')))+UI.indic('Artisans et diagnostiqueurs',String(nb('artisan')+nb('diagnostiqueur')))+'</div>';
+ h+='<div class="ta-haut">'+UI.filtres([['tous','Tous',P.length],['favoris','Favoris',fav.length]].concat(cats.map(function(k){return [k,PA_CAT[k],nb(k)]})),AP.pf,'appf');
+ h+=apRecherche('appq',AP.pq,'Chercher (société, métier, ville…)')+'<span class="ta-act">'+UI.bouton('+ Nouveau partenaire',{petit:1,attr:'data-ap="npa"'})+'</span></div>';
+ if(AP.pouv)h+=fichePart(AP.pouv==='nouveau'?null:apPart(AP.pouv));
+ var L=AP.pf==='tous'?P:AP.pf==='favoris'?fav:P.filter(function(o){return o.categorie===AP.pf});
+ if(q)L=L.filter(function(o){return sansAcc(apNomPart(o)+' '+o.nom+' '+o.metier+' '+o.ville+' '+(PA_CAT[o.categorie]||'')+' '+(o.note||'')).indexOf(q)>=0});
+ h+=UI.liste(L.slice().sort(function(a,b){return (b.favori?1:0)-(a.favori?1:0)||apNomPart(a).localeCompare(apNomPart(b))}).map(lignePart),'Aucun partenaire ici.')+apBoutonsEssai();
+ $('main').innerHTML=h+maj();apBrancherRecherche('appq','pq',rendrePartenaires)}
+function apLiensPart(id){return {ventes:(VE.v||[]).filter(function(x){return x.notaire===id}),iv:(GE.i||[]).filter(function(x){return x.partenaire===id})}}
+function lignePart(o){var l=apLiensPart(o.id),n=l.ventes.length+l.iv.length;
+ var sous=[PA_CAT[o.categorie]||o.categorie,o.metier,o.nom&&o.societe?o.nom:'',o.ville,n?n+' dossier'+(n>1?'s':'')+' lié'+(n>1?'s':''):''];
+ return '<button class="item" data-ap="opa" data-id="'+e(o.id)+'"><span class="l-txt"><b>'+(o.favori?'<span class="ap-fav" aria-label="Favori">★</span> ':'')+e(apNomPart(o))+'</b><small>'+e(sous.filter(Boolean).join(' · '))+'</small></span>'+(o.tel?'<span class="statut s-neutre">'+e(apTel(o.tel))+'</span>':'')+'<i class="l-fl">›</i></button>'}
+function fichePart(o){
+ var n=!o,v=Object.assign({categorie:'notaire',societe:'',nom:'',metier:'',tel:'',email:'',ville:'',favori:'',note:'',responsable:AP.moi?AP.moi.email:''},o||{});
+ if(!VE.v&&!VE.err)chargerVentes(true);if(typeof GE!=='undefined'&&!GE.l&&!GE.err)chargerGestion(true);
+ var h='<section class="bloc ta-form ve-fiche ap-fiche"><div class="bloc-t"><h3>'+(n?'Nouveau partenaire':e(apNomPart(v)))+'</h3>'+(n?'':UI.statut(PA_CAT[v.categorie]||v.categorie,'info'))+'</div>'
+  +'<div class="ta-grille"><label class="ta-l">Catégorie'+veSel('pa-cat',Object.keys(PA_CAT).map(function(k){return [k,PA_CAT[k]]}),v.categorie)+'</label>'+veChamp('pa-soc','Société ou étude',v.societe,{max:80,ph:'ex. Étude de Maître…'})
+  +veChamp('pa-nom','Interlocuteur',v.nom,{max:60})+veChamp('pa-met','Métier ou spécialité',v.metier,{max:60,ph:'ex. Plombier, DPE et amiante'})
+  +veChamp('pa-tel','Téléphone',apTel(v.tel),{mode:'tel',max:14,ph:'06 00 00 00 12'})+veChamp('pa-mail','Mail',v.email,{type:'email',max:60,ph:'nom@exemple.test'})
+  +veChamp('pa-ville','Ville ou secteur',v.ville,{max:60})+'<label class="ta-l">Favori'+veSel('pa-fav',[['','Non'],['1','Oui, on le recommande']],v.favori)+'</label>'
+  +'<label class="ta-l">Responsable'+veSel('pa-resp',apEquipe(v.responsable),v.responsable)+'</label></div>'
+  +(AP.fictif?'<small class="ve-aide">En essai : numéros et adresses inventés seulement (06 00 00 00 xx, @exemple.test).</small>':'')
+  +'<label class="ta-l">Notes<textarea id="pa-note" maxlength="1000" placeholder="Délais, tarifs constatés, qualité du travail…">'+e(v.note)+'</textarea></label>'
+  +'<p class="ta-err" id="pa-err"></p><div class="ta-bt">'+UI.bouton(n?'Ajouter le partenaire':'Enregistrer',{id:'pa-ok',attr:'data-ap="epa"'})+UI.bouton('Fermer',{v:'gris',attr:'data-ap="fermer"'})+'</div>';
+ if(!n){var l=apLiensPart(v.id);
+  h+='<div class="ta-bt cl-act">'+UI.bouton('Noter un échange',{petit:1,v:'gris',attr:'data-ap="appa" data-id="'+e(v.id)+'"'})
+   +((AP.moi&&(AP.moi.role==='admin'||AP.moi.email===v.creePar))?'<span class="ta-sp"></span>'+UI.bouton('Effacer',{petit:1,v:'rouge',attr:'data-ap="xpa" data-id="'+e(v.id)+'"'}):'')+'</div>';
+  h+='<h4 class="fb-h">Dossiers vente ('+l.ventes.length+')</h4>'+UI.liste(l.ventes.map(function(x){return '<button class="item" data-ap="ove" data-id="'+e(x.id)+'"><span class="l-txt"><b>'+e(veNom(x))+'</b><small>Notaire du dossier</small></span><i class="l-fl">›</i></button>'}),'Aucun dossier vente.')
+   +'<h4 class="fb-h">Interventions ('+l.iv.length+')</h4>'+UI.liste(l.iv.map(function(x){return '<button class="item" data-ap="oiv" data-id="'+e(x.id)+'"><span class="l-txt"><b>'+e(x.titre)+'</b><small>'+e(geNomLot(geLot(x.lot))+' · '+geLib(x.etape))+'</small></span><i class="l-fl">›</i></button>'}),'Aucune intervention.')}
+ return h+'</section>'}
+var PA_CH=[['categorie','pa-cat'],['societe','pa-soc'],['nom','pa-nom'],['metier','pa-met'],['tel','pa-tel'],['email','pa-mail'],['ville','pa-ville'],['favori','pa-fav'],['responsable','pa-resp'],['note','pa-note']];
+
+function apSauver(type){var ap=type==='appel',cur=ap?(AP.ouv==='nouveau'?null:apAppel(AP.ouv)):(AP.pouv==='nouveau'?null:apPart(AP.pouv)),
+ q=veLireForm(ap?AA_CH:PA_CH,cur),err=$(ap?'aa-err':'pa-err');
+ if(q.tel!==undefined)q.tel=q.tel.replace(/[\s.\-]/g,'');if(cur&&q.tel===(cur.tel||''))delete q.tel;
+ q.id=cur?cur.id:nouvelId();
+ if(ap&&!$('aa-obj').value.trim()){err.textContent='Indique l’objet de l’échange.';return}
+ if(ap&&!$('aa-ct').value&&!$('aa-qui').value.trim()){err.textContent='Choisis le contact ou note qui a appelé.';return}
+ if(!ap&&!$('pa-soc').value.trim()&&!$('pa-nom').value.trim()){err.textContent='Indique la société ou le nom.';return}
+ var b=$(ap?'aa-ok':'pa-ok');b.disabled=true;b.textContent='Enregistrement…';var corps={action:ap?'appelEnregistrer':'partenaireEnregistrer'};corps[ap?'appel':'partenaire']=q;if(cur)corps.vu=cur.majLe;else corps.nouveau=true;
+ apEnvoyer(corps,function(j){var o=j[ap?'appel':'partenaire'];veMaj(ap?AP.a:AP.p,o);if(ap){AP.ouv=null;AP.pre=null}else AP.pouv=null;
+  AP.info=j.conflit?nomMembre(j.conflit.par)+' avait modifié entre-temps ; ta version a été enregistrée par-dessus.':cur?'Enregistré.':(ap?'Échange noté.':'Partenaire ajouté.');ap?rendreAppels():rendrePartenaires()})
+  .catch(function(x){b.disabled=false;b.textContent=cur?'Enregistrer':(ap?'Noter l’échange':'Ajouter le partenaire');err.textContent=erreurServeur(x)||''})}
+function apRendre(){ONG==='partenaires'?rendrePartenaires():rendreAppels()}
+document.addEventListener('click',function(ev){if(ONG!=='appels'&&ONG!=='partenaires')return;
+ var f=ev.target.closest&&ev.target.closest('[data-apf],[data-appf]');if(f){if(f.hasAttribute('data-apf'))AP.f=f.getAttribute('data-apf');else AP.pf=f.getAttribute('data-appf');AP.info='';apRendre();return}
+ var a=ev.target.closest&&ev.target.closest('[data-ap]');if(!a)return;var k=a.getAttribute('data-ap'),id=a.getAttribute('data-id');
+ var haut=function(){var z=document.querySelector('.ap-fiche');if(z)z.scrollIntoView({block:'start',behavior:'smooth'})};
+ if(k==='nap'){AP.pre=null;AP.ouv='nouveau';AP.info='';rendreAppels();haut();return}
+ if(k==='npa'){AP.pouv='nouveau';AP.info='';rendrePartenaires();haut();return}
+ if(k==='oap'){AP.ouv=AP.ouv===id?null:id;AP.info='';rendreAppels();if(AP.ouv)haut();return}
+ if(k==='opa'){AP.pouv=AP.pouv===id?null:id;AP.info='';rendrePartenaires();if(AP.pouv)haut();return}
+ if(k==='fermer'){AP.ouv=AP.pouv=AP.pre=null;apRendre();return}
+ if(k==='eap')return apSauver('appel');if(k==='epa')return apSauver('part');
+ if(k==='traite'){var o=apAppel(id);return apEnvoyer({action:'appelEnregistrer',appel:{id:id,etat:'traite'},vu:o.majLe},function(j){veMaj(AP.a,j.appel);AP.ouv=null;AP.info='Échange traité.';rendreAppels()}).catch(function(x){AP.err=erreurServeur(x);rendreAppels()})}
+ if(k==='tache'){var t=apAppel(id);TA.pre={lien:t.vente?'vente:'+t.vente:t.bien||'',titre:(t.etat==='a_rappeler'?'Rappeler · ':'Suite · ')+(t.suite||t.objet)};TA.ouv='nouveau';TA.info='';ONG='taches';rendre();return}
+ if(k==='contact'){ruAller('clients',function(){CL.f='tous';CL.q='';CL.ouv=id});return}
+ if(k==='appa'){var p=apPart(id);AP.pre={interlocuteur:apNomPart(p).slice(0,60),tel:p.tel||'',canal:'appel_sortant',etat:'traite'};AP.ouv='nouveau';AP.info='';ruAller('appels');return}
+ if(k==='ove'){ruAller('ventes',function(){VE.f='tous';VE.q='';VE.ouv=id});return}
+ if(k==='oiv'){ruAller('gestion',function(){GE.vue='interventions';GE.if_='toutes';GE.ouv=null;GE.iouv=id});return}
+ if(k==='xap'||k==='xpa'){var A2=k==='xap',o2=A2?apAppel(id):apPart(id);return UI.confirmer('Effacer « '+(A2?o2.objet:apNomPart(o2))+' » ?',{oui:'Effacer',danger:true,detail:A2?'Effacé pour de bon, sans retour en arrière.':'Effacé pour de bon. Les dossiers et interventions qui le citent sont gardés, sans lui.'}).then(function(ok){if(!ok)return;
+  apEnvoyer({action:A2?'appelEffacer':'partenaireEffacer',id:id},function(){if(A2){AP.a=AP.a.filter(function(x){return x.id!==id});AP.ouv=null}else{AP.p=AP.p.filter(function(x){return x.id!==id});AP.pouv=null;(VE.v||[]).forEach(function(x){if(x.notaire===id)x.notaire=''});(typeof GE!=='undefined'&&GE.i||[]).forEach(function(x){if(x.partenaire===id)x.partenaire=''})}AP.info='Effacé.';apRendre()}).catch(function(x){AP.err=erreurServeur(x);apRendre()})})}
+ if(k==='charger')return apEnvoyer({action:'appelsEssai',op:'charger'},function(j){AP.a=j.appels;AP.p=j.partenaires;AP.info='5 échanges et 5 partenaires inventés chargés.';apRendre()}).catch(function(x){AP.err=erreurServeur(x);apRendre()});
+ if(k==='vider')return UI.confirmer('Vider les échanges et partenaires d’essai ?',{oui:'Tout vider',danger:true,detail:'Échanges et partenaires inventés effacés.'}).then(function(ok){if(ok)apEnvoyer({action:'appelsEssai',op:'vider'},function(j){AP.a=j.appels;AP.p=j.partenaires;AP.ouv=AP.pouv=null;AP.info='Essais vidés.';apRendre()}).catch(function(x){AP.err=erreurServeur(x);apRendre()})});
+});
+setInterval(function(){if((ONG==='appels'&&!AP.ouv||ONG==='partenaires'&&!AP.pouv)&&!AP.occupe&&!document.hidden)chargerAppels(true)},30000);
 // ---------- vue calendrier du mois (2026-12-10) : jours vides, rythme bien / générique ----------
 var MENUC=false,MENUAN='';
 function menuMois(y){var N=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],an=MENUAN||String(y),h='<div class="mmenu"><div class="man"><button data-an="-1" aria-label="Année précédente">‹</button><b>'+an+'</b><button data-an="1" aria-label="Année suivante">›</button></div><div class="mg">';
@@ -3097,6 +3267,7 @@ setInterval(function(){if(!ouvert&&!ouvertB&&!ouvertN&&!nb()&&!envoi)charger(tru
   planning:'instagram posts calendrier publications reels carrousels',valider:'validation approuver posts en attente',inspis:'inspiration idees modeles',
   photos:'envoyer images dpe video iphone',dossiers:'visuels images biens',historique:'passe publies anciens posts',banque:'idees posts conseils reserve',
   stats:'statistiques chiffres audience vues',clients:'crm contacts proprietaires acquereurs relances prospects parrainage fichier clients',
+  appels:'telephone coups de fil messages sms mails whatsapp rappels journal des appels compte rendu standard',partenaires:'annuaire prestataires notaires diagnostiqueurs artisans plombiers electriciens assureurs courtiers syndics apporteurs carnet d adresses',
   activite:'journal connexions acces equipe',etat:'systeme alertes interrupteur publication automatismes jetons',mode:'aide notice tutoriel comment faire'};
  function score(m,t){if(!t)return 1;var n=norm(m.nom),a=norm(ALIAS[m.o]||''),g=norm(m.g),tout=n+' '+g+' '+a,mots=t.split(/\s+/);
   if(!mots.every(function(w){return tout.indexOf(w)>=0}))return 0;
@@ -3244,7 +3415,7 @@ function ruNorm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/
 function ruAller(o,avant){if(avant)avant();ONG=o;try{localStorage.setItem('seiOnglet',o);history.replaceState(null,'','#'+o)}catch(x){}window.scrollTo(0,0);rendre()}
 // charge en silence ce qui manque, puis relance l'affichage de la liste (une seule fois par ouverture)
 function seiRechercheCharger(fin){var P=[];
- if(!CL.c&&!CL.err)P.push(chargerClients(true));if(typeof VE!=='undefined'&&!VE.v&&!VE.err)P.push(chargerVentes(true));if(typeof GE!=='undefined'&&!GE.l&&!GE.err)P.push(chargerGestion(true));
+ if(!CL.c&&!CL.err)P.push(chargerClients(true));if(typeof VE!=='undefined'&&!VE.v&&!VE.err)P.push(chargerVentes(true));if(typeof GE!=='undefined'&&!GE.l&&!GE.err)P.push(chargerGestion(true));if(typeof AP!=='undefined'&&!AP.a&&!AP.err)P.push(chargerAppels(true));
  if(!TA.t&&!TA.err)P.push(chargerTaches(true));if(!AG.e&&!AG.err)P.push(chargerAgenda(true));if(!LO.l&&!LO.err)P.push(chargerLocation(true));
  if(P.length)Promise.all(P.map(function(p){return p&&p.catch?p.catch(function(){}):p})).then(fin)}
 function seiActionsRapides(){
@@ -3254,6 +3425,8 @@ function seiActionsRapides(){
   A('Nouveau contact','Relation clients',function(){ruAller('clients',function(){CL.pre=null;CL.ouv='nouveau';CL.info=''})}),
   A('Nouveau dossier vente','Ventes et mandats',function(){ruAller('ventes',function(){VE.pre=null;VE.ouv='nouveau';VE.info=''})}),
   A('Signaler une intervention','Gestion locative',function(){ruAller('gestion',function(){GE.vue='interventions';GE.ipre=null;GE.iouv='nouveau';GE.ouv=null})}),
+  A('Noter un appel ou un message','Appels et messages',function(){ruAller('appels',function(){AP.pre=null;AP.ouv='nouveau';AP.info=''})}),
+  A('Nouveau partenaire','Partenaires',function(){ruAller('partenaires',function(){AP.pouv='nouveau';AP.info=''})}),
   A('Nouvelle recherche acquéreur','Recherche acquéreurs',function(){ruAller('acquereurs',function(){VE.aouv='nouveau';VE.info=''})})]}
 // t = texte déjà normalisé ; tous les mots doivent se trouver ; le nom qui commence par la saisie passe devant
 function seiRechercheDonnees(t){
@@ -3267,6 +3440,7 @@ function seiRechercheDonnees(t){
  if(typeof VE!=='undefined'){(VE.v||[]).forEach(function(o){add('Dossiers vente','vente',veNom(o),[o.issue==='conclue'?'Vendu':o.issue==='abandonnee'?'Abandonné':veLib(o.etape),o.prix?veCourt(o.prix):'',veContact(o.contact)].filter(Boolean).join(' · '),clNomBien(o.bien)+' '+veContact(o.contact)+' '+(o.echeanceQuoi||''),function(){ruAller('ventes',function(){VE.f='tous';VE.q='';VE.ouv=o.id})})});
   (VE.a||[]).forEach(function(o){add('Acquéreurs','acq',aqNom(o),aqResume(o),(o.criteres||''),function(){ruAller('acquereurs',function(){VE.af='tous';VE.aq='';VE.aouv=o.id})})})}
  if(typeof GE!=='undefined'){(GE.l||[]).forEach(function(o){add('Gestion locative','bien',geNomLot(o),[(GE_ST[o.statut]||[''])[0],veContact(o.locataire)].filter(Boolean).join(' · '),veContact(o.bailleur)+' '+veContact(o.locataire),function(){ruAller('gestion',function(){GE.vue='lots';GE.lf='tous';GE.q='';GE.ouv=o.id;GE.iouv=null})})});(GE.i||[]).filter(geOuverte).forEach(function(o){add('Interventions','tache',o.titre,[geNomLot(geLot(o.lot)),geLib(o.etape)].join(' · '),(o.prestataire||'')+' '+(GE_NAT[o.nature]||''),function(){ruAller('gestion',function(){GE.vue='interventions';GE.if_='toutes';GE.q='';GE.iouv=o.id;GE.ouv=null})})})}
+ if(typeof AP!=='undefined'){(AP.a||[]).filter(apAfaire).forEach(function(o){add('Appels à traiter','tache',o.objet,[AP_CAN[o.canal],apQui(o),apQuand(o.le)].filter(Boolean).join(' · '),(o.compteRendu||'')+' '+(o.suite||''),function(){ruAller('appels',function(){AP.f='tous';AP.q='';AP.ouv=o.id})})});(AP.p||[]).forEach(function(o){add('Partenaires','contact',apNomPart(o),[PA_CAT[o.categorie],o.metier,o.ville].filter(Boolean).join(' · '),(o.nom||'')+' '+(o.note||''),function(){ruAller('partenaires',function(){AP.pf='tous';AP.pq='';AP.pouv=o.id})})})}
  (TA.t||[]).filter(function(x){return x.statut!=='terminee'}).forEach(function(o){add('Tâches','tache',o.titre,[nomMembre(o.responsable),o.echeance?jourCourt(o.echeance):''].filter(Boolean).join(' · '),o.description||'',function(){ruAller('taches',function(){TA.ouv=o.id})})});
  (AG.e||[]).filter(function(x){return x.statut!=='annule'&&String(x.debut).slice(0,10)>=D.aujourdhui}).forEach(function(o){add('Rendez-vous','rdv',o.titre,jourCourt(String(o.debut).slice(0,10))+(o.lieu?' · '+o.lieu:''),(o.lieu||'')+' '+(o.note||''),function(){ruAller('agenda',function(){AG.ouv=o.id})})});
  (LO.l||[]).filter(function(o){return !loClose(o)}).forEach(function(o){add('Location','loc',loNom(o),[o.bienTitre,loStatut(o)[0]].filter(Boolean).join(' · '),o.bienTitre||'',function(){ruAller('location')})});
